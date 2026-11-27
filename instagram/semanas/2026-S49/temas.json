@@ -1,0 +1,74 @@
+{
+  "investigado": "2026-11-27",
+  "nota": "Fuentes de prensa especializada (Morning Chalk Up, The Barbell Spin, Athletech) y CrossFit Games. Verificar cifras contra la fuente original antes de usarlas en un video.",
+  "temas": [
+    {
+      "tema": "HYROX vs CrossFit",
+      "calor": 5,
+      "resumen": "HYROX reporta entre 1,3 y 1,6 millones de participantes en la temporada 2025/26 y muchos boxes lo suman a sus clases. Los afiliados de CrossFit bajaron de más de 14.000 a menos de 10.000.",
+      "angulo": "¿Amenaza o aliado para tu box? (reel de esta semana)",
+      "fuentes": ["https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/", "https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/"]
+    },
+    {
+      "tema": "Open 2027: división por parejas e intramurales",
+      "calor": 5,
+      "resumen": "Inscripciones desde el 7 de enero; el Open va del 17 de febrero al 8 de marzo. Nueva competencia por parejas además de la individual, y una plataforma para que cada box arme su competencia interna.",
+      "angulo": "¿Las parejas reviven el Open en los boxes? Ideal para campaña de captación.",
+      "fuentes": ["https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open", "https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/"]
+    },
+    {
+      "tema": "Clasificación por equipos solo presencial y campeonatos nacionales",
+      "calor": 4,
+      "resumen": "En 2027 los equipos clasifican solo en competencias presenciales (sin semifinal online) y CrossFit licenciará campeonatos nacionales independientes en cada país.",
+      "angulo": "¿Oportunidad para Colombia y Latinoamérica o más barreras para competir?",
+      "fuentes": ["https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"]
+    },
+    {
+      "tema": "Nuevo CEO y venta cancelada",
+      "calor": 3,
+      "resumen": "Berkshire Partners canceló la venta de CrossFit. Bruce Edwards asumió como CEO en mayo de 2026 tras la salida de Don Faul.",
+      "angulo": "¿Qué necesita CrossFit para volver a crecer?",
+      "fuentes": ["https://athletechnews.com/crossfit-no-longer-up-for-sale-ceo-says/"]
+    },
+    {
+      "tema": "Seguridad del atleta",
+      "calor": 3,
+      "resumen": "Desde 2026 los atletas de los Games deben pasar un examen médico previo, y hubo monitoreo fisiológico en tiempo real. Es parte de los cambios tras la muerte de Lazar Đukić en 2024.",
+      "angulo": "Intensidad sí, pero con control: qué deberían copiar los boxes.",
+      "fuentes": ["https://www.crossfit.com/essentials/preparticipation-exams-crossfit-games-2026", "https://games.crossfit.com/article/safety-enhancements-2026-crossfit-games-season"]
+    },
+    {
+      "tema": "World Fitness Project: Finales en Copenhague",
+      "calor": 3,
+      "resumen": "Las finales son del 17 al 20 de diciembre. En la parada 2 se retiraron seis hombres y una mujer por lesiones; Laura Horváth defiende título.",
+      "angulo": "¿Calendarios demasiado exigentes para los atletas élite? (reel para la semana del 14 dic)",
+      "fuentes": ["https://www.worldfitnessproject.com/", "https://thebarbellspin.com/competition/2026-wfp-tour-stop-2-results/"]
+    }
+  ],
+  "ciencia": [
+    {
+      "titulo": "Creatina + carbohidratos y sprints repetidos",
+      "dato": "+5–10 % de potencia media frente al punto de partida",
+      "fuente": "https://pubmed.ncbi.nlm.nih.gov/41888192/",
+      "usado": "Carrusel del martes"
+    },
+    {
+      "titulo": "Creatina a corto plazo en atletas de fuerza",
+      "dato": "Más fuerza, menos dolor muscular y mejor salto a las 24 h",
+      "fuente": "https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2617283",
+      "usado": "Reserva"
+    },
+    {
+      "titulo": "Proteína vs creatina vs omega-3 (meta-análisis en red)",
+      "dato": "Cada suplemento rinde según el objetivo: fuerza, resistencia o recuperación",
+      "fuente": "https://pubmed.ncbi.nlm.nih.gov/41901084/",
+      "usado": "Reserva"
+    },
+    {
+      "titulo": "Creatina durante una inmovilización",
+      "dato": "No protege bien el músculo inmovilizado; ayuda más al volver a cargar",
+      "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13424173/",
+      "usado": "Reserva (recuperación de lesiones)"
+    }
+  ]
+}

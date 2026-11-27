@@ -1,0 +1,387 @@
+<title>Tablero The Process</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* Concepto: mesa de control del perfil. Izquierda, el perfil tal como se verá; derecha, el post elegido para aprobar. Un solo mundo visual: negro y oro de la marca. */
+:root{
+  --negro:#0B0A08; --carbon:#15120D; --panel:#1C1812; --linea:#2E281D;
+  --hueso:#F4EEDF; --texto:#D9D2C1; --gris:#9C9584;
+  --oro:#D4AF37; --oro-claro:#F3D98B; --oro-osc:#9A7420;
+  --ok:#8CC48B; --cambio:#E8A55A;
+  --metal:linear-gradient(135deg,#8A6420 0%,#C9A13B 22%,#F5DC8C 45%,#D4AF37 62%,#9A7420 85%,#C9A13B 100%);
+  --f-display:Anton,"Arial Narrow",Impact,sans-serif;
+  --f-texto:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+body{background:var(--negro);color:var(--texto);font-family:var(--f-texto);font-size:15px;line-height:1.5}
+h1,h2,h3,p,dl,dd,ol,fieldset{margin:0}
+fieldset{padding:0;min-width:0}
+a{color:var(--oro-claro)}
+.envoltura{max-width:1240px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+.mono{font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+
+/* cabecera */
+.cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px;border-bottom:1px solid var(--linea);padding-bottom:20px}
+.cabecera h1{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,6vw,56px);line-height:.95;letter-spacing:.04em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cabecera p{color:var(--gris);margin-top:6px}
+.resumen{display:flex;gap:20px;flex-wrap:wrap}
+.resumen div{display:flex;flex-direction:column;gap:2px}
+.resumen b{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1;color:var(--hueso);font-variant-numeric:tabular-nums}
+.resumen .ok b{color:var(--ok)} .resumen .cambio b{color:var(--cambio)}
+.aviso{background:var(--panel);border:1px solid var(--linea);padding:12px 16px;color:var(--gris);font-size:14px}
+
+/* zona principal */
+.mesa{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:900px){.mesa{grid-template-columns:minmax(0,1fr)}}
+
+/* perfil */
+.telefono{background:var(--carbon);border:1px solid var(--linea);border-radius:28px;padding:18px 0 0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);overflow:hidden}
+@media (max-width:900px){.telefono{position:static;max-width:440px;width:100%;margin:0 auto}}
+.perfil{display:flex;gap:14px;align-items:center;padding:0 16px 14px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--metal);display:grid;place-items:center;font-family:var(--f-display);font-size:24px;color:var(--negro);flex:none;box-shadow:0 0 0 2px var(--carbon),0 0 0 4px var(--oro)}
+.perfil strong{color:var(--hueso);font-size:15px}
+.perfil p{font-size:13px;color:var(--gris);line-height:1.4}
+.columnas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linea)}
+.columnas span{text-align:center;padding:8px 0;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--oro)}
+.cuadricula{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--negro)}
+.celda{position:relative;aspect-ratio:3/4;max-width:100%;border:0;padding:0;background:var(--panel);cursor:pointer;overflow:hidden;display:block}
+.celda img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.celda:hover img{transform:scale(1.03)}
+.celda.activa{outline:3px solid var(--hueso);outline-offset:-3px}
+.celda:focus-visible{outline:3px solid var(--oro-claro);outline-offset:-3px}
+.sello{position:absolute;left:6px;bottom:6px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;padding:3px 6px;background:rgba(11,10,8,.82);color:var(--gris);text-transform:uppercase}
+.sello.ok{color:var(--negro);background:var(--ok)} .sello.cambio{color:var(--negro);background:var(--cambio)}
+.anteriores{grid-column:1/-1;padding:14px;text-align:center;color:var(--gris);font-size:12px;background:var(--carbon)}
+
+/* detalle */
+.detalle{display:flex;flex-direction:column;gap:22px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--linea);color:var(--texto)}
+.chip.oro{border-color:var(--oro);color:var(--oro)}
+.detalle h2{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1;color:var(--hueso);letter-spacing:.02em;text-wrap:balance}
+.cuando{color:var(--gris)}
+.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--oro-osc) var(--carbon)}
+.tira img{height:min(440px,62vh);width:auto;max-width:none;scroll-snap-align:start;border:1px solid var(--linea);flex:none}
+@media (max-width:560px){.tira img{height:auto;width:82vw}}
+.decision{background:var(--panel);border:1px solid var(--linea);padding:18px;display:flex;flex-direction:column;gap:14px}
+.estado{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--linea);color:var(--gris)}
+.pill.ok{border-color:var(--ok);color:var(--ok)} .pill.cambio{border-color:var(--cambio);color:var(--cambio)}
+.botones{display:flex;gap:10px;flex-wrap:wrap}
+button.accion{font:600 15px var(--f-texto);padding:11px 18px;border:1px solid var(--oro);cursor:pointer;background:transparent;color:var(--oro-claro)}
+button.accion.principal{background:var(--metal);color:var(--negro);border-color:transparent}
+button.accion:hover{filter:brightness(1.1)}
+button.accion:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+textarea{width:100%;min-height:76px;background:var(--negro);color:var(--hueso);border:1px solid var(--linea);padding:10px;font:inherit;resize:vertical}
+.posturas{display:flex;flex-direction:column;gap:8px;border:0}
+.posturas legend{margin-bottom:6px;color:var(--hueso);font-weight:600}
+.posturas label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px;border:1px solid var(--linea);cursor:pointer}
+.posturas label:has(input:checked){border-color:var(--oro);background:rgba(212,175,55,.07)}
+.posturas input{accent-color:var(--oro);margin-top:4px}
+.mensaje{font-size:13px;color:var(--gris);min-height:1em}
+.pendiente{border-left:3px solid var(--cambio);padding:10px 14px;background:rgba(232,165,90,.08);color:var(--hueso)}
+.pendiente span{display:block;color:var(--cambio);margin-bottom:2px}
+.bloque h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.caption{white-space:pre-wrap;background:var(--carbon);border:1px solid var(--linea);padding:16px;color:var(--hueso);max-width:68ch}
+.hashtags{color:var(--oro-claro);margin-top:10px}
+button.copiar{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--linea);color:var(--texto);padding:5px 10px;cursor:pointer}
+.guion dl{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;max-width:72ch}
+.guion dt{color:var(--gris)} .guion dd{color:var(--hueso)}
+.fuentes{display:flex;flex-direction:column;gap:4px;font-size:13px;word-break:break-all}
+
+/* secciones inferiores */
+section.seccion{display:flex;flex-direction:column;gap:18px}
+section.seccion>h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3.6vw,36px);letter-spacing:.03em;color:var(--hueso);border-top:1px solid var(--linea);padding-top:26px}
+section.seccion>p{max-width:72ch;color:var(--gris)}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.tema{background:var(--carbon);border:1px solid var(--linea);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tema h3{font-size:17px;color:var(--hueso);line-height:1.3}
+.calor{display:flex;gap:3px} .calor i{width:16px;height:6px;background:var(--linea)} .calor i.on{background:var(--oro)}
+.tema .angulo{color:var(--oro-claro)}
+.tema .fuentes a{color:var(--gris)}
+.lista-pend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.pend{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:16px;border:1px solid var(--linea);background:var(--carbon)}
+.pend .nivel{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;height:fit-content}
+.pend .nivel.alta{background:var(--oro);color:var(--negro)} .pend .nivel.media{border:1px solid var(--oro-osc);color:var(--oro)}
+.pend strong{color:var(--hueso);display:block;margin-bottom:4px}
+.pend p{font-size:14px;color:var(--gris)}
+.ciclo{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;counter-reset:paso}
+.ciclo li{background:var(--carbon);padding:18px;counter-increment:paso;display:flex;flex-direction:column;gap:6px}
+.ciclo li::before{content:counter(paso,decimal-leading-zero);font-family:var(--f-display);font-size:30px;color:var(--oro);line-height:1}
+.ciclo li strong{color:var(--hueso)}
+.ciclo li span{font-size:14px;color:var(--gris)}
+.ciclo li.tu{background:var(--metal);color:var(--negro)}
+.ciclo li.tu::before,.ciclo li.tu strong,.ciclo li.tu span{color:var(--negro)}
+.tabla{overflow-x:auto}
+.tabla table{border-collapse:collapse;min-width:520px;width:100%;font-variant-numeric:tabular-nums}
+.tabla th,.tabla td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea)}
+.tabla th{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);font-weight:600}
+.tabla td:last-child,.tabla th:last-child{text-align:right}
+.tabla tfoot td{color:var(--hueso);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="envoltura">
+  <header class="cabecera">
+    <div>
+      <div class="mono" style="color:var(--gris)">@theprocess.ts · tablero de contenido</div>
+      <h1 id="titulo-semana">Semana</h1>
+      <p id="rango"></p>
+    </div>
+    <div class="resumen" aria-live="polite">
+      <div class="ok"><b id="n-ok">0</b><span class="mono">Aprobados</span></div>
+      <div class="cambio"><b id="n-cambio">0</b><span class="mono">Con cambios</span></div>
+      <div><b id="n-pend">6</b><span class="mono">Por revisar</span></div>
+    </div>
+  </header>
+
+  <p class="aviso" id="aviso-db" hidden></p>
+
+  <div class="mesa">
+    <aside class="telefono" aria-label="Vista previa del perfil">
+      <div class="perfil">
+        <div class="avatar" aria-hidden="true">TP</div>
+        <div>
+          <strong>theprocess.ts</strong>
+          <p>Programación y entrenamiento CrossFit<br>Train hard · enjoy the process<br>thefitprocess.com</p>
+        </div>
+      </div>
+      <div class="columnas" aria-hidden="true"><span>VOZ</span><span>CIENCIA</span><span>PROGRAMA</span></div>
+      <div class="cuadricula" id="cuadricula"></div>
+    </aside>
+
+    <article class="detalle" id="detalle" aria-live="polite"></article>
+  </div>
+
+  <section class="seccion">
+    <h2>Qué necesito de ti</h2>
+    <p>Con esto el agente pasa de borradores a publicar solo. Lo de prioridad alta bloquea la primera semana.</p>
+    <div class="lista-pend" id="pendientes"></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Temas calientes en CrossFit</h2>
+    <p id="nota-temas"></p>
+    <div class="temas" id="temas"></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Ciencia en reserva</h2>
+    <p>Estudios recientes para los tips de los martes y viernes. Cada cifra se verifica en el resumen original antes de publicarse.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Estudio</th><th>Dato clave</th><th>Uso</th></tr></thead>
+      <tbody id="ciencia"></tbody>
+    </table></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Cómo trabaja el agente cada semana</h2>
+    <ol class="ciclo">
+      <li><strong>Investiga</strong><span>Domingo: temas más comentados de CrossFit y estudios nuevos.</span></li>
+      <li><strong>Escribe</strong><span>6 posts: textos, captions y guiones de reel con tu tono.</span></li>
+      <li><strong>Diseña</strong><span>Plantillas negro y oro para los posts; Higgsfield para fotos y video.</span></li>
+      <li class="tu"><strong>Tú apruebas</strong><span>En esta página: aprobar o pedir cambios. Nada más.</span></li>
+      <li><strong>Publica</strong><span>Programa en Metricool lo aprobado, a la mejor hora de tu audiencia.</span></li>
+    </ol>
+  </section>
+
+  <section class="seccion">
+    <h2>Presupuesto Higgsfield</h2>
+    <p>Saldo actual: 1.000 créditos (plan Plus). Costos cotizados hoy; el agente nunca pasa del tope semanal sin preguntarte.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Pieza</th><th>Modelo</th><th>Por semana</th><th>Créditos</th></tr></thead>
+      <tbody>
+        <tr><td>Fondos y fotos de posts</td><td>GPT Image 2.6 · 2K</td><td>4 imágenes</td><td>7</td></tr>
+        <tr><td>Reel de opinión (2 clips de 10 s)</td><td>MAGI-2 · 1080p</td><td>1 reel</td><td>50</td></tr>
+        <tr><td>Reel de campaña (2 clips de 10 s)</td><td>MAGI-2 · 1080p</td><td>1 reel</td><td>50</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total semanal estimado</td><td></td><td></td><td>≈ 107</td></tr></tfoot>
+    </table></div>
+    <p>Un clip de 10 s en Seedance 2.5 (720p) cuesta 70 créditos: lo reservamos para los reels de campaña que más rindan.</p>
+  </section>
+</div>
+
+<script id="datos" type="application/json">__DATOS__</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('datos').textContent);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const DIAS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const PILAR = { programa: 'Programa', ciencia: 'Ciencia', voz: 'Voz' };
+  const FORMATO = { post: 'Post', carrusel: 'Carrusel', reel: 'Reel' };
+  function cuando(iso) {
+    const [f, h] = iso.split('T'); const [y, m, d] = f.split('-').map(Number); const [hh, mm] = h.split(':').map(Number);
+    const dia = DIAS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    const h12 = ((hh + 11) % 12) + 1; const ap = hh < 12 ? 'a. m.' : 'p. m.';
+    return `${dia} ${d} ${MESES[m - 1]} · ${h12}:${String(mm).padStart(2, '0')} ${ap}`;
+  }
+  const idDe = (p) => `${D.semana}-${p.slot}`;
+  let decisiones = {};          // id -> {estado, nota, postura}
+  let seleccion = D.posts[0].slot;
+  let db = null;
+
+  document.getElementById('titulo-semana').textContent = `Semana ${D.semana.split('-S')[1]}`;
+  document.getElementById('rango').textContent = `${D.rango} · ${D.estado}`;
+
+  // ---- cuadrícula: lo más nuevo arriba a la izquierda, como en Instagram
+  function pintarCuadricula() {
+    const g = document.getElementById('cuadricula'); g.replaceChildren();
+    [...D.posts].sort((a, b) => b.slot - a.slot).forEach((p) => {
+      const b = el('button', 'celda' + (p.slot === seleccion ? ' activa' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-label', `${cuando(p.fecha)}: ${p.tema}`);
+      const img = el('img'); img.src = p.imagenes[0]; img.alt = ''; img.loading = 'lazy';
+      const dec = decisiones[idDe(p)];
+      const sello = el('span', 'sello' + (dec ? ' ' + (dec.estado === 'aprobado' ? 'ok' : 'cambio') : ''),
+        dec ? (dec.estado === 'aprobado' ? '✓ aprobado' : 'cambios') : cuando(p.fecha).split(' · ')[0]);
+      b.append(img, sello);
+      b.addEventListener('click', () => { seleccion = p.slot; pintarCuadricula(); pintarDetalle(); });
+      g.append(b);
+    });
+    const ant = el('div', 'anteriores', 'Publicaciones anteriores'); g.append(ant);
+    const vals = Object.entries(decisiones).filter(([k]) => k.startsWith(D.semana + '-')).map(([, v]) => v.estado);
+    const ok = vals.filter((v) => v === 'aprobado').length; const ca = vals.filter((v) => v === 'cambios').length;
+    document.getElementById('n-ok').textContent = ok;
+    document.getElementById('n-cambio').textContent = ca;
+    document.getElementById('n-pend').textContent = D.posts.length - ok - ca;
+  }
+
+  // ---- detalle del post elegido
+  function pintarDetalle() {
+    const p = D.posts.find((x) => x.slot === seleccion);
+    const dec = decisiones[idDe(p)] || null;
+    const c = document.getElementById('detalle'); c.replaceChildren();
+
+    const meta = el('div', 'meta');
+    meta.append(el('span', 'chip oro', PILAR[p.pilar]), el('span', 'chip', FORMATO[p.formato]),
+      el('span', 'chip', p.tono === 'oro' ? 'Casilla dorada' : 'Casilla negra'), el('span', 'cuando', cuando(p.fecha)));
+    c.append(meta, el('h2', null, p.tema));
+
+    const tira = el('div', 'tira'); tira.tabIndex = 0; tira.setAttribute('aria-label', 'Imágenes del post');
+    p.imagenes.forEach((src, i) => { const im = el('img'); im.src = src; im.alt = `${p.tema}, imagen ${i + 1} de ${p.imagenes.length}`; tira.append(im); });
+    c.append(tira);
+
+    // decisión
+    const box = el('div', 'decision');
+    const est = el('div', 'estado');
+    const pill = el('span', 'pill' + (dec ? (dec.estado === 'aprobado' ? ' ok' : ' cambio') : ''),
+      dec ? (dec.estado === 'aprobado' ? 'Aprobado' : 'Pidió cambios') : 'Sin revisar');
+    est.append(el('strong', null, '¿Lo publicamos?'), pill);
+    box.append(est);
+
+    let posturaSel = dec && dec.postura || '';
+    if (p.guion && p.guion.posturas) {
+      const fs = el('fieldset', 'posturas');
+      fs.append(el('legend', null, 'Tu postura para el video'));
+      Object.entries(p.guion.posturas).forEach(([k, v]) => {
+        const lab = el('label'); const r = el('input'); r.type = 'radio'; r.name = 'postura-' + p.slot; r.value = k; r.id = `postura-${p.slot}-${k}`;
+        r.checked = posturaSel === k; r.addEventListener('change', () => { posturaSel = k; });
+        lab.append(r, el('span', null, `${k}. ${v}`)); fs.append(lab);
+      });
+      box.append(fs);
+    }
+    const ta = el('textarea'); ta.id = 'nota-' + p.slot; ta.placeholder = 'Comentario o cambio que quieres (opcional para aprobar)'; ta.value = dec && dec.nota || '';
+    ta.setAttribute('aria-label', 'Comentario');
+    const bots = el('div', 'botones');
+    const bAp = el('button', 'accion principal', 'Aprobar'); bAp.type = 'button';
+    const bCa = el('button', 'accion', 'Pedir cambios'); bCa.type = 'button';
+    const msg = el('p', 'mensaje');
+    if (!db) { bAp.disabled = bCa.disabled = true; msg.textContent = 'Para guardar decisiones, abre esta página con tu cuenta de claude.ai.'; }
+    async function guardar(estado) {
+      if (estado === 'cambios' && !ta.value.trim()) { msg.textContent = 'Escribe qué quieres cambiar.'; ta.focus(); return; }
+      bAp.disabled = bCa.disabled = true; msg.textContent = 'Guardando…';
+      try {
+        await db.collection('aprobaciones').doc(idDe(p)).set({
+          semana: D.semana, slot: p.slot, estado, nota: ta.value.trim(), postura: posturaSel || '', actualizado: new Date().toISOString(),
+        });
+        msg.textContent = estado === 'aprobado' ? 'Aprobado. El agente lo programará.' : 'Cambio enviado. El agente lo ajustará.';
+      } catch (e) {
+        msg.textContent = (e && e.code === 'permission_denied') ? 'Solo quien edita esta página puede aprobar.' : 'No se pudo guardar. Intenta de nuevo.';
+      } finally { bAp.disabled = bCa.disabled = !db; }
+    }
+    bAp.addEventListener('click', () => guardar('aprobado'));
+    bCa.addEventListener('click', () => guardar('cambios'));
+    bots.append(bAp, bCa);
+    box.append(ta, bots, msg);
+    c.append(box);
+
+    if (p.pendiente) { const pe = el('div', 'pendiente'); pe.append(el('span', 'mono', 'Falta antes de publicar'), document.createTextNode(p.pendiente)); c.append(pe); }
+
+    // caption
+    const bc = el('div', 'bloque'); const h = el('h3'); h.append(document.createTextNode('Caption'));
+    const cp = el('button', 'copiar', 'Copiar'); cp.type = 'button';
+    const texto = p.caption + '\n\n' + p.hashtags.join(' ');
+    cp.addEventListener('click', () => {
+      navigator.clipboard.writeText(texto).then(() => { cp.textContent = 'Copiado'; setTimeout(() => (cp.textContent = 'Copiar'), 1600); })
+        .catch(() => { const r = document.createRange(); r.selectNodeContents(cap); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+    });
+    h.append(cp); bc.append(h);
+    const cap = el('div', 'caption'); cap.append(document.createTextNode(p.caption), el('div', 'hashtags', p.hashtags.join(' ')));
+    bc.append(cap); c.append(bc);
+
+    // guion
+    if (p.guion) {
+      const bg = el('div', 'bloque guion'); bg.append(el('h3', null, 'Guion del reel · ' + p.guion.duracion));
+      const dl = el('dl');
+      [['Gancho', p.guion.gancho], ['Contexto', p.guion.contexto], ['Desarrollo', p.guion.desarrollo], ['Cierre', p.guion.cierre]]
+        .filter(([, v]) => v).forEach(([k, v]) => dl.append(el('dt', null, k), el('dd', null, v)));
+      bg.append(dl); c.append(bg);
+    }
+
+    if (p.fuentes && p.fuentes.length) {
+      const bf = el('div', 'bloque'); bf.append(el('h3', null, 'Fuentes'));
+      const fl = el('div', 'fuentes');
+      p.fuentes.forEach((u) => { if (/^https:\/\//.test(u)) { const a = el('a', null, u); a.href = u; a.target = '_blank'; a.rel = 'noopener'; fl.append(a); } });
+      bf.append(fl); c.append(bf);
+    }
+  }
+
+  // ---- secciones fijas
+  const pend = document.getElementById('pendientes');
+  D.pendientes.forEach((x) => {
+    const d = el('div', 'pend'); d.append(el('span', 'nivel ' + x.prioridad, x.prioridad));
+    const t = el('div'); t.append(el('strong', null, x.titulo), el('p', null, x.detalle)); d.append(t); pend.append(d);
+  });
+  document.getElementById('nota-temas').textContent = `Investigado el ${D.temas.investigado}. ${D.temas.nota}`;
+  const tc = document.getElementById('temas');
+  D.temas.temas.forEach((t) => {
+    const d = el('div', 'tema');
+    const cal = el('div', 'calor'); cal.setAttribute('aria-label', `Interés ${t.calor} de 5`);
+    for (let i = 1; i <= 5; i++) cal.append(el('i', i <= t.calor ? 'on' : ''));
+    const fu = el('div', 'fuentes');
+    t.fuentes.forEach((u) => { if (/^https:\/\//.test(u)) { const a = el('a', null, new URL(u).hostname.replace('www.', '')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; fu.append(a); } });
+    d.append(cal, el('h3', null, t.tema), el('p', null, t.resumen), el('p', 'angulo', 'Ángulo: ' + t.angulo), fu);
+    tc.append(d);
+  });
+  const ci = document.getElementById('ciencia');
+  D.temas.ciencia.forEach((s) => {
+    const tr = el('tr'); const td = el('td'); const a = el('a', null, s.titulo); a.href = s.fuente; a.target = '_blank'; a.rel = 'noopener';
+    td.append(a); tr.append(td, el('td', null, s.dato), el('td', null, s.usado)); ci.append(tr);
+  });
+
+  pintarCuadricula(); pintarDetalle();
+
+  // ---- base de datos de aprobaciones
+  const aviso = document.getElementById('aviso-db');
+  const espera = setTimeout(() => { aviso.hidden = false; aviso.textContent = 'No pude conectar con el registro de aprobaciones. Puedes revisar todo, pero para aprobar abre la página en claude.ai.'; }, 10000);
+  if (window.claude && window.claude.use) {
+    window.claude.use('db').then((x) => {
+      clearTimeout(espera);
+      if (!x) { aviso.hidden = false; aviso.textContent = 'Vista de solo lectura: inicia sesión en claude.ai para aprobar posts.'; return; }
+      db = x; pintarDetalle();
+      db.collection('aprobaciones').where('semana', '==', D.semana).onSnapshot((snap) => {
+        const clave = idDe(D.posts.find((x) => x.slot === seleccion));
+        const antes = JSON.stringify(decisiones[clave] || null);
+        decisiones = {}; snap.docs.forEach((d) => { decisiones[d.id] = d.data(); });
+        pintarCuadricula();
+        // no repintar el detalle si no cambió: evita borrar lo que se está escribiendo
+        if (JSON.stringify(decisiones[clave] || null) !== antes) pintarDetalle();
+      }, () => { aviso.hidden = false; aviso.textContent = 'Se perdió la conexión con el registro de aprobaciones. Recarga la página.'; });
+    }).catch(() => { clearTimeout(espera); });
+  } else { clearTimeout(espera); aviso.hidden = false; aviso.textContent = 'Vista de solo lectura: abre la página en claude.ai para aprobar posts.'; }
+})();
+</script>

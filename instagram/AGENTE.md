@@ -1,0 +1,71 @@
+# Instrucciones del agente semanal de @theprocess.ts
+
+Este archivo es el procedimiento que sigue Claude cada semana. Una sesión programada lo ejecuta el domingo; también se puede correr a mano pidiendo "prepara la semana".
+
+Lee antes: `marca.md`, `estrategia.md`, `pendientes.json` y el `plan.json` de la semana anterior (para no repetir temas).
+
+Página de revisión (tablero): https://claude.ai/artifact/DhidvFxiq2ZxihMzQo72AS
+Marca de Metricool para publicar: **pendiente** (hoy solo existe `communitycupbaq`, que es otra cuenta: no publicar ahí).
+
+## 0. Preparar
+
+```bash
+cd instagram && npm install --no-audit --no-fund
+```
+
+Semana nueva = carpeta `semanas/AAAA-Snn` (semana ISO que empieza el lunes siguiente).
+
+## 1. Leer las decisiones de la semana anterior
+
+`ArtifactData list` de la colección `aprobaciones` del tablero. Cada documento: `{semana, slot, estado: "aprobado"|"cambios", nota, postura}`.
+- `cambios`: ajustar ese post según `nota`, volver a renderizar y dejarlo otra vez para revisión.
+- `aprobado`: pasa al paso 7.
+- `postura` (reels de opinión): A, B o C del guion; el video se arma con esa postura.
+
+## 2. Investigar (temas calientes + ciencia)
+
+- Temas de CrossFit más comentados de la semana: buscar en Morning Chalk Up, The Barbell Spin, BoxRox, games.crossfit.com, Reddit r/crossfit. Elegir 1 para el reel de opinión y proponer 3 posturas.
+- Ciencia: 2 estudios recientes (PubMed, JISSN, Nutrients, Sports Medicine). Leer el resumen original; nunca publicar una cifra sacada solo de un buscador.
+- Guardar en `semanas/AAAA-Snn/temas.json` con fuentes.
+
+## 3. Escribir el plan
+
+`semanas/AAAA-Snn/plan.json`, 6 posts en el orden de `estrategia.md` (slots, pilares y casillas fijos). Para cada post: slides, caption, 5–7 hashtags, fuentes y `pendiente` si falta algo del dueño. Nunca inventar precios, premios ni WODs: si no están en `pendientes.json` resueltos, dejar marcador `[CONFIRMAR]` y anotarlo en `pendiente`.
+
+WODs: tomarlos de la programación real (cuando el dueño dé acceso). Hasta entonces, marcarlos como ejemplo.
+
+## 4. Imágenes y video (Higgsfield)
+
+- Fondos: `generate_image_batch` con `gpt_image_2_6`, calidad media, 2K; prompts en negro y oro, sin texto ni logos, con espacio vacío donde irá el título. Bajarlos a `fondos/` en JPEG (máx. 1440 px de ancho).
+- Reels: clips con MAGI-2 (1080p, 10 s); 2 clips por reel. Tope: **110 créditos por semana**. Cotizar con `estimate_video_cost` antes de generar; si se pasa, preguntar.
+- Declarar `isAiGenerated: true` en Metricool para todo contenido con IA.
+
+## 5. Renderizar
+
+```bash
+node herramientas/render.mjs semanas/AAAA-Snn
+```
+
+Revisar una hoja de contacto (cuadrícula 3×2 con recorte 3:4) antes de seguir: damero correcto, textos sin cortes.
+
+## 6. Publicar el tablero para aprobación
+
+```bash
+node herramientas/tablero.mjs semanas/AAAA-Snn
+```
+
+Publicar `semanas/AAAA-Snn/tablero.html` en la **misma URL** del tablero (Artifact con `url`), con los archivos de `tablero.archivos.json`. Avisar al dueño con el enlace. Hacer commit y push.
+
+## 7. Programar lo aprobado en Metricool
+
+Solo cuando la cuenta @theprocess.ts esté conectada:
+- `createScheduledPost` por cada post aprobado, en su `fecha` (zona America/Bogota), `providers: [{network: "instagram"}]`, `instagramData.type` POST / REEL (o TRIAL_REEL para campañas), `isAiGenerated` cuando aplique, `autoPublish: true`.
+- Las imágenes necesitan URL pública: subirlas a Higgsfield (`media_upload`) o a la carpeta de Drive enlazada a Metricool.
+- Nunca programar un post sin aprobación en el tablero.
+
+## Reglas
+
+- La cuadrícula solo recibe los 6 posts del plan. Lo demás va a Historias.
+- Información de salud siempre con fuente y aviso educativo.
+- No publicar nada en la marca `communitycupbaq`.
+- Si algo de `pendientes.json` bloquea, decirlo en el resumen de la semana en lugar de improvisar.

@@ -1,0 +1,9 @@
+[
+  { "id": "metricool", "prioridad": "alta", "titulo": "Conectar @theprocess.ts en Metricool", "detalle": "Hoy Metricool solo tiene la marca communitycupbaq. Crea una marca nueva y conecta Instagram @theprocess.ts (debe ser cuenta profesional: Empresa o Creador). Sin esto no puedo programar." },
+  { "id": "landing", "prioridad": "alta", "titulo": "Arreglar la página de inicio de thefitprocess.com", "detalle": "Hoy muestra una plantilla con texto de relleno (lorem ipsum) y logo genérico. Todo el tráfico de Instagram llegaría ahí. Puedo construir una página de aterrizaje nueva." },
+  { "id": "programacion", "prioridad": "alta", "titulo": "Darme acceso a la programación", "detalle": "Los programas están detrás del login. Opciones: exportar los WODs de la semana a un archivo, compartir una carpeta de Drive, o pegarlos aquí. No me pases contraseñas por el chat." },
+  { "id": "planes2027", "prioridad": "alta", "titulo": "Planes y precios 2027", "detalle": "Nombres de los planes, precios, fecha límite de preventa y si habrá cupos limitados o bono para fundadores." },
+  { "id": "voz", "prioridad": "media", "titulo": "Cómo quieres aparecer en los reels de opinión", "detalle": "A) Gemelo digital: entreno un avatar con 15–20 fotos tuyas y clono tu voz con un audio de 1 minuto. B) Tú grabas el video con el celular y yo agrego títulos, B-roll de IA y edición. C) Solo voz en off con video IA." },
+  { "id": "logo", "prioridad": "media", "titulo": "Logo y foto de perfil", "detalle": "Si ya tienes logo, súbelo. Si no, propongo 3 versiones en negro y dorado." },
+  { "id": "premio", "prioridad": "media", "titulo": "Premio del Reto 27.0", "detalle": "Ejemplo: 1 mes de programación gratis para 1 ganador. Define premio y fecha del sorteo." }
+]

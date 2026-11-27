@@ -1,0 +1,254 @@
+// Renderiza los posts de una semana a PNG con las plantillas de marca.
+// Uso: node herramientas/render.mjs semanas/2026-S49
+// Lee <semana>/plan.json y escribe <semana>/render/<slot>-<n>.jpg (JPEG, listo para Instagram)
+
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join, resolve, dirname, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// Playwright viene preinstalado globalmente en el entorno; require() lo encuentra, import no.
+const { chromium } = createRequire(import.meta.url)('playwright');
+const semanaDir = resolve(process.argv[2] || '');
+if (!existsSync(join(semanaDir, 'plan.json'))) {
+  console.error('No encuentro plan.json en', semanaDir);
+  process.exit(1);
+}
+const plan = JSON.parse(readFileSync(join(semanaDir, 'plan.json'), 'utf8'));
+
+// ---------- recursos embebidos ----------
+const b64 = (p) => readFileSync(p).toString('base64');
+const fuente = (pkg, archivo) =>
+  `data:font/woff2;base64,${b64(join(RAIZ, 'node_modules/@fontsource', pkg, 'files', archivo))}`;
+const imagen = (rel) => {
+  const p = resolve(semanaDir, rel);
+  const tipo = extname(p).toLowerCase() === '.png' ? 'png' : 'jpeg';
+  return `data:image/${tipo};base64,${b64(p)}`;
+};
+
+const FUENTES = `
+@font-face{font-family:Anton;src:url(${fuente('anton', 'anton-latin-400-normal.woff2')}) format('woff2');}
+@font-face{font-family:Inter;font-weight:400;src:url(${fuente('inter', 'inter-latin-400-normal.woff2')}) format('woff2');}
+@font-face{font-family:Inter;font-weight:600;src:url(${fuente('inter', 'inter-latin-600-normal.woff2')}) format('woff2');}
+@font-face{font-family:Inter;font-weight:800;src:url(${fuente('inter', 'inter-latin-800-normal.woff2')}) format('woff2');}
+@font-face{font-family:Plex;font-weight:400;src:url(${fuente('ibm-plex-mono', 'ibm-plex-mono-latin-400-normal.woff2')}) format('woff2');}
+@font-face{font-family:Plex;font-weight:600;src:url(${fuente('ibm-plex-mono', 'ibm-plex-mono-latin-600-normal.woff2')}) format('woff2');}
+`;
+
+// ---------- marca (ver marca.md) ----------
+const CSS = `
+:root{
+  --negro:#0B0A08; --carbon:#17140F; --hueso:#F4EEDF; --gris:#A39C8C;
+  --oro:#D4AF37; --oro-claro:#F3D98B; --oro-profundo:#9A7420;
+  --metal:linear-gradient(135deg,#8A6420 0%,#C9A13B 22%,#F5DC8C 45%,#D4AF37 62%,#9A7420 85%,#C9A13B 100%);
+  --metal-texto:linear-gradient(180deg,#F8E6A8 0%,#E2BF5A 45%,#B88A2A 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.lienzo{position:relative;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;padding:72px 76px}
+.negro{background:var(--negro);color:var(--hueso)}
+.oro{background:var(--metal);color:var(--negro)}
+.oro::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px);mix-blend-mode:overlay}
+
+/* cabecera */
+.cab{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.marca{display:flex;flex-direction:column;gap:6px}
+.marca b{font-family:Anton;font-weight:400;font-size:40px;letter-spacing:.14em;line-height:1}
+.marca small{font-family:Plex;font-size:15px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.negro .marca b{color:var(--oro)}
+.pilar{font-family:Plex;font-weight:600;font-size:19px;letter-spacing:.2em;text-transform:uppercase;
+  padding:12px 18px;border:2px solid currentColor;line-height:1}
+.negro .pilar{color:var(--oro)}
+
+/* cuerpo */
+.cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;position:relative;z-index:2;min-height:0}
+.eyebrow{font-family:Plex;font-weight:600;font-size:24px;letter-spacing:.2em;text-transform:uppercase}
+.negro .eyebrow{color:var(--oro)}
+.titulo{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.negro .titulo{background:var(--metal-texto);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bajada{font-size:36px;line-height:1.3;font-weight:600;max-width:880px}
+.negro .bajada{color:var(--hueso)}
+.texto{font-size:36px;line-height:1.42;max-width:900px}
+.negro .texto{color:#DCD5C4}
+.lista{list-style:none;display:flex;flex-direction:column;gap:18px}
+.lista li{font-size:36px;line-height:1.35;padding-left:46px;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:.48em;width:22px;height:22px;transform:rotate(45deg)}
+.negro .lista li::before{background:var(--oro)}
+.oro .lista li::before{background:var(--negro)}
+.dato{font-family:Anton;font-size:190px;line-height:.85}
+.negro .dato{background:var(--metal-texto);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fuente{font-family:Plex;font-size:19px;letter-spacing:.04em;opacity:.7}
+
+/* pie: barra del proceso (posición del post en la semana) */
+.pie{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;gap:24px}
+.barra{display:flex;gap:8px}
+.barra span{width:58px;display:flex;flex-direction:column;gap:8px;font-family:Plex;font-size:16px;letter-spacing:.1em;text-align:center}
+.barra span i{display:block;height:8px;opacity:.28}
+.negro .barra span i{background:var(--oro)} .oro .barra span i{background:var(--negro)}
+.barra span.on i{opacity:1}
+.barra span.on{font-weight:600}
+.handle{font-family:Plex;font-weight:600;font-size:22px;letter-spacing:.06em;text-align:right;line-height:1.4}
+.handle small{display:block;font-weight:400;font-size:17px;opacity:.7}
+
+/* foto */
+.foto{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.15) 0%,rgba(11,10,8,0) 30%,rgba(11,10,8,.55) 62%,rgba(11,10,8,.94) 100%)}
+.foto.arriba::after{background:linear-gradient(180deg,rgba(11,10,8,.92) 0%,rgba(11,10,8,.55) 34%,rgba(11,10,8,0) 60%,rgba(11,10,8,.35) 100%)}
+.ventana{position:relative;flex:1;min-height:0;background-size:cover;background-position:center;border:3px solid var(--negro);z-index:2}
+
+/* WOD */
+.wod{display:flex;flex-direction:column;gap:26px}
+.bloque{display:grid;grid-template-columns:210px 1fr;gap:28px;padding-top:24px;border-top:2px solid rgba(212,175,55,.35)}
+.bloque h3{font-family:Plex;font-weight:600;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);padding-top:6px}
+.bloque .formato{font-family:Anton;font-size:52px;line-height:1;text-transform:uppercase;color:var(--hueso);margin-bottom:12px}
+.bloque p{font-family:Plex;font-size:32px;line-height:1.5;color:#E8E1CF}
+.nota{font-size:27px;line-height:1.4;color:var(--gris)}
+
+/* fechas */
+.fechas{display:flex;flex-direction:column}
+.fechas div{display:grid;grid-template-columns:250px 1fr;gap:24px;padding:22px 0;border-top:2px solid rgba(11,10,8,.25);align-items:baseline}
+.negro .fechas div{border-color:rgba(212,175,55,.3)}
+.fechas b{font-family:Anton;font-weight:400;font-size:46px;line-height:1;text-transform:uppercase}
+.negro .fechas b{color:var(--oro)}
+.fechas span{font-size:33px;line-height:1.35;font-weight:600}
+
+/* reel: la cuadrícula muestra el centro 1080x1440; todo lo importante va dentro */
+.reel{padding:0}
+.reel .zona{position:absolute;left:0;right:0;top:240px;height:1440px;padding:64px 76px;display:flex;flex-direction:column;z-index:2}
+.reel .franja{position:absolute;left:0;right:0;height:240px;z-index:2;display:flex;align-items:center;justify-content:center;
+  font-family:Plex;font-size:20px;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.reel .franja.top{top:0} .reel .franja.bot{bottom:0}
+.etiqueta{display:inline-flex;align-self:flex-start;gap:14px;align-items:center;font-family:Plex;font-weight:600;font-size:24px;letter-spacing:.18em;text-transform:uppercase;padding:14px 20px}
+.negro .etiqueta{background:var(--oro);color:var(--negro)}
+.oro .etiqueta{background:var(--negro);color:var(--oro)}
+.play{width:0;height:0;border-left:18px solid currentColor;border-top:11px solid transparent;border-bottom:11px solid transparent}
+`;
+
+const DIAS = ['L', 'M', 'X', 'J', 'V', 'S'];
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const lineas = (s = '') => esc(s).replace(/\n/g, '<br>');
+
+const NOMBRE_PILAR = { programa: 'Programa', ciencia: 'Ciencia', voz: 'Voz' };
+
+function cabecera(post) {
+  return `<div class="cab">
+    <div class="marca"><b>THE PROCESS</b><small>Train hard · enjoy the process</small></div>
+    <div class="pilar">${esc(NOMBRE_PILAR[post.pilar] || post.pilar)}</div>
+  </div>`;
+}
+
+function pie(post, i, total) {
+  const barra = DIAS.map((d, k) => `<span class="${k + 1 === post.slot ? 'on' : ''}"><i></i>${d}</span>`).join('');
+  const pag = total > 1 ? `${String(i + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}` : '';
+  return `<div class="pie">
+    <div class="barra">${barra}</div>
+    <div class="handle">@theprocess.ts<small>${esc(plan.semana)}${pag ? ' · ' + pag : ''}</small></div>
+  </div>`;
+}
+
+const tam = (t, base) => (t.length > 34 ? base * 0.62 : t.length > 22 ? base * 0.78 : base);
+
+const PLANTILLAS = {
+  portada: (s, post) => `
+    ${s.fondo ? `<div class="foto ${s.fondoArriba ? 'arriba' : ''}" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
+    ${cabecera(post)}
+    <div class="cuerpo" style="${s.fondo ? 'justify-content:flex-end' : ''}">
+      ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
+      <h1 class="titulo" style="font-size:${s.tamano || tam(s.titulo, 168)}px">${lineas(s.titulo)}</h1>
+      ${s.bajada ? `<p class="bajada">${lineas(s.bajada)}</p>` : ''}
+    </div>`,
+
+  punto: (s, post) => `
+    ${cabecera(post)}
+    <div class="cuerpo">
+      ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
+      ${s.dato ? `<div class="dato">${esc(s.dato)}</div>` : ''}
+      <h2 class="titulo" style="font-size:${s.tamano || tam(s.titulo, 104)}px">${lineas(s.titulo)}</h2>
+      ${s.texto ? `<p class="texto">${lineas(s.texto)}</p>` : ''}
+      ${s.items ? `<ul class="lista">${s.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${s.fuente ? `<p class="fuente">${esc(s.fuente)}</p>` : ''}
+    </div>`,
+
+  fechas: (s, post) => `
+    ${cabecera(post)}
+    <div class="cuerpo">
+      ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
+      <h2 class="titulo" style="font-size:${s.tamano || 96}px">${lineas(s.titulo)}</h2>
+      <div class="fechas">${s.filas.map((f) => `<div><b>${esc(f.fecha)}</b><span>${esc(f.evento)}</span></div>`).join('')}</div>
+      ${s.fuente ? `<p class="fuente">${esc(s.fuente)}</p>` : ''}
+    </div>`,
+
+  wod: (s, post) => `
+    ${cabecera(post)}
+    <div class="cuerpo" style="justify-content:flex-start;padding-top:44px">
+      <div class="eyebrow">${esc(s.eyebrow)}</div>
+      <h1 class="titulo" style="font-size:${s.tamano || 132}px">${lineas(s.titulo)}</h1>
+      <div class="wod">${s.bloques.map((b) => `
+        <div class="bloque"><h3>${esc(b.nombre)}</h3><div>
+          <div class="formato">${esc(b.formato)}</div>
+          <p>${lineas(b.detalle)}</p></div></div>`).join('')}
+      </div>
+      ${s.nota ? `<p class="nota">${lineas(s.nota)}</p>` : ''}
+    </div>`,
+
+  promo: (s, post) => `
+    ${cabecera(post)}
+    <div class="cuerpo" style="justify-content:flex-start;padding-top:40px;gap:22px">
+      ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
+      <h1 class="titulo" style="font-size:${s.tamano || 150}px">${lineas(s.titulo)}</h1>
+      ${s.bajada ? `<p class="bajada">${lineas(s.bajada)}</p>` : ''}
+      ${s.fondo ? `<div class="ventana" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
+    </div>`,
+
+  // reel: fondo a sangre (tono negro) o en ventana sobre oro (s.ventana = true)
+  reel: (s, post) => `
+    ${s.fondo && !s.ventana ? `<div class="foto ${s.fondoArriba ? 'arriba' : ''}" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
+    <div class="franja top">Reel · ${esc(plan.semana)}</div>
+    <div class="zona">
+      ${cabecera(post)}
+      <div class="cuerpo" style="justify-content:${s.ventana || s.fondoArriba ? 'flex-start;padding-top:48px' : 'flex-end'};gap:24px">
+        <div class="etiqueta"><span class="play"></span>${esc(s.etiqueta)}</div>
+        <h1 class="titulo" style="font-size:${s.tamano || tam(s.titulo, 150)}px">${lineas(s.titulo)}</h1>
+        ${s.bajada ? `<p class="bajada">${lineas(s.bajada)}</p>` : ''}
+        ${s.ventana && s.fondo ? `<div class="ventana" style="background-image:url(${imagen(s.fondo)});background-position:${s.posicion || 'center 20%'}"></div>` : ''}
+      </div>
+      ${pie(post, 0, 1)}
+    </div>
+    <div class="franja bot">thefitprocess.com</div>`,
+};
+
+function html(post, s, i, total) {
+  const w = 1080;
+  const h = s.tipo === 'reel' ? 1920 : 1350;
+  const tono = s.tono || post.tono;
+  const cuerpo = PLANTILLAS[s.tipo](s, post);
+  const conPie = s.tipo === 'reel' ? cuerpo : cuerpo + pie(post, i, total);
+  return {
+    w, h,
+    doc: `<!doctype html><html><head><meta charset="utf-8"><style>${FUENTES}${CSS}</style></head>
+      <body style="--w:${w}px;--h:${h}px"><div class="lienzo ${tono} ${s.tipo === 'reel' ? 'reel' : ''}">${conPie}</div></body></html>`,
+  };
+}
+
+const salida = join(semanaDir, 'render');
+mkdirSync(salida, { recursive: true });
+const navegador = await chromium.launch();
+const pagina = await navegador.newPage({ deviceScaleFactor: 1 });
+const generados = [];
+for (const post of plan.posts) {
+  for (const [i, s] of post.slides.entries()) {
+    const { w, h, doc } = html(post, s, i, post.slides.length);
+    await pagina.setViewportSize({ width: w, height: h });
+    await pagina.setContent(doc, { waitUntil: 'load' });
+    await pagina.evaluate(() => document.fonts.ready);
+    const archivo = join(salida, `${post.slot}-${i + 1}.jpg`);
+    await pagina.screenshot({ path: archivo, type: "jpeg", quality: 92 });
+    generados.push(archivo.replace(semanaDir + '/', ''));
+  }
+}
+await navegador.close();
+writeFileSync(join(salida, 'indice.json'), JSON.stringify(generados, null, 2));
+console.log(`Listo: ${generados.length} imágenes en ${salida}`);

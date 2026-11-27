@@ -1,0 +1,39 @@
+# Agente de Instagram · @theprocess.ts
+
+Sistema semi-automático para la cuenta de Instagram de The Process (programación y entrenamiento de CrossFit, thefitprocess.com). El agente investiga, escribe, diseña y deja todo listo; el dueño solo aprueba en el tablero.
+
+**Tablero de revisión:** https://claude.ai/artifact/DhidvFxiq2ZxihMzQo72AS
+
+## Cómo funciona
+
+1. **Investiga** los temas más comentados de CrossFit y estudios recientes.
+2. **Escribe** 6 posts por semana con captions y guiones.
+3. **Diseña** con las plantillas negro y oro (código, gratis y consistente) e Higgsfield para fotos y video.
+4. **Tú apruebas** cada post en el tablero (Aprobar / Pedir cambios).
+5. **Publica** en Metricool lo aprobado.
+
+## Archivos
+
+| Ruta | Qué es |
+|---|---|
+| `AGENTE.md` | Procedimiento semanal paso a paso |
+| `estrategia.md` | Cuadrícula tablero, pilares, horarios, campañas y presupuesto |
+| `marca.md` | Paleta, tipografía, formatos y tono |
+| `pendientes.json` | Lo que falta del dueño (se muestra en el tablero) |
+| `herramientas/render.mjs` | Convierte `plan.json` en imágenes JPEG listas para Instagram |
+| `herramientas/tablero.mjs` + `tablero.plantilla.html` | Arma la página de revisión de la semana |
+| `semanas/AAAA-Snn/` | Plan, investigación, fondos, imágenes y tablero de cada semana |
+
+## Uso
+
+```bash
+cd instagram
+npm install
+node herramientas/render.mjs semanas/2026-S49
+node herramientas/tablero.mjs semanas/2026-S49
+```
+
+## Estado (27 nov 2026)
+
+- Semana piloto 2026-S49 (30 nov – 5 dic) lista para revisión: 6 posts, 15 imágenes.
+- Bloqueos: @theprocess.ts no está conectada en Metricool, la página de inicio de thefitprocess.com es una plantilla vacía, faltan los WODs reales y los precios 2027. Ver `pendientes.json`.

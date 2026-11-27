@@ -1,0 +1,14 @@
+{
+  "name": "theprocess-instagram",
+  "private": true,
+  "type": "module",
+  "description": "Agente de contenido para Instagram @theprocess.ts: plantillas de marca y render de posts.",
+  "scripts": {
+    "render": "node herramientas/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0"
+  }
+}
