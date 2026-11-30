@@ -58,8 +58,9 @@ Publicar `semanas/AAAA-Snn/tablero.html` en la **misma URL** del tablero (Artifa
 
 ## 7. Programar lo aprobado en Metricool
 
-Solo cuando la cuenta @theprocess.ts esté conectada:
-- `createScheduledPost` por cada post aprobado, en su `fecha` (zona America/Bogota), `providers: [{network: "instagram"}]`, `instagramData.type` POST / REEL (o TRIAL_REEL para campañas), `isAiGenerated` cuando aplique, `autoPublish: true`.
+Solo cuando la marca "The Process" exista en Metricool con @theprocess.ts (y la página de Facebook, ver `facebook.md`):
+- `createScheduledPost` por cada post aprobado, en su `fecha` (zona America/Bogota), `providers: [{network: "instagram"}, {network: "facebook"}]` (solo Instagram si Facebook aún no está conectado), `instagramData.type` POST / REEL (o TRIAL_REEL para campañas), `facebookData.type` POST / REEL, `isAiGenerated` cuando aplique, `autoPublish: true`.
+- Facebook lleva su propio texto: si el post es TRIAL_REEL o la caption dice "link en la bio", programar Facebook como post aparte con el enlace directo (thefitprocess.com) y máximo 3 hashtags.
 - Las imágenes necesitan URL pública: subirlas a Higgsfield (`media_upload`) o a la carpeta de Drive enlazada a Metricool.
 - Nunca programar un post sin aprobación en el tablero.
 

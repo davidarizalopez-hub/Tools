@@ -31,6 +31,10 @@ Seis posts por semana, de lunes a sábado, siempre en el mismo orden. Como la cu
 - **Anuncios**: Higgsfield tiene conexión con Meta Ads; cuando haya un reel ganador (más guardados/compartidos), se promociona con presupuesto pequeño.
 - **Ventana del Open 2027**: inscripciones 7 ene, Open 17 feb – 8 mar. De diciembre a marzo todo el contenido de campaña apunta ahí.
 
+## Facebook
+
+Cada post aprobado también sale en la página de Facebook (ver `facebook.md`), a la misma hora y desde Metricool. En Facebook el enlace va directo en el texto y se usan máximo 3 hashtags. La cuadrícula tablero es solo de Instagram.
+
 ## Horarios iniciales (Bogotá)
 
 WOD 6:30 a. m. · tips 12:15 p. m. · reel de opinión 7:00 p. m. · reel de campaña sábado 10:00 a. m. Se reemplazan por la "mejor hora" de Metricool cuando la cuenta lleve unas semanas conectada.

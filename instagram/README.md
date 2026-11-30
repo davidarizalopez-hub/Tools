@@ -1,6 +1,6 @@
 # Agente de Instagram · @theprocess.ts
 
-Sistema semi-automático para la cuenta de Instagram de The Process (programación y entrenamiento de CrossFit, thefitprocess.com). El agente investiga, escribe, diseña y deja todo listo; el dueño solo aprueba en el tablero.
+Sistema semi-automático para la cuenta de Instagram (y la página de Facebook) de The Process (programación y entrenamiento de CrossFit, thefitprocess.com). El agente investiga, escribe, diseña y deja todo listo; el dueño solo aprueba en el tablero.
 
 **Tablero de revisión:** https://claude.ai/artifact/DhidvFxiq2ZxihMzQo72AS
 
@@ -19,6 +19,7 @@ Sistema semi-automático para la cuenta de Instagram de The Process (programaci�
 | `AGENTE.md` | Procedimiento semanal paso a paso |
 | `estrategia.md` | Cuadrícula tablero, pilares, horarios, campañas y presupuesto |
 | `marca.md` | Paleta, tipografía, formatos y tono |
+| `facebook.md` + `facebook/` | Kit de la página de Facebook: datos, foto de perfil, portada y paso a paso |
 | `pendientes.json` | Lo que falta del dueño (se muestra en el tablero) |
 | `herramientas/render.mjs` | Convierte `plan.json` en imágenes JPEG listas para Instagram |
 | `herramientas/tablero.mjs` + `tablero.plantilla.html` | Arma la página de revisión de la semana |
