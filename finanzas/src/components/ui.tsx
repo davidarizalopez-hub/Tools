@@ -74,9 +74,9 @@ export function Chips<T extends string>(props: {
   )
 }
 
-export function Segmentado<T extends string>(props: { opciones: { valor: T; etiqueta: string }[]; valor: T; onCambio: (v: T) => void; etiqueta: string }) {
+export function Segmentado<T extends string>(props: { opciones: { valor: T; etiqueta: string }[]; valor: T; onCambio: (v: T) => void; etiqueta: string; chico?: boolean }) {
   return (
-    <div className="segmentado" role="tablist" aria-label={props.etiqueta}>
+    <div className={`segmentado ${props.chico ? 'segmentado-chico' : ''}`} role="tablist" aria-label={props.etiqueta}>
       {props.opciones.map((o) => (
         <button key={o.valor} type="button" role="tab" aria-selected={props.valor === o.valor} onClick={() => props.onCambio(o.valor)}>
           {o.etiqueta}

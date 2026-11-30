@@ -126,6 +126,21 @@ Si tu base de datos se creó antes de esta fase, vuelve a ejecutar
 [`supabase/schema.sql`](supabase/schema.sql) en el **SQL Editor**: crea la tabla `pendientes` sin
 tocar tus datos.
 
+## Gastos e ingresos en dólares o euros
+
+En **Registrar**, un gasto o un ingreso se puede escribir en **COP** (por defecto), **USD** o **EUR**.
+La app trae la tasa del día de la fecha del movimiento y lo guarda en pesos; también guarda el monto
+original y la tasa usada, que se ven en **Movimientos** y salen en el .csv. La tasa se puede cambiar a
+mano (por ejemplo, si el banco cobró otra).
+
+- **Dólar**: la TRM oficial de la Superintendencia Financiera, publicada en
+  [datos.gov.co](https://www.datos.gov.co/resource/32sa-8pi3.json). Los fines de semana y festivos
+  rige la del día hábil anterior.
+- **Euro**: no tiene TRM oficial en Colombia, así que se calcula como TRM × dólares por euro del Banco
+  Central Europeo (vía [Frankfurter](https://frankfurter.dev)).
+
+Las estadísticas, la proyección y los saldos siempre suman en pesos.
+
 ## Tasas de tus créditos frente al mercado
 
 En **Compromisos**, los créditos, préstamos y cuotas de tarjeta tienen dos campos más: el **banco o
@@ -170,6 +185,7 @@ finanzas/
 │   ├── importExcel.ts       lectura del Excel de débitos
 │   ├── comprobantes.ts      envío de pantallazos y armado de movimientos
 │   ├── creditos.ts          tasas E.A./M.V., interés del mes y consulta del mercado
+│   ├── monedas.ts           USD y EUR: TRM del día y conversión a pesos
 │   ├── gmf.ts               4x1000: cálculo por cuenta y recomendación de cuenta exenta
 │   └── bandeja.ts           bandeja "Por revisar" (movimientos propuestos desde los correos)
 ├── src/views/               pantallas: Inicio, Movimientos, Registrar, Compromisos, Ajustes, Catálogos, Bandeja

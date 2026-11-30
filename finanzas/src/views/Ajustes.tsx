@@ -251,10 +251,24 @@ function Cuenta({ email }: { email: string | null }) {
     const n = (id: string | null) => (id ? (nombre.get(id) ?? '') : '')
     const celda = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`
     const filas = [
-      ['Fecha', 'Tipo', 'Tipo de egreso/ingreso', 'Proveedor/Cliente', 'Descripción', 'Medio de pago', 'Destino', 'Cuotas', 'Valor', 'Comentarios'],
+      ['Fecha', 'Tipo', 'Tipo de egreso/ingreso', 'Proveedor/Cliente', 'Descripción', 'Medio de pago', 'Destino', 'Cuotas', 'Valor', 'Moneda original', 'Valor en moneda original', 'Tasa de cambio', 'Comentarios'],
       ...[...datos.movimientos]
         .sort((a, b) => a.fecha.localeCompare(b.fecha))
-        .map((m) => [m.fecha, m.tipo, n(m.categoria_id), m.tipo === 'ingreso' ? n(m.cliente_id) : m.proveedor, m.descripcion, n(m.medio_pago_id), n(m.medio_destino_id), m.cuotas, m.valor, m.comentarios]),
+        .map((m) => [
+          m.fecha,
+          m.tipo,
+          n(m.categoria_id),
+          m.tipo === 'ingreso' ? n(m.cliente_id) : m.proveedor,
+          m.descripcion,
+          n(m.medio_pago_id),
+          n(m.medio_destino_id),
+          m.cuotas,
+          m.valor,
+          m.moneda ?? 'COP',
+          m.valor_moneda ?? '',
+          m.tasa_cambio ?? '',
+          m.comentarios,
+        ]),
     ]
     descargar(`movimientos-${hoy()}.csv`, '﻿' + filas.map((f) => f.map(celda).join(';')).join('\n'), 'text/csv')
   }

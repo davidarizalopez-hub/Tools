@@ -69,6 +69,13 @@ export interface Movimiento {
   cuotas: number
   comentarios: string | null
   origen: Origen
+  /**
+   * Moneda en que se escribió. `valor` siempre está en pesos; si se escribió en USD o EUR, aquí
+   * queda el monto original y la tasa usada (pesos por unidad). Sin dato = COP.
+   */
+  moneda?: import('./monedas').Moneda
+  valor_moneda?: number | null
+  tasa_cambio?: number | null
 }
 
 export interface Datos {

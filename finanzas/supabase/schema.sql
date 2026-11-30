@@ -79,6 +79,11 @@ create table if not exists public.movimientos (
 
 create index if not exists movimientos_usuario_fecha on public.movimientos (user_id, fecha desc);
 
+-- Movimientos escritos en dólares o euros: el valor sigue en pesos; se guarda el monto original y la tasa.
+alter table public.movimientos add column if not exists moneda text not null default 'COP' check (moneda in ('COP', 'USD', 'EUR'));
+alter table public.movimientos add column if not exists valor_moneda numeric check (valor_moneda is null or valor_moneda > 0);
+alter table public.movimientos add column if not exists tasa_cambio numeric check (tasa_cambio is null or tasa_cambio > 0);
+
 -- Créditos y tarjetas: entidad y tasa para compararlos con el mercado, y el último análisis.
 alter table public.compromisos add column if not exists entidad text;
 alter table public.compromisos add column if not exists tasa_ea numeric check (tasa_ea is null or (tasa_ea >= 0 and tasa_ea < 200));

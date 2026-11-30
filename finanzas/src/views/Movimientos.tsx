@@ -5,6 +5,7 @@ import { Icono } from '../components/Icono'
 import { Registrar } from './Registrar'
 import type { Movimiento, TipoMovimiento } from '../lib/types'
 import { fechaLarga, mesDe, normalizar, pesos } from '../lib/format'
+import { conDecimales, formatoMoneda } from '../lib/monedas'
 
 type Filtro = 'todos' | TipoMovimiento
 
@@ -93,6 +94,7 @@ export function Movimientos({ mes, setMes }: { mes: string; setMes: (m: string) 
                         <span className="fila-mov-medio">
                           {nombre(m.medio_pago_id)}
                           {m.cuotas > 1 ? ` · ${m.cuotas} cuotas` : ''}
+                          {m.moneda && m.moneda !== 'COP' && m.valor_moneda ? ` · ${formatoMoneda(m.valor_moneda, m.moneda)} a $ ${conDecimales(m.tasa_cambio ?? 0)}` : ''}
                         </span>
                       )}
                     </div>

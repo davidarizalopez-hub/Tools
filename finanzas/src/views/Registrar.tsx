@@ -3,6 +3,8 @@ import { useDatos } from '../state'
 import { CampoValor, Chips, Hoja, Segmentado } from '../components/ui'
 import { SelectorCategoria } from '../components/SelectorCategoria'
 import { LectorComprobantes, type LeidoPrevio } from '../components/LectorComprobantes'
+import { useTasaDelDia, ValorEnMoneda } from '../components/ValorEnMoneda'
+import { aPesos, conDecimales, formatoMoneda, leerMonto, MONEDAS, type Moneda } from '../lib/monedas'
 import { aBorradores, buscarDuplicado, leerComprobante, type Borrador } from '../lib/comprobantes'
 import type { Cliente, Compromiso, Movimiento, TipoMovimiento } from '../lib/types'
 import { conMiles, hoy, leerValor, normalizar, nuevoId, pesos } from '../lib/format'
@@ -49,6 +51,12 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
   const [lote, setLote] = useState<{ archivos: File[]; previos: LeidoPrevio[] } | null>(null)
   const [crearCompromiso, setCrearCompromiso] = useState(true)
   const [guardando, setGuardando] = useState(false)
+  // Moneda: por defecto pesos. En USD o EUR se escribe el monto original y se guarda en pesos con la tasa.
+  const [moneda, setMoneda] = useState<Moneda>(inicial?.moneda ?? 'COP')
+  const [montoExt, setMontoExt] = useState(inicial?.valor_moneda ? conDecimales(inicial.valor_moneda) : '')
+  // Al editar se conserva la tasa con que se guardó; en uno nuevo se usa la del día de la fecha.
+  const [tasaTexto, setTasaTexto] = useState(inicial?.tasa_cambio ? conDecimales(inicial.tasa_cambio) : '')
+  const [tasaManual, setTasaManual] = useState(!!inicial?.tasa_cambio)
 
   const usos = useMemo(() => {
     const u = new Map<string, number>()
@@ -76,7 +84,19 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
   const medio = datos.medios_pago.find((m) => m.id === medioId)
   const esTarjeta = tipo === 'egreso' && medio?.tipo === 'tarjeta_credito'
   const nCuotas = Math.max(1, Math.round(Number(cuotas) || 1))
-  const monto = leerValor(valor)
+  const extranjera = moneda !== 'COP' && tipo !== 'transferencia' ? moneda : null
+  const consulta = useTasaDelDia(extranjera && !tasaManual ? extranjera : null, fecha)
+  const tasa = tasaManual ? leerMonto(tasaTexto) : (consulta.tasa?.tasa ?? 0)
+  const montoOriginal = leerMonto(montoExt)
+  const monto = extranjera ? aPesos(montoOriginal, tasa) : leerValor(valor)
+
+  function cambiarMoneda(m: Moneda) {
+    // Al volver a pesos se lleva el valor ya convertido.
+    if (m === 'COP' && extranjera && monto > 0) setValor(conMiles(monto))
+    setMoneda(m)
+    setTasaManual(false)
+    setTasaTexto('')
+  }
 
   function aplicar(b: Borrador) {
     setTipo(b.tipo)
@@ -90,6 +110,7 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
     setComentarios(b.comentarios)
     setOrigen(b.origen ?? 'pantallazo')
     setAlertas(alertasDe(b, datos.movimientos))
+    setMoneda('COP')
   }
 
   async function elegirComprobantes(e: ChangeEvent<HTMLInputElement>) {
@@ -111,6 +132,7 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
   }
 
   function cambiarTipo(t: TipoMovimiento) {
+    if (t === 'transferencia' && extranjera) cambiarMoneda('COP')
     setTipo(t)
     setCategoriaId(null)
     setTercero('')
@@ -118,6 +140,8 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
 
   async function guardar(e: FormEvent) {
     e.preventDefault()
+    if (extranjera && montoOriginal <= 0) return aviso(`Escribe el valor en ${extranjera}`)
+    if (extranjera && tasa <= 0) return aviso('Falta la tasa de cambio: espera la del día o escríbela')
     if (monto <= 0) return aviso('Escribe el valor')
     if (!medioId) return aviso(tipo === 'transferencia' ? 'Elige la cuenta de origen' : 'Elige el medio de pago')
     if (tipo === 'transferencia' && (!destinoId || destinoId === medioId)) return aviso('Elige una cuenta de destino distinta')
@@ -150,6 +174,9 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
         cuotas: esTarjeta ? nCuotas : 1,
         comentarios: comentarios.trim() || null,
         origen,
+        moneda: extranjera ?? 'COP',
+        valor_moneda: extranjera ? montoOriginal : null,
+        tasa_cambio: extranjera ? tasa : null,
       }
 
       if (editando) {
@@ -175,8 +202,12 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
           }
           await agregar('compromisos', [c])
         }
-        aviso(`${TIPOS.find((t) => t.valor === tipo)!.etiqueta} de ${pesos(monto)} guardado`)
+        aviso(`${TIPOS.find((t) => t.valor === tipo)!.etiqueta} de ${pesos(monto)}${extranjera ? ` (${formatoMoneda(montoOriginal, extranjera)})` : ''} guardado`)
         setValor('')
+        setMontoExt('')
+        setMoneda('COP')
+        setTasaManual(false)
+        setTasaTexto('')
         setDescripcion('')
         setTercero('')
         setComentarios('')
@@ -218,7 +249,32 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
         )}
         <Segmentado etiqueta="Tipo de movimiento" opciones={TIPOS} valor={tipo} onCambio={cambiarTipo} />
 
-        <CampoValor etiqueta="Valor" valor={valor} onCambio={setValor} grande autoFocus={!editando && !borrador} />
+        {tipo !== 'transferencia' && (
+          <div className="fila-moneda">
+            <span>Moneda</span>
+            <Segmentado chico etiqueta="Moneda" opciones={MONEDAS} valor={extranjera ?? 'COP'} onCambio={cambiarMoneda} />
+          </div>
+        )}
+        {extranjera ? (
+          <ValorEnMoneda
+            moneda={extranjera}
+            fecha={fecha}
+            monto={montoExt}
+            onMonto={setMontoExt}
+            tasaTexto={tasaManual ? tasaTexto : consulta.tasa ? conDecimales(consulta.tasa.tasa) : ''}
+            onTasa={(t) => {
+              setTasaTexto(t)
+              setTasaManual(true)
+            }}
+            tasaManual={tasaManual}
+            onUsarTasaDelDia={() => setTasaManual(false)}
+            consulta={consulta}
+            enPesos={monto}
+            autoFocus={!editando && !borrador}
+          />
+        ) : (
+          <CampoValor etiqueta="Valor" valor={valor} onCambio={setValor} grande autoFocus={!editando && !borrador} />
+        )}
 
         {tipo !== 'transferencia' && (
           <fieldset className="grupo">
