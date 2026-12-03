@@ -13,7 +13,7 @@ import {
   topeExenta,
   type Recomendacion,
 } from '../lib/gmf'
-import { nombreMes, pesos, pesosCorto } from '../lib/format'
+import { hoy, mesDe, nombreMes, pesos, pesosCorto } from '../lib/format'
 
 /** Respuesta "Ninguna" o "No sé" a la pregunta por la cuenta exenta (solo en este dispositivo). */
 const CLAVE = 'finanzas:gmf-pregunta'
@@ -49,7 +49,7 @@ function useMarcarExenta() {
 
 /** Tarjeta de Inicio: el 4x1000 que se va sin que lo veas, y qué cuenta conviene tener exenta. */
 export function GastosOcultos({ mes }: { mes: string }) {
-  const { datos } = useDatos()
+  const { datos, registrarGMF, aviso } = useDatos()
   const g = useMemo(() => gmfDelMes(datos, mes), [datos, mes])
   const meses = useMemo(() => mesesParaAnalizar(datos, mes), [datos, mes])
   const rec = useMemo(() => recomendarExenta(datos, meses), [datos, meses])
@@ -58,8 +58,27 @@ export function GastosOcultos({ mes }: { mes: string }) {
   const marcar = useMarcarExenta()
   const [respuesta, setRespuesta] = useState(leerRespuesta)
   const [detalle, setDetalle] = useState(false)
+  const [registrando, setRegistrando] = useState(false)
 
   if (!g.cuentas.length && !anotado) return null
+  // Desde el mes en curso la app lo registra sola; en meses pasados se ofrece registrarlo.
+  const automatico = mes >= mesDe(hoy())
+  const faltante = g.total - anotado
+
+  async function registrarMes() {
+    const cuenta = exenta ? `con ${exenta.nombre} como tu cuenta exenta` : 'sin cuenta exenta'
+    // En el mes en curso la cuenta exenta es la de hoy: no hace falta advertir.
+    if (!automatico && !confirm(`Se registrará el 4x1000 de ${nombreMes(mes).toLowerCase()} ${cuenta}, como está hoy. Si ese mes tenías otra cuenta exenta, el valor puede no coincidir con lo que cobró el banco. ¿Continuar?`)) return
+    setRegistrando(true)
+    try {
+      await registrarGMF(mes)
+      aviso(`Listo el 4x1000 de ${nombreMes(mes).toLowerCase()}`)
+    } catch {
+      // el aviso de error ya se mostró
+    } finally {
+      setRegistrando(false)
+    }
+  }
   const cuentas = datos.medios_pago.filter((m) => m.activo && pagaGMF(m))
 
   function responder(v: string) {
@@ -73,12 +92,25 @@ export function GastosOcultos({ mes }: { mes: string }) {
   return (
     <section className="tarjeta">
       <h2>Gastos ocultos</h2>
-      <p className="sub">El 4x1000 que te cobra el banco cada vez que sale plata de tus cuentas. Es un cálculo con tus movimientos: no se suma a tus gastos.</p>
+      <p className="sub">
+        El 4x1000 que te cobra el banco cada vez que sale plata de tus cuentas. La app lo descuenta como gasto "Gravamen financiero" de la cuenta de donde salió.
+      </p>
       <div className="gmf-cifra">
         <span className="etiqueta">4x1000 de {nombreMes(mes, false).toLowerCase()}</span>
         <strong>{pesos(g.total)}</strong>
-        {anotado > 0 && <span className="muted">Anotaste {pesos(anotado)} como gasto</span>}
+        {faltante >= 1 ? (
+          <span className="muted">
+            Registrado como gasto: {pesos(anotado)} · faltan {pesos(faltante)}
+          </span>
+        ) : (
+          anotado > 0 && <span className="muted">Registrado como gasto: {pesos(anotado)}</span>
+        )}
       </div>
+      {faltante >= 1 && (
+        <button className="btn" disabled={registrando} onClick={registrarMes}>
+          {registrando ? 'Registrando…' : `Registrar el 4x1000 de ${nombreMes(mes, false).toLowerCase()}`}
+        </button>
+      )}
       {g.cuentas.length > 0 && (
         <ul className="lista-simple">
           {g.cuentas.map((c) => (
@@ -232,6 +264,10 @@ function DetalleGmf({ mes, rec, onMarcar }: { mes: string; rec: Recomendacion | 
       <section>
         <h3>Cómo funciona</h3>
         <ul className="lista-puntos">
+          <li>
+            En el mes en curso, cada vez que registras un gasto, un pago o una transferencia, la app descuenta el 4x1000 de esa cuenta como gasto "Gravamen
+            financiero". Si editas o borras el movimiento, el cobro se ajusta o se borra con él. Los meses anteriores se registran con el botón de cada mes.
+          </li>
           <li>
             Cada pago, retiro o transferencia que sale de una cuenta de ahorros, corriente o billetera paga {TARIFA_GMF * 1000} por cada mil ({pesos(TARIFA_GMF * 1_000_000)} por
             cada millón).

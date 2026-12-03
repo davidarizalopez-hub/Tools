@@ -1,5 +1,5 @@
-import type { Datos, MedioPago } from './types'
-import { mesDe, normalizar, sumarMeses } from './format'
+import type { Datos, MedioPago, Movimiento } from './types'
+import { mesDe, normalizar, pesos, sumarMeses } from './format'
 
 /**
  * Gravamen a los Movimientos Financieros (4x1000), Estatuto Tributario arts. 871 y 879.
@@ -37,16 +37,103 @@ export const cuentaExenta = (datos: Datos) => datos.medios_pago.find((m) => m.ex
 
 /** Lo que salió de cada cuenta en el mes: gastos pagados desde ella y transferencias hacia otras. */
 export function debitosDelMes(datos: Datos, mes: string): Map<string, number> {
-  const anotado = new Set(datos.categorias.filter((c) => esCategoriaGMF(c.nombre)).map((c) => c.id))
+  const anotado = idsCategoriaGMF(datos)
   const cuentas = new Set(datos.medios_pago.filter(pagaGMF).map((m) => m.id))
   const d = new Map<string, number>()
   for (const m of datos.movimientos) {
     if (m.tipo === 'ingreso' || !m.medio_pago_id || !cuentas.has(m.medio_pago_id) || mesDe(m.fecha) !== mes) continue
-    // El 4x1000 que ya anotó no vuelve a pagar 4x1000.
-    if (m.categoria_id && anotado.has(m.categoria_id)) continue
+    // El 4x1000 (anotado a mano o registrado por la app) no vuelve a pagar 4x1000.
+    if (esCobroGMF(m, anotado)) continue
     d.set(m.medio_pago_id, (d.get(m.medio_pago_id) ?? 0) + m.valor)
   }
   return d
+}
+
+const idsCategoriaGMF = (datos: Datos) => new Set(datos.categorias.filter((c) => esCategoriaGMF(c.nombre)).map((c) => c.id))
+
+/** Cobro de 4x1000 que la app registró sola, enlazado al movimiento que lo causó. */
+export const esGmfAutomatico = (m: Movimiento) => m.origen === 'automatico' && !!m.movimiento_origen_id
+
+const esCobroGMF = (m: Movimiento, anotado: Set<string>) => esGmfAutomatico(m) || (!!m.categoria_id && anotado.has(m.categoria_id))
+
+/** Nombre con el que la app registra el 4x1000 (y crea el tipo de egreso si no existe). */
+export const NOMBRE_GMF = 'Gravamen financiero (4x1000)'
+
+/** Lo que hay que crear, cambiar y borrar para dejar al día el 4x1000 registrado de una cuenta en un mes. */
+export interface PlanGMF {
+  crear: Movimiento[]
+  actualizar: { id: string; cambios: Partial<Movimiento> }[]
+  eliminar: string[]
+}
+
+export const planVacio = (p: PlanGMF) => !p.crear.length && !p.actualizar.length && !p.eliminar.length
+
+/**
+ * Calcula el 4x1000 de cada salida de una cuenta en un mes, como lo cobra el banco: 0,4 % de cada
+ * pago, retiro o transferencia; en la cuenta exenta (350 UVT) y en las billeteras de bajo monto
+ * (65 UVT), solo de lo que pasa del tope del mes, en orden de fecha. Lo compara con los cobros
+ * automáticos ya registrados y dice qué crear, cambiar o borrar.
+ */
+export function planGMF(datos: Datos, cuentaId: string, mes: string, categoriaId: string, crearId: () => string): PlanGMF {
+  const cuenta = datos.medios_pago.find((m) => m.id === cuentaId)
+  const anotado = idsCategoriaGMF(datos)
+  // Salidas de la cuenta en el mes, por fecha y, el mismo día, en el orden en que se registraron.
+  const salidas =
+    cuenta && pagaGMF(cuenta)
+      ? datos.movimientos
+          .map((m, i) => ({ m, i }))
+          .filter(({ m }) => m.medio_pago_id === cuentaId && m.tipo !== 'ingreso' && mesDe(m.fecha) === mes && !esCobroGMF(m, anotado))
+          .sort((a, b) => a.m.fecha.localeCompare(b.m.fecha) || a.i - b.i)
+          .map(({ m }) => m)
+      : []
+  const tope = !cuenta ? 0 : cuenta.id === cuentaExenta(datos)?.id ? topeExenta(mes) : cuenta.tipo === 'billetera' ? topeBajoMonto(mes) : 0
+
+  const deseado = new Map<string, Omit<Movimiento, 'id'>>()
+  let acumulado = 0
+  for (const s of salidas) {
+    const exento = Math.max(0, Math.min(s.valor, tope - acumulado))
+    acumulado += s.valor
+    const valor = Math.round((s.valor - exento) * TARIFA_GMF)
+    if (valor <= 0) continue
+    deseado.set(s.id, {
+      tipo: 'egreso',
+      fecha: s.fecha,
+      valor,
+      medio_pago_id: cuentaId,
+      medio_destino_id: null,
+      categoria_id: categoriaId,
+      cliente_id: null,
+      compromiso_id: null,
+      proveedor: null,
+      descripcion: `4x1000 de ${pesos(s.valor)}${s.descripcion ? ` · ${s.descripcion}` : s.proveedor ? ` · ${s.proveedor}` : ''}`,
+      cuotas: 1,
+      comentarios: exento > 0 ? `Exento hasta el tope del mes: ${pesos(exento)}` : null,
+      origen: 'automatico',
+      movimiento_origen_id: s.id,
+    })
+  }
+
+  // Cobros ya registrados que tocan esta cuenta y mes: los de sus salidas o los que estaban aquí.
+  const ids = new Set(salidas.map((s) => s.id))
+  const existentes = datos.movimientos.filter(
+    (m) => esGmfAutomatico(m) && (ids.has(m.movimiento_origen_id!) || (m.medio_pago_id === cuentaId && mesDe(m.fecha) === mes)),
+  )
+  const plan: PlanGMF = { crear: [], actualizar: [], eliminar: [] }
+  const cubiertos = new Set<string>()
+  for (const e of existentes) {
+    const d = deseado.get(e.movimiento_origen_id!)
+    // Sin cobro que corresponda (o repetido): se borra.
+    if (!d || cubiertos.has(e.movimiento_origen_id!)) {
+      plan.eliminar.push(e.id)
+      continue
+    }
+    cubiertos.add(e.movimiento_origen_id!)
+    const cambios: Partial<Movimiento> = {}
+    for (const k of ['valor', 'fecha', 'medio_pago_id', 'descripcion', 'comentarios'] as const) if (e[k] !== d[k]) Object.assign(cambios, { [k]: d[k] })
+    if (Object.keys(cambios).length) plan.actualizar.push({ id: e.id, cambios })
+  }
+  for (const [origenId, d] of deseado) if (!cubiertos.has(origenId)) plan.crear.push({ id: crearId(), ...d })
+  return plan
 }
 
 export interface GmfCuenta {
@@ -85,8 +172,8 @@ export function gmfDelMes(datos: Datos, mes: string, exentaId: string | null = c
 
 /** 4x1000 que el usuario anotó como gasto en el mes. */
 export function gmfAnotado(datos: Datos, mes: string): number {
-  const anotado = new Set(datos.categorias.filter((c) => esCategoriaGMF(c.nombre)).map((c) => c.id))
-  return datos.movimientos.filter((m) => m.tipo === 'egreso' && m.categoria_id && anotado.has(m.categoria_id) && mesDe(m.fecha) === mes).reduce((s, m) => s + m.valor, 0)
+  const anotado = idsCategoriaGMF(datos)
+  return datos.movimientos.filter((m) => m.tipo === 'egreso' && mesDe(m.fecha) === mes && esCobroGMF(m, anotado)).reduce((s, m) => s + m.valor, 0)
 }
 
 export interface Escenario {

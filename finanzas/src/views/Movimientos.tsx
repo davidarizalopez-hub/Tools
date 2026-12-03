@@ -93,6 +93,7 @@ export function Movimientos({ mes, setMes }: { mes: string; setMes: (m: string) 
                       {m.tipo !== 'transferencia' && (
                         <span className="fila-mov-medio">
                           {nombre(m.medio_pago_id)}
+                          {m.origen === 'automatico' ? ' · automático' : ''}
                           {m.cuotas > 1 ? ` · ${m.cuotas} cuotas` : ''}
                           {m.moneda && m.moneda !== 'COP' && m.valor_moneda ? ` · ${formatoMoneda(m.valor_moneda, m.moneda)} a $ ${conDecimales(m.tasa_cambio ?? 0)}` : ''}
                         </span>

@@ -73,11 +73,17 @@ create table if not exists public.movimientos (
   descripcion text,
   cuotas integer not null default 1 check (cuotas >= 1),
   comentarios text,
-  origen text not null default 'manual' check (origen in ('manual', 'excel', 'pantallazo', 'correo')),
+  origen text not null default 'manual' check (origen in ('manual', 'excel', 'pantallazo', 'correo', 'automatico')),
   created_at timestamptz not null default now()
 );
 
 create index if not exists movimientos_usuario_fecha on public.movimientos (user_id, fecha desc);
+
+-- 4x1000 que registra la app: cada cobro queda enlazado al movimiento que lo causó y se borra con él.
+alter table public.movimientos add column if not exists movimiento_origen_id uuid references public.movimientos (id) on delete cascade;
+create index if not exists movimientos_origen_gmf on public.movimientos (movimiento_origen_id) where movimiento_origen_id is not null;
+alter table public.movimientos drop constraint if exists movimientos_origen_check;
+alter table public.movimientos add constraint movimientos_origen_check check (origen in ('manual', 'excel', 'pantallazo', 'correo', 'automatico'));
 
 -- Movimientos escritos en dólares o euros: el valor sigue en pesos; se guarda el monto original y la tasa.
 alter table public.movimientos add column if not exists moneda text not null default 'COP' check (moneda in ('COP', 'USD', 'EUR'));

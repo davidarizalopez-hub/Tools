@@ -3,7 +3,8 @@ export type TipoCategoria = 'egreso' | 'ingreso'
 export type Naturaleza = 'fijo' | 'variable' | 'ahorro'
 export type TipoMedio = 'ahorros' | 'corriente' | 'billetera' | 'tarjeta_credito' | 'efectivo' | 'otro'
 export type TipoCompromiso = 'tarjeta' | 'credito' | 'prestamo' | 'suscripcion' | 'servicio' | 'otro'
-export type Origen = 'manual' | 'excel' | 'pantallazo' | 'correo'
+/** 'automatico': lo registró la app sola (por ahora, el 4x1000 de otro movimiento). */
+export type Origen = 'manual' | 'excel' | 'pantallazo' | 'correo' | 'automatico'
 
 export interface MedioPago {
   id: string
@@ -76,6 +77,8 @@ export interface Movimiento {
   moneda?: import('./monedas').Moneda
   valor_moneda?: number | null
   tasa_cambio?: number | null
+  /** En un cobro automático (4x1000), el movimiento que lo causó. Se borra con él. */
+  movimiento_origen_id?: string | null
 }
 
 export interface Datos {

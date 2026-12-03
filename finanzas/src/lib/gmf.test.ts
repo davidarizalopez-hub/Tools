@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { debitosDelMes, gmfAnotado, gmfDelMes, mesesParaAnalizar, recomendarExenta, topeBajoMonto, topeExenta, uvtDe } from './gmf'
+import { debitosDelMes, gmfAnotado, gmfDelMes, mesesParaAnalizar, planGMF, planVacio, recomendarExenta, topeBajoMonto, topeExenta, uvtDe } from './gmf'
+import { pesos } from './format'
 import { datosVacios, type Categoria, type Datos, type MedioPago, type Movimiento } from './types'
 
 const medio = (id: string, tipo: MedioPago['tipo'], exenta = false): MedioPago => ({ id, nombre: id, tipo, saldo_inicial: 0, activo: true, exenta_gmf: exenta })
@@ -119,5 +120,93 @@ describe('mesesParaAnalizar', () => {
   it('toma solo los meses con movimientos del último año, sin pasar del mes elegido', () => {
     const movs = ['2025-01-05', '2025-02-05', '2025-11-30', '2025-12-01', '2026-10-05', '2026-11-01', '2026-12-01'].map((fecha) => mov({ fecha }))
     expect(mesesParaAnalizar(datos(movs), '2026-11')).toEqual(['2026-11', '2026-10', '2025-12'])
+  })
+})
+
+describe('planGMF (4x1000 automático)', () => {
+  let k = 0
+  const id = () => `g${++k}`
+  /** Aplica un plan a los datos, como lo haría la app. */
+  const aplicar = (d: Datos, plan: ReturnType<typeof planGMF>): Datos => ({
+    ...d,
+    movimientos: [
+      ...d.movimientos
+        .filter((m) => !plan.eliminar.includes(m.id))
+        .map((m) => {
+          const u = plan.actualizar.find((x) => x.id === m.id)
+          return u ? { ...m, ...u.cambios } : m
+        }),
+      ...plan.crear,
+    ],
+  })
+
+  it('cobra 0,4 % de cada salida de una cuenta que no es la exenta', () => {
+    const d = datos([mov({ id: 'a', valor: 1_000_000 }), mov({ id: 'b', tipo: 'transferencia', categoria_id: null, valor: 500_000, medio_destino_id: 'tdc' })])
+    const plan = planGMF(d, 'banco', '2026-10', 'gmf', id)
+    expect(plan.crear.map((m) => [m.movimiento_origen_id, m.valor])).toEqual([
+      ['a', 4_000],
+      ['b', 2_000],
+    ])
+    expect(plan.crear[0]).toMatchObject({ tipo: 'egreso', medio_pago_id: 'banco', categoria_id: 'gmf', origen: 'automatico', fecha: '2026-10-10' })
+  })
+
+  it('en la cuenta exenta solo cobra lo que pasa del tope del mes, en orden de fecha', () => {
+    // Registrados en desorden: el del día 20 primero.
+    const d = datos(
+      [
+        mov({ id: 'tarde', fecha: '2026-12-20', valor: 10_000_000 }),
+        mov({ id: 'temprano', fecha: '2026-12-05', valor: 10_000_000 }),
+        mov({ id: 'despues', fecha: '2026-12-28', valor: 1_000_000 }),
+      ],
+      'banco',
+    )
+    const plan = planGMF(d, 'banco', '2026-12', 'gmf', id)
+    expect(plan.crear.map((m) => [m.movimiento_origen_id, m.valor])).toEqual([
+      // 20 M − 18.330.900 = 1.669.100 → 6.676
+      ['tarde', 6_676],
+      ['despues', 4_000],
+    ])
+    expect(plan.crear[0].comentarios).toContain('8.330.900')
+  })
+
+  it('en una billetera de bajo monto solo cobra lo que pasa de 65 UVT', () => {
+    const plan = planGMF(datos([mov({ medio_pago_id: 'nequi', valor: 4_000_000 })]), 'nequi', '2026-10', 'gmf', id)
+    expect(plan.crear.map((m) => m.valor)).toEqual([Math.round((4_000_000 - 3_404_310) * 0.004)])
+  })
+
+  it('no cobra ingresos, tarjeta de crédito, efectivo ni el mismo 4x1000', () => {
+    const d = datos([
+      mov({ tipo: 'ingreso', categoria_id: null, valor: 9_000_000 }),
+      mov({ medio_pago_id: 'tdc' }),
+      mov({ medio_pago_id: 'efectivo' }),
+      mov({ categoria_id: 'gmf', valor: 6_000 }),
+    ])
+    for (const cuenta of ['banco', 'tdc', 'efectivo']) expect(planVacio(planGMF(d, cuenta, '2026-10', 'gmf', id))).toBe(true)
+  })
+
+  it('no repite: si ya está al día no hace nada', () => {
+    const d0 = datos([mov({ id: 'a', valor: 1_000_000 })])
+    const d1 = aplicar(d0, planGMF(d0, 'banco', '2026-10', 'gmf', id))
+    expect(planVacio(planGMF(d1, 'banco', '2026-10', 'gmf', id))).toBe(true)
+  })
+
+  it('actualiza el cobro si cambia el valor y lo borra si el movimiento desaparece', () => {
+    const d0 = datos([mov({ id: 'a', valor: 1_000_000 })])
+    const d1 = aplicar(d0, planGMF(d0, 'banco', '2026-10', 'gmf', id))
+    const cobro = d1.movimientos.find((m) => m.movimiento_origen_id === 'a')!
+    const d2 = { ...d1, movimientos: d1.movimientos.map((m) => (m.id === 'a' ? { ...m, valor: 2_000_000 } : m)) }
+    expect(planGMF(d2, 'banco', '2026-10', 'gmf', id).actualizar).toEqual([{ id: cobro.id, cambios: { valor: 8_000, descripcion: `4x1000 de ${pesos(2_000_000)}` } }])
+    const d3 = { ...d1, movimientos: d1.movimientos.filter((m) => m.id !== 'a') }
+    expect(planGMF(d3, 'banco', '2026-10', 'gmf', id)).toEqual({ crear: [], actualizar: [], eliminar: [cobro.id] })
+  })
+
+  it('si el movimiento pasa a la cuenta exenta, el cobro desaparece de la cuenta anterior', () => {
+    const d0 = datos([mov({ id: 'a', valor: 1_000_000 })], 'nomina')
+    const d1 = aplicar(d0, planGMF(d0, 'banco', '2026-10', 'gmf', id))
+    const d2 = { ...d1, movimientos: d1.movimientos.map((m) => (m.id === 'a' ? { ...m, medio_pago_id: 'nomina' } : m)) }
+    // Primero la cuenta vieja, luego la nueva, como lo hace la app.
+    const d3 = aplicar(d2, planGMF(d2, 'banco', '2026-10', 'gmf', id))
+    const d4 = aplicar(d3, planGMF(d3, 'nomina', '2026-10', 'gmf', id))
+    expect(d4.movimientos.filter((m) => m.origen === 'automatico')).toEqual([])
   })
 })

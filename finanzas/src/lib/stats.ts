@@ -345,7 +345,7 @@ export function consejos(datos: Datos, mes: string): Consejo[] {
     lista.push({
       nivel: 'info',
       titulo: 'Pagaste 4x1000',
-      detalle: `Fueron ${pesos(gmf.reduce((s, m) => s + m.valor, 0))}. Puedes marcar una cuenta como exenta del GMF en tu banco (hasta unos 350 UVT al mes) para no pagarlo.`,
+      detalle: `Fueron ${pesos(gmf.reduce((s, m) => s + m.valor, 0))}. En "Gastos ocultos" ves de qué cuenta salió y cómo pagar menos.`,
     })
   }
   return lista

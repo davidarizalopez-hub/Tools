@@ -46,7 +46,13 @@ export function Registrar(props: { inicial?: Movimiento; borrador?: Borrador; on
   const [cuotas, setCuotas] = useState(String(inicial?.cuotas ?? 1))
   const [comentarios, setComentarios] = useState(inicial?.comentarios ?? borrador?.comentarios ?? '')
   const [origen, setOrigen] = useState<Movimiento['origen']>(inicial?.origen ?? (borrador ? (borrador.origen ?? 'pantallazo') : 'manual'))
-  const [alertas, setAlertas] = useState<string[]>(() => (borrador ? alertasDe(borrador, datos.movimientos) : []))
+  const [alertas, setAlertas] = useState<string[]>(() =>
+    borrador
+      ? alertasDe(borrador, datos.movimientos)
+      : inicial?.origen === 'automatico'
+        ? ['Este 4x1000 lo calcula la app a partir de otro movimiento. Si cambias ese movimiento, se vuelve a calcular.']
+        : [],
+  )
   const [leyendo, setLeyendo] = useState(false)
   const [lote, setLote] = useState<{ archivos: File[]; previos: LeidoPrevio[] } | null>(null)
   const [crearCompromiso, setCrearCompromiso] = useState(true)

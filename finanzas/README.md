@@ -126,6 +126,22 @@ Si tu base de datos se creó antes de esta fase, vuelve a ejecutar
 [`supabase/schema.sql`](supabase/schema.sql) en el **SQL Editor**: crea la tabla `pendientes` sin
 tocar tus datos.
 
+## 4x1000 automático ("Gravamen financiero")
+
+Cada vez que sale plata de una cuenta de ahorros, corriente o billetera (un gasto, un pago o una
+transferencia), la app registra el 4x1000 como un gasto **"Gravamen financiero (4x1000)"** en esa misma
+cuenta, como lo cobra el banco:
+
+- **Cuentas que no son la exenta:** 0,4 % de cada salida.
+- **Cuenta exenta** (Ajustes → Catálogos → Medios, o la pregunta de *Gastos ocultos*): no paga hasta
+  350 UVT al mes; lo que pase de ese tope paga 0,4 %, en orden de fecha.
+- **Nequi y Daviplata** (billeteras de bajo monto): no pagan hasta 65 UVT al mes.
+- Las compras con tarjeta de crédito, el efectivo y los ingresos no pagan.
+
+Cada cobro queda enlazado a su movimiento: si lo editas, el cobro se recalcula; si lo borras, se borra
+con él. Se hace solo en el mes en curso; para otros meses, *Gastos ocultos* muestra cuánto falta y el
+botón **Registrar el 4x1000 de {mes}** (se calcula con la cuenta exenta de hoy).
+
 ## Gastos e ingresos en dólares o euros
 
 En **Registrar**, un gasto o un ingreso se puede escribir en **COP** (por defecto), **USD** o **EUR**.
