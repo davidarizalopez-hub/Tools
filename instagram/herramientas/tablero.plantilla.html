@@ -40,11 +40,12 @@ a{color:var(--oro-claro)}
 .telefono{background:var(--carbon);border:1px solid var(--linea);border-radius:28px;padding:18px 0 0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);overflow:hidden}
 @media (max-width:900px){.telefono{position:static;max-width:440px;width:100%;margin:0 auto}}
 .perfil{display:flex;gap:14px;align-items:center;padding:0 16px 14px}
-.avatar{width:64px;height:64px;border-radius:50%;background:var(--metal);display:grid;place-items:center;font-family:var(--f-display);font-size:24px;color:var(--negro);flex:none;box-shadow:0 0 0 2px var(--carbon),0 0 0 4px var(--oro)}
+.avatar{width:64px;height:64px;border-radius:50%;background:#0B0A08;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--carbon),0 0 0 4px var(--oro)}
+.avatar img{height:46px;display:block}
 .perfil strong{color:var(--hueso);font-size:15px}
 .perfil p{font-size:13px;color:var(--gris);line-height:1.4}
-.columnas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linea)}
-.columnas span{text-align:center;padding:8px 0;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--oro)}
+.columnas{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;border-top:1px solid var(--linea)}
+.columnas span{text-align:center;padding:8px 4px;line-height:1.35;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--oro)}
 .cuadricula{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--negro)}
 .celda{position:relative;aspect-ratio:3/4;max-width:100%;border:0;padding:0;background:var(--panel);cursor:pointer;overflow:hidden;display:block}
 .celda img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
@@ -143,13 +144,13 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
   <div class="mesa">
     <aside class="telefono" aria-label="Vista previa del perfil">
       <div class="perfil">
-        <div class="avatar" aria-hidden="true">TP</div>
+        <div class="avatar" aria-hidden="true"><img src="__ISOTIPO__" alt=""></div>
         <div>
           <strong>theprocess.ts</strong>
           <p>Programación y entrenamiento CrossFit<br>Train hard · enjoy the process<br>thefitprocess.com</p>
         </div>
       </div>
-      <div class="columnas" aria-hidden="true"><span>VOZ</span><span>CIENCIA</span><span>PROGRAMA</span></div>
+      <div class="columnas" aria-hidden="true"><span>VOZ</span><span>MENTALIDAD<br>Y DISCIPLINA</span><span>PROGRAMA</span></div>
       <div class="cuadricula" id="cuadricula"></div>
     </aside>
 
@@ -169,11 +170,11 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
   </section>
 
   <section class="seccion">
-    <h2>Ciencia en reserva</h2>
-    <p>Estudios recientes para los tips de los martes y viernes. Cada cifra se verifica en el resumen original antes de publicarse.</p>
+    <h2>Estudios en reserva</h2>
+    <p>Estudios recientes para los tips de mentalidad y disciplina (martes y viernes). Cada cifra se verifica en el resumen original antes de publicarse.</p>
     <div class="tabla"><table>
       <thead><tr><th>Estudio</th><th>Dato clave</th><th>Uso</th></tr></thead>
-      <tbody id="ciencia"></tbody>
+      <tbody id="estudios"></tbody>
     </table></div>
   </section>
 
@@ -211,7 +212,7 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const DIAS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-  const PILAR = { programa: 'Programa', ciencia: 'Ciencia', voz: 'Voz' };
+  const PILAR = { programa: 'Programa', mentalidad: 'Mentalidad y disciplina', voz: 'Voz' };
   const FORMATO = { post: 'Post', carrusel: 'Carrusel', reel: 'Reel' };
   function cuando(iso) {
     const [f, h] = iso.split('T'); const [y, m, d] = f.split('-').map(Number); const [hh, mm] = h.split(':').map(Number);
@@ -357,8 +358,8 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
     d.append(cal, el('h3', null, t.tema), el('p', null, t.resumen), el('p', 'angulo', 'Ángulo: ' + t.angulo), fu);
     tc.append(d);
   });
-  const ci = document.getElementById('ciencia');
-  D.temas.ciencia.forEach((s) => {
+  const ci = document.getElementById('estudios');
+  D.temas.estudios.forEach((s) => {
     const tr = el('tr'); const td = el('td'); const a = el('a', null, s.titulo); a.href = s.fuente; a.target = '_blank'; a.rel = 'noopener';
     td.append(a); tr.append(td, el('td', null, s.dato), el('td', null, s.usado)); ci.append(tr);
   });

@@ -22,10 +22,10 @@ Semana nueva = carpeta `semanas/AAAA-Snn` (semana ISO que empieza el lunes sigui
 - `aprobado`: pasa al paso 7.
 - `postura` (reels de opinión): A, B o C del guion; el video se arma con esa postura.
 
-## 2. Investigar (temas calientes + ciencia)
+## 2. Investigar (temas calientes + estudios para mentalidad y disciplina)
 
 - Temas de CrossFit más comentados de la semana: buscar en Morning Chalk Up, The Barbell Spin, BoxRox, games.crossfit.com, Reddit r/crossfit. Elegir 1 para el reel de opinión y proponer 3 posturas.
-- Ciencia: 2 estudios recientes (PubMed, JISSN, Nutrients, Sports Medicine). Leer el resumen original; nunca publicar una cifra sacada solo de un buscador.
+- Estudios: 2 recientes (PubMed, JISSN, Nutrients, Sports Medicine) para los tips de mentalidad y disciplina. Leer el resumen original; nunca publicar una cifra sacada solo de un buscador. Se cuentan como coach ("lo que dice un estudio", "cómo lo aplico"), no como científico: no usar la palabra "ciencia" en posts, captions ni hashtags.
 - Guardar en `semanas/AAAA-Snn/temas.json` con fuentes.
 
 ## 3. Escribir el plan
@@ -46,7 +46,7 @@ WODs: tomarlos de la programación real (cuando el dueño dé acceso). Hasta ent
 node herramientas/render.mjs semanas/AAAA-Snn
 ```
 
-Revisar una hoja de contacto (cuadrícula 3×2 con recorte 3:4) antes de seguir: damero correcto, textos sin cortes.
+Revisar una hoja de contacto (cuadrícula 3×2 con recorte 3:4) antes de seguir: damero correcto, textos sin cortes, tildes de títulos que no choquen con la línea de arriba.
 
 ## 6. Publicar el tablero para aprobación
 
@@ -67,6 +67,7 @@ Solo cuando la marca "The Process" exista en Metricool con @theprocess.ts (y la 
 ## Reglas
 
 - La cuadrícula solo recibe los 6 posts del plan. Lo demás va a Historias.
+- El logo no se modifica nunca (ver `marca.md`): solo se escala; sobre dorado va con placa negra.
 - Información de salud siempre con fuente y aviso educativo.
 - No publicar nada en la marca `communitycupbaq`.
 - Si algo de `pendientes.json` bloquea, decirlo en el resumen de la semana en lugar de improvisar.

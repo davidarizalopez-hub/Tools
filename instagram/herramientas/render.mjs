@@ -1,4 +1,4 @@
-// Renderiza los posts de una semana a PNG con las plantillas de marca.
+// Renderiza los posts de una semana a JPEG con las plantillas de marca.
 // Uso: node herramientas/render.mjs semanas/2026-S49
 // Lee <semana>/plan.json y escribe <semana>/render/<slot>-<n>.jpg (JPEG, listo para Instagram)
 
@@ -21,6 +21,8 @@ const plan = JSON.parse(readFileSync(join(semanaDir, 'plan.json'), 'utf8'));
 const b64 = (p) => readFileSync(p).toString('base64');
 const fuente = (pkg, archivo) =>
   `data:font/woff2;base64,${b64(join(RAIZ, 'node_modules/@fontsource', pkg, 'files', archivo))}`;
+// Logo oficial vectorizado (marca/logo-horizontal.svg). No se modifica: solo se escala.
+const LOGO = `data:image/svg+xml;base64,${b64(join(RAIZ, 'marca', 'logo-horizontal.svg'))}`;
 const imagen = (rel) => {
   const p = resolve(semanaDir, rel);
   const tipo = extname(p).toLowerCase() === '.png' ? 'png' : 'jpeg';
@@ -55,10 +57,11 @@ body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
 
 /* cabecera */
 .cab{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
-.marca{display:flex;flex-direction:column;gap:6px}
-.marca b{font-family:Anton;font-weight:400;font-size:40px;letter-spacing:.14em;line-height:1}
+.marca{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.marca img{display:block;height:68px}
+/* el logo es dorado: en casillas doradas va sobre una placa negra para no perderse (el logo no se recolorea) */
+.oro .marca img{box-sizing:content-box;background:var(--negro);padding:12px 16px}
 .marca small{font-family:Plex;font-size:15px;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
-.negro .marca b{color:var(--oro)}
 .pilar{font-family:Plex;font-weight:600;font-size:19px;letter-spacing:.2em;text-transform:uppercase;
   padding:12px 18px;border:2px solid currentColor;line-height:1}
 .negro .pilar{color:var(--oro)}
@@ -131,11 +134,11 @@ const DIAS = ['L', 'M', 'X', 'J', 'V', 'S'];
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const lineas = (s = '') => esc(s).replace(/\n/g, '<br>');
 
-const NOMBRE_PILAR = { programa: 'Programa', ciencia: 'Ciencia', voz: 'Voz' };
+const NOMBRE_PILAR = { programa: 'Programa', mentalidad: 'Mentalidad y disciplina', voz: 'Voz' };
 
 function cabecera(post) {
   return `<div class="cab">
-    <div class="marca"><b>THE PROCESS</b><small>Train hard · enjoy the process</small></div>
+    <div class="marca"><img src="${LOGO}" alt="The Process"><small>Train hard · enjoy the process</small></div>
     <div class="pilar">${esc(NOMBRE_PILAR[post.pilar] || post.pilar)}</div>
   </div>`;
 }

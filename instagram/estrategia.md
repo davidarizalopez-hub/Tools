@@ -4,16 +4,16 @@
 
 Seis posts por semana, de lunes a sábado, siempre en el mismo orden. Como la cuadrícula de Instagram tiene 3 columnas y cada semana suma 6 posts (un múltiplo de 3), dos cosas se mantienen solas:
 
-- **Cada columna es un pilar.** Izquierda = VOZ (reels), centro = CIENCIA (carruseles), derecha = PROGRAMA (WODs y planes).
+- **Cada columna es un pilar.** Izquierda = VOZ (reels), centro = MENTALIDAD Y DISCIPLINA (carruseles), derecha = PROGRAMA (WODs y planes).
 - **Damero negro/oro.** Los posts alternan casilla negra y dorada. Con 3 columnas (número impar), alternar produce un tablero de ajedrez perfecto en el perfil.
 
 | Día | Slot | Pilar | Formato | Casilla | Columna |
 |---|---|---|---|---|---|
 | Lunes | 1 | Programa | WOD de thefitprocess.com | Negra | Derecha |
-| Martes | 2 | Ciencia | Tip de la semana (carrusel) | Dorada | Centro |
+| Martes | 2 | Mentalidad y disciplina | Tip de la semana: nutrición, suplementación o recuperación contado como hábito (carrusel) | Dorada | Centro |
 | Miércoles | 3 | Voz | Reel IA: mi opinión sobre el tema caliente | Negra | Izquierda |
 | Jueves | 4 | Programa | Planes y promociones 2027, o segundo WOD | Dorada | Derecha |
-| Viernes | 5 | Ciencia | Estudio, recuperación o periodización (carrusel) | Negra | Centro |
+| Viernes | 5 | Mentalidad y disciplina | Periodización, constancia, cabeza para competir o un estudio reciente (carrusel) | Negra | Centro |
 | Sábado | 6 | Voz | Reel de campaña para captar seguidores | Dorada | Izquierda |
 
 **Regla de oro:** nada más entra a la cuadrícula. Lo extra (repost, avisos, encuestas, historias del box) va a Historias o como reel con "mostrar en el feed" apagado (`showReelOnFeed: false` en Metricool). Si un post falla o se borra, el damero se rompe: se repone en el mismo slot.
@@ -21,7 +21,7 @@ Seis posts por semana, de lunes a sábado, siempre en el mismo orden. Como la cu
 ## Pilares
 
 1. **Programa** (punto 1 y 3 del pedido): WODs reales de la programación y posts de planes y promociones 2027.
-2. **Ciencia** (punto 2): rotación de temas — nutrición, estudios recientes, recuperación, suplementación, periodización. Cada dato con fuente revisada.
+2. **Mentalidad y disciplina** (punto 2): rotación de temas — nutrición, estudios recientes, recuperación, suplementación, periodización — siempre aterrizados a hábitos, constancia y mentalidad de atleta. La voz es de coach, no de científico: "lo que dice un estudio" y "cómo lo aplico", nunca "la ciencia dice". Cada dato con fuente revisada.
 3. **Voz** (puntos 4 y 5): el reel de opinión sobre el tema más comentado de CrossFit esa semana, y el reel de campaña (retos, tendencias en alta demanda).
 
 ## Campañas de captación

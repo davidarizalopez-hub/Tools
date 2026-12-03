@@ -30,7 +30,7 @@
     {
       "slot": 2,
       "fecha": "2026-12-01T12:15:00",
-      "pilar": "ciencia",
+      "pilar": "mentalidad",
       "tono": "oro",
       "formato": "carrusel",
       "tema": "Suplementación: creatina + carbohidratos",
@@ -44,10 +44,10 @@
         { "tipo": "punto", "tono": "negro", "eyebrow": "El estudio", "titulo": "60 atletas,\n4 grupos", "items": ["Creatina sola", "Creatina + carbohidrato", "Creatina + carbohidrato + proteína", "Placebo"], "fuente": "Scientific Reports · marzo 2026 · prueba de sprints repetidos" },
         { "tipo": "punto", "tono": "negro", "eyebrow": "El hallazgo", "dato": "+5–10 %", "titulo": "de potencia media", "texto": "Los dos grupos que tomaron creatina junto con carbohidratos (con o sin proteína) subieron entre 5 y 10 % su potencia media en sprints repetidos frente a su punto de partida." },
         { "tipo": "punto", "tono": "negro", "eyebrow": "Cómo aplicarlo", "titulo": "Simple y constante", "items": ["3–5 g de creatina monohidrato al día, todos los días", "Tómala con una comida que tenga carbohidratos: arroz, avena, fruta", "La constancia importa más que la hora exacta", "Si tienes una condición médica, consúltalo antes"] },
-        { "tipo": "punto", "eyebrow": "Guárdalo", "titulo": "Cada martes,\nun tip con ciencia", "texto": "Compártelo con tu compañero de WOD que siempre pregunta qué suplementos tomar." }
+        { "tipo": "punto", "eyebrow": "Guárdalo", "titulo": "Disciplina\ndiaria", "texto": "Cada martes, un tip para tu proceso. Lo que haces todos los días pesa más que el suplemento perfecto. Compártelo con tu compañero de WOD." }
       ],
-      "caption": "¿Creatina sola o con carbohidratos? 🧪\n\nUn estudio publicado en Scientific Reports (marzo 2026) comparó 4 grupos en una prueba de sprints repetidos. Los que combinaron creatina con carbohidratos mejoraron entre 5 y 10 % su potencia media frente a su punto de partida.\n\nLo práctico:\n→ 3–5 g de creatina monohidrato al día\n→ con una comida que tenga carbohidratos\n→ todos los días, sin obsesionarte con la hora\n\nGuárdalo y compártelo con quien siempre pregunta qué suplementos tomar.\n\nInformación educativa; no reemplaza la consulta con tu médico o nutricionista.",
-      "hashtags": ["#creatina", "#nutriciondeportiva", "#suplementacion", "#cienciadeldeporte", "#crossfit", "#theprocess"]
+      "caption": "¿Creatina sola o con carbohidratos? ⚡\n\nUn estudio publicado en Scientific Reports (marzo 2026) comparó 4 grupos en una prueba de sprints repetidos. Los que combinaron creatina con carbohidratos mejoraron entre 5 y 10 % su potencia media frente a su punto de partida.\n\nLo práctico:\n→ 3–5 g de creatina monohidrato al día\n→ con una comida que tenga carbohidratos\n→ todos los días, sin obsesionarte con la hora\n\nLa clave no es el suplemento: es la constancia. Disciplina > motivación.\n\nGuárdalo y compártelo con quien siempre pregunta qué suplementos tomar.\n\nInformación educativa; no reemplaza la consulta con tu médico o nutricionista.",
+      "hashtags": ["#creatina", "#nutriciondeportiva", "#suplementacion", "#disciplina", "#crossfit", "#theprocess"]
     },
     {
       "slot": 3,
@@ -96,7 +96,7 @@
     {
       "slot": 5,
       "fecha": "2026-12-04T12:15:00",
-      "pilar": "ciencia",
+      "pilar": "mentalidad",
       "tono": "negro",
       "formato": "carrusel",
       "tema": "Periodización: 11 semanas para el Open 2027",

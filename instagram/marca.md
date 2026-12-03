@@ -27,8 +27,8 @@ Las fuentes vienen de `@fontsource` (ver `package.json`), así el render no depe
 
 ## Elementos fijos de cada post
 
-1. **Marca** arriba a la izquierda: THE PROCESS + lema.
-2. **Pilar** arriba a la derecha: VOZ, CIENCIA o PROGRAMA (coincide con la columna de la cuadrícula).
+1. **Logo** arriba a la izquierda (`marca/logo-horizontal.svg`) + lema. En casillas doradas va sobre una placa negra.
+2. **Pilar** arriba a la derecha: VOZ, MENTALIDAD Y DISCIPLINA o PROGRAMA (coincide con la columna de la cuadrícula).
 3. **Barra del proceso** abajo a la izquierda: seis segmentos L M X J V S; el encendido es el día del post.
 4. **Handle** abajo a la derecha: @theprocess.ts + código de semana (2026-S49) y número de slide.
 
@@ -41,8 +41,19 @@ Las fuentes vienen de `@fontsource` (ver `package.json`), así el render no depe
 
 ## Tono de voz
 
-Directo, de coach a atleta, con datos. Tuteo. Una idea por slide. Cifras con su fuente. Sin promesas médicas: los tips de salud cierran con "información educativa; no reemplaza la consulta con tu médico o nutricionista".
+Directo, de coach a atleta. Disciplina y constancia por encima de la motivación. No hablamos como científicos: los estudios se citan con su fuente y se traducen a qué hacer. Tuteo. Una idea por slide. Cifras con su fuente. Sin promesas médicas: los tips de salud cierran con "información educativa; no reemplaza la consulta con tu médico o nutricionista".
 
 ## Logo
 
-Pendiente: hoy se usa el texto THE PROCESS como marca provisional. Si llega un logo, va en `marca/` y se cambia la cabecera en `herramientas/render.mjs`.
+**El logo no se modifica.** Ni colores, ni proporciones, ni tipografía, ni efectos: solo se escala. Tiene dos capas: el mapa con degradado dorado al 50 % de opacidad y el monograma y las letras opacos, cada pieza con su degradado horizontal.
+
+| Archivo | Uso |
+|---|---|
+| `marca/logo-horizontal.svg` / `.png` | Cabecera de los posts, portada de Facebook, web |
+| `marca/isotipo.svg` / `.png` | Monograma solo: avatar, marca de agua, espacios pequeños |
+| `marca/perfil.jpg` | Foto de perfil de Instagram y Facebook (isotipo sobre negro, 1080 × 1080) |
+| `marca/original/` | Archivos originales del dueño (referencia) |
+
+Los SVG salen de `herramientas/vectorizar_logo.py` (traza contornos y mide los degradados del original; diferencia media contra el original menor a 1 sobre 255). Los PNG y la foto de perfil: `node herramientas/marca.mjs`.
+
+Fondos: el logo es dorado, así que va sobre negro o sobre foto oscura. Sobre dorado se pone una placa negra detrás; nunca se recolorea.

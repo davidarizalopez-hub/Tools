@@ -14,10 +14,10 @@ Meta no permite crear páginas por API: la página se crea desde la cuenta perso
 | Nombre | **The Process** (alternativa: *The Fit Process*, igual que la web) |
 | Nombre de usuario | `theprocess.ts` (igual que Instagram); si está ocupado: `thefitprocess` |
 | Categoría | Entrenador personal. Añade "Gimnasio/centro de fitness" solo si tienes sede física |
-| Bio | Programación y entrenamiento funcional con ciencia. Train hard, enjoy the process. |
+| Bio | Programación y entrenamiento funcional con mentalidad y disciplina. Train hard, enjoy the process. |
 | Sitio web | thefitprocess.com (cuando la portada de la web esté lista; antes, mejor no) |
 | Botón de acción | Enviar mensaje (o WhatsApp si tienes número de negocio) |
-| Foto de perfil | `facebook/perfil.jpg` (1080 × 1080; Facebook la recorta en círculo) |
+| Foto de perfil | `facebook/perfil.jpg` (tu isotipo sobre negro, 1080 × 1080; Facebook la recorta en círculo). Es la misma que `marca/perfil.jpg`, úsala también en Instagram |
 | Portada | `facebook/portada.jpg` (1640 × 624; el texto queda dentro de la franja que se ve en celular) |
 
 **Ojo con la marca "CrossFit":** es marca registrada y CrossFit LLC limita su uso en nombres y descripciones de servicios a los afiliados oficiales. Por eso el nombre y la bio no la usan. Si eres afiliado, se puede agregar.
@@ -46,4 +46,4 @@ No actives la publicación automática de Instagram a Facebook de Meta: Metricoo
 | Carrusel | Carrusel | Publicación con varias fotos |
 | Reel | Reel (o Trial Reel en campañas) | Reel de Facebook con la misma portada |
 
-Para regenerar las imágenes: `node herramientas/facebook.mjs` (usa `facebook/fondo-portada.jpg`, generado con Higgsfield).
+Para regenerar las imágenes: `node herramientas/marca.mjs && node herramientas/facebook.mjs` (usa tu logo de `marca/` y `facebook/fondo-portada.jpg`, generado con Higgsfield).

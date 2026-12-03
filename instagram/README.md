@@ -18,10 +18,11 @@ Sistema semi-automático para la cuenta de Instagram (y la página de Facebook) 
 |---|---|
 | `AGENTE.md` | Procedimiento semanal paso a paso |
 | `estrategia.md` | Cuadrícula tablero, pilares, horarios, campañas y presupuesto |
-| `marca.md` | Paleta, tipografía, formatos y tono |
+| `marca.md` + `marca/` | Logo oficial vectorizado (SVG y PNG), foto de perfil, paleta, tipografía, formatos y tono |
 | `facebook.md` + `facebook/` | Kit de la página de Facebook: datos, foto de perfil, portada y paso a paso |
 | `pendientes.json` | Lo que falta del dueño (se muestra en el tablero) |
 | `herramientas/render.mjs` | Convierte `plan.json` en imágenes JPEG listas para Instagram |
+| `herramientas/vectorizar_logo.py` + `marca.mjs` | Vectoriza el logo original y exporta PNG y foto de perfil |
 | `herramientas/tablero.mjs` + `tablero.plantilla.html` | Arma la página de revisión de la semana |
 | `semanas/AAAA-Snn/` | Plan, investigación, fondos, imágenes y tablero de cada semana |
 
@@ -34,7 +35,8 @@ node herramientas/render.mjs semanas/2026-S49
 node herramientas/tablero.mjs semanas/2026-S49
 ```
 
-## Estado (27 nov 2026)
+## Estado (3 dic 2026)
 
-- Semana piloto 2026-S49 (30 nov – 5 dic) lista para revisión: 6 posts, 15 imágenes.
+- Semana piloto 2026-S49 (30 nov – 5 dic) lista para revisión: 6 posts, 15 imágenes, ya con el logo oficial.
+- Pilares: Voz · Mentalidad y disciplina · Programa.
 - Bloqueos: @theprocess.ts no está conectada en Metricool, la página de inicio de thefitprocess.com es una plantilla vacía, faltan los WODs reales y los precios 2027. Ver `pendientes.json`.

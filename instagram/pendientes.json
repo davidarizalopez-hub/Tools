@@ -36,12 +36,6 @@
     "detalle": "A) Gemelo digital: entreno un avatar con 15–20 fotos tuyas y clono tu voz con un audio de 1 minuto. B) Tú grabas el video con el celular y yo agrego títulos, B-roll de IA y edición. C) Solo voz en off con video IA."
   },
   {
-    "id": "logo",
-    "prioridad": "media",
-    "titulo": "Logo y foto de perfil",
-    "detalle": "Si ya tienes logo, súbelo. Si no, propongo 3 versiones en negro y dorado."
-  },
-  {
     "id": "premio",
     "prioridad": "media",
     "titulo": "Premio del Reto 27.0",

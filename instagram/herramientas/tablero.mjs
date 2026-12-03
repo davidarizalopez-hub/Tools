@@ -27,7 +27,10 @@ const posts = plan.posts.map((p) => {
 
 const datos = { semana: plan.semana, rango: plan.rango, estado: plan.estado, posts, temas, pendientes };
 const json = JSON.stringify(datos).replace(/</g, '\\u003c');
-const html = readFileSync(join(RAIZ, 'herramientas', 'tablero.plantilla.html'), 'utf8').replace('__DATOS__', () => json);
+const isotipo = `data:image/svg+xml;base64,${readFileSync(join(RAIZ, 'marca', 'isotipo.svg')).toString('base64')}`;
+const html = readFileSync(join(RAIZ, 'herramientas', 'tablero.plantilla.html'), 'utf8')
+  .replace('__ISOTIPO__', isotipo)
+  .replace('__DATOS__', () => json);
 writeFileSync(join(semanaDir, 'tablero.html'), html);
 writeFileSync(join(semanaDir, 'tablero.archivos.json'), JSON.stringify(archivos, null, 2));
 console.log(`Tablero listo: ${join(semanaDir, 'tablero.html')} (${Object.keys(archivos).length} imágenes)`);
