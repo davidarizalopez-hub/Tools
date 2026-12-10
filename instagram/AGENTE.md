@@ -1,6 +1,6 @@
 # Instrucciones del agente semanal de @theprocess.ts
 
-Este archivo es el procedimiento que sigue Claude cada semana. Una tarea programada ("Semana de contenido The Process") lo ejecuta cada domingo a la 1:32 p. m. (Bogotá) desde el 13 dic 2026; también se puede correr a mano pidiendo "prepara la semana".
+Este archivo es el procedimiento que sigue Claude cada semana. Una tarea programada ("Semana de contenido The Process") lo ejecuta cada domingo a la 1:32 p. m. (Bogotá) desde el 13 dic 2026; también se puede correr a mano pidiendo "prepara la semana". Otra tarea ("Chequeo nocturno The Process") corre todos los días a las 8:34 p. m. (Bogotá): programa en Metricool lo aprobado que falte y aplica los cambios pedidos (pasos 1 y 7), sin preparar semanas.
 
 Lee antes: `marca.md`, `estrategia.md`, `pendientes.json` y el `plan.json` de la semana anterior (para no repetir temas).
 
