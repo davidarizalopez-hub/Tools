@@ -1,7 +1,7 @@
 // Renderiza los posts de una semana a JPEG con las plantillas de marca.
 // Uso: node herramientas/render.mjs semanas/2026-S49
 // Lee <semana>/plan.json y escribe <semana>/render/<slot>-<n>.jpg (JPEG, listo para Instagram)
-// y, si el plan trae "historias", render/h-<n>.jpg (historias 1080x1920 del WOD gratis del día)
+// y, si el plan trae "historias" (ver historias.mjs), render/<id>.jpg en 1080x1920
 
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -71,7 +71,10 @@ body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
 .cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;position:relative;z-index:2;min-height:0}
 .eyebrow{font-family:Plex;font-weight:600;font-size:24px;letter-spacing:.2em;text-transform:uppercase}
 .negro .eyebrow{color:var(--oro)}
-.titulo{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.titulo{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em;
+  /* con line-height .92 las tildes de la primera línea salen de la caja y el degradado (background-clip:text) no las pinta:
+     se agranda la caja hacia arriba sin mover el texto */
+  padding-top:.18em;margin-top:-.18em}
 .negro .titulo{background:var(--metal-texto);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bajada{font-size:36px;line-height:1.3;font-weight:600;max-width:880px}
 .negro .bajada{color:var(--hueso)}
@@ -130,11 +133,24 @@ body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
 .oro .etiqueta{background:var(--negro);color:var(--oro)}
 .play{width:0;height:0;border-left:18px solid currentColor;border-top:11px solid transparent;border-bottom:11px solid transparent}
 
-/* historia 1080x1920: arriba y abajo los tapa la interfaz de Instagram (barra de progreso, perfil, responder) */
-.lienzo.historia{padding:250px 76px 290px}
-.historia .bloque p{font-size:38px}
-.historia .bloque .formato{font-size:60px}
-.historia .nota{font-size:30px}
+/* historia 1080x1920: arriba y abajo los tapa la interfaz de Instagram (barra de progreso, perfil, responder).
+   --k escala la letra del cuerpo: el render la baja sola hasta que el texto de la hoja quepa. */
+.lienzo.historia{padding:250px 76px 290px;--k:1}
+.historia .cuerpo{gap:calc(26px * var(--k))}
+.historia .wod{gap:calc(26px * var(--k))}
+.historia .bloque{padding-top:calc(24px * var(--k))}
+.historia .bloque p{font-size:calc(38px * var(--k))}
+.historia .bloque .formato{font-size:calc(60px * var(--k))}
+.historia .nota{font-size:calc(30px * var(--k))}
+.historia .texto{font-size:calc(40px * var(--k));max-width:none}
+.historia .dato{font-size:calc(150px * var(--k))}
+.fichas{display:flex;flex-direction:column}
+.ficha{display:grid;grid-template-columns:64px 1fr;gap:0 18px;padding:calc(22px * var(--k)) 0;border-top:2px solid rgba(212,175,55,.35)}
+.ficha>i{font-style:normal;font-family:Plex;font-weight:600;font-size:22px;letter-spacing:.12em;color:var(--oro);padding-top:calc(14px * var(--k))}
+.ficha h3{font-family:Anton;font-weight:400;font-size:calc(60px * var(--k));line-height:1;text-transform:uppercase;color:var(--hueso);margin-bottom:calc(12px * var(--k))}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:calc(8px * var(--k)) 20px}
+.ficha dt{font-family:Plex;font-weight:600;font-size:calc(23px * var(--k));letter-spacing:.14em;text-transform:uppercase;color:var(--oro);padding-top:.4em;white-space:nowrap}
+.ficha dd{font-size:calc(34px * var(--k));line-height:1.28;color:#E8E1CF}
 .reto{font-family:Plex;font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);position:relative;z-index:2;margin-bottom:22px}
 .cta{position:relative;z-index:2;background:var(--metal);color:var(--negro);padding:30px 36px;display:flex;flex-direction:column;gap:10px}
 .cta b{font-family:Anton;font-weight:400;font-size:54px;line-height:1;text-transform:uppercase}
@@ -217,21 +233,35 @@ const PLANTILLAS = {
       ${s.fondo ? `<div class="ventana" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
     </div>`,
 
-  // historia diaria: WOD gratis del día (siempre en negro para que se lea bien en el celular)
-  historia: (s, post) => `
+  // historia (siempre en negro para que se lea bien en el celular). Clases (s.clase):
+  //   wod          WOD gratis del día: bloques {nombre, formato, detalle}
+  //   movimientos  domingo: fichas de parámetros {nombre, parametros: [[etiqueta, valor], …]} (máx. 4, 2–3 parámetros)
+  //   promo/evento domingo: texto (y dato, p. ej. la fecha del evento; fondo opcional)
+  historia: (s, post) => {
+    const lista = s.bloques || s.fichas;
+    return `
+    ${s.fondo ? `<div class="foto" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
     ${cabecera(post)}
-    <div class="cuerpo" style="justify-content:flex-start;padding-top:56px;gap:26px">
-      <div class="eyebrow">${esc(s.eyebrow)}</div>
-      <h1 class="titulo" style="font-size:${s.tamano || tam(s.titulo, 150)}px">${lineas(s.titulo)}</h1>
-      <div class="wod">${s.bloques.map((b) => `
+    <div class="cuerpo" style="justify-content:${lista ? 'flex-start;padding-top:56px' : 'center'}">
+      ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
+      ${s.dato ? `<div class="dato">${esc(s.dato)}</div>` : ''}
+      <h1 class="titulo" style="font-size:calc(${s.tamano || tam(s.titulo, 150)}px * var(--k))">${lineas(s.titulo)}</h1>
+      ${s.bloques ? `<div class="wod">${s.bloques.map((b) => `
         <div class="bloque"><h3>${esc(b.nombre)}</h3><div>
-          <div class="formato">${esc(b.formato)}</div>
+          ${b.formato ? `<div class="formato">${esc(b.formato)}</div>` : ''}
           <p>${lineas(b.detalle)}</p></div></div>`).join('')}
-      </div>
+      </div>` : ''}
+      ${s.fichas ? `<div class="fichas">${s.fichas.map((f, i) => `
+        <div class="ficha"><i>${String(i + 1).padStart(2, '0')}</i><div>
+          <h3>${esc(f.nombre)}</h3>
+          <dl>${f.parametros.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div></div>`).join('')}
+      </div>` : ''}
+      ${s.texto ? `<p class="texto">${lineas(s.texto)}</p>` : ''}
       ${s.nota ? `<p class="nota">${lineas(s.nota)}</p>` : ''}
     </div>
     ${s.reto ? `<p class="reto">${esc(s.reto)}</p>` : ''}
-    ${s.cta ? `<div class="cta"><b>${esc(s.cta.titulo)}</b><span>${esc(s.cta.texto)}</span></div>` : ''}`,
+    ${s.cta ? `<div class="cta"><b>${esc(s.cta.titulo)}</b><span>${esc(s.cta.texto)}</span></div>` : ''}`;
+  },
 
   // reel: fondo a sangre (tono negro) o en ventana sobre oro (s.ventana = true)
   reel: (s, post) => `
@@ -279,16 +309,36 @@ for (const post of plan.posts || []) {
     generados.push(archivo.replace(semanaDir + '/', ''));
   }
 }
-// Historias diarias (no entran a la cuadrícula): render/h-<n>.jpg
-for (const [i, h] of (plan.historias || []).entries()) {
-  const { w, h: alto, doc } = html({ pilar: 'WOD gratis', tono: 'negro' }, { tipo: 'historia', tono: 'negro', ...h }, 0, 1);
+// Historias (no entran a la cuadrícula): render/<id>.jpg (h0 domingo, h1..h6 lunes a sábado)
+const PILAR_HISTORIA = { wod: 'WOD gratis', movimientos: 'Estándares', promo: 'Promoción', evento: 'Evento' };
+// Baja la letra del cuerpo (--k) de a 4 % hasta que todo quepa entre la cabecera y el reto (mínimo 64 %).
+const ajustar = () => {
+  const lienzo = document.querySelector('.lienzo');
+  const cuerpo = lienzo.querySelector('.cuerpo');
+  const cabe = () => {
+    const caja = cuerpo.getBoundingClientRect();
+    const hijos = [...cuerpo.children].map((n) => n.getBoundingClientRect());
+    return Math.min(...hijos.map((r) => r.top)) >= caja.top - 1 && Math.max(...hijos.map((r) => r.bottom)) <= caja.bottom + 1;
+  };
+  let k = 1;
+  while (!cabe() && k > 0.66) { k = Math.round((k - 0.04) * 100) / 100; lienzo.style.setProperty('--k', k); }
+  return { k, cabe: cabe() };
+};
+const avisos = [];
+for (const h of plan.historias || []) {
+  const post = { pilar: PILAR_HISTORIA[h.clase] || 'Historia', tono: 'negro' };
+  const { w, h: alto, doc } = html(post, { tono: 'negro', ...h, tipo: 'historia' }, 0, 1);
   await pagina.setViewportSize({ width: w, height: alto });
   await pagina.setContent(doc, { waitUntil: 'load' });
   await pagina.evaluate(() => document.fonts.ready);
-  const archivo = join(salida, `h-${i + 1}.jpg`);
+  const { k, cabe } = await pagina.evaluate(ajustar);
+  if (!cabe) avisos.push(`${h.id}: el texto no cabe ni con la letra al ${Math.round(k * 100)} %. Acórtalo (o pide al dueño un WOD más corto).`);
+  else if (k < 1) console.log(`${h.id}: letra del cuerpo al ${Math.round(k * 100)} % para que quepa.`);
+  const archivo = join(salida, `${h.id}.jpg`);
   await pagina.screenshot({ path: archivo, type: 'jpeg', quality: 92 });
   generados.push(archivo.replace(semanaDir + '/', ''));
 }
 await navegador.close();
+for (const a of avisos) console.log('Aviso:', a);
 writeFileSync(join(salida, 'indice.json'), JSON.stringify(generados, null, 2));
 console.log(`Listo: ${generados.length} imágenes en ${salida}`);

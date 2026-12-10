@@ -38,6 +38,16 @@ Las fuentes vienen de `@fontsource` (ver `package.json`), así el render no depe
 |---|---|---|
 | Post y carrusel | 1080 × 1350 (4:5) | La cuadrícula recorta a 3:4: dejar 40 px libres a cada lado |
 | Portada de reel | 1080 × 1920 (9:16) | Todo lo importante en la franja central de 1080 × 1440 |
+| Historia | 1080 × 1920 (9:16) | 250 px libres arriba (barra de progreso y perfil) y 290 px abajo (responder). Siempre en negro |
+
+### Historias
+
+Plantilla `historia` de `herramientas/render.mjs`. Arriba, logo y etiqueta (WOD GRATIS, ESTÁNDARES, PROMOCIÓN o EVENTO); abajo, la línea "etiquétanos" en oro y la caja dorada del llamado a la acción. Sin barra del proceso ni handle.
+
+- **WOD:** título = nombre del WOD (o "WOD del día"), bloques en IBM Plex Mono como en la pizarra, escala o nota en gris.
+- **Movimientos de la semana (domingo):** fichas de parámetros numeradas: nombre del movimiento y 2–3 parámetros (Carga, Abajo, Arriba, Inicio, Final, Recibe…). Máximo 4 fichas por historia; si hay más movimientos clave, una segunda historia (`h0b`).
+- **Promoción o evento:** título grande, texto corto y, si hace falta, un dato grande (fecha) o una foto de fondo.
+- La letra del cuerpo se ajusta sola (hasta 64 %) para que quepa todo lo que venga de la hoja; si aun así no cabe, el render avisa.
 
 ## Tono de voz
 

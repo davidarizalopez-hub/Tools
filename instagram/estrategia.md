@@ -31,6 +31,21 @@ Seis posts por semana, de lunes a sábado, siempre en el mismo orden. Como la cu
 - **Anuncios**: Higgsfield tiene conexión con Meta Ads; cuando haya un reel ganador (más guardados/compartidos), se promociona con presupuesto pequeño.
 - **Ventana del Open 2027**: inscripciones 7 ene, Open 17 feb – 8 mar. De diciembre a marzo todo el contenido de campaña apunta ahí.
 
+## Historias: WOD gratis diario
+
+Cortesía para quien no puede pagar la membresía: hace algo gratis con nosotros cada día, y eso trae tráfico y clientes. No entran a la cuadrícula.
+
+| Cuándo | Qué | De dónde sale |
+|---|---|---|
+| Lunes a sábado, 5:00 a. m. | El WOD gratis del día (`h1`…`h6`) | Hoja de Google **WOD gratis · The Process**, pestaña WODs (la llena el dueño) |
+| Domingo, 9:30 p. m. | `h0`: movimientos de la semana con sus estándares (por defecto), o una promoción o un próximo evento | Pestaña Domingos de la hoja; si está vacía, el agente arma las fichas con los WODs de la semana |
+
+- Salen en Instagram y Facebook como historia, sin texto aparte: todo va en la imagen.
+- Llamado a la acción: "Escríbenos PLAN por DM" (las historias programadas por API no llevan sticker de enlace ni encuestas). La invitación "etiquétanos en tu historia" trae menciones y alcance.
+- Se aprueban en el tablero como los posts (también hay "Aprobar las que faltan"). Si el dueño edita la hoja después de aprobar, la historia vuelve a quedar por revisar.
+- La hoja se llena antes del domingo a la 1:30 p. m. Si se llena después, el chequeo de la noche (8:34 p. m.) arma las historias que falten.
+- Recomendación: que el WOD gratis sea una línea aparte de la programación paga (más simple, sin la progresión completa), para que la membresía siga teniendo valor.
+
 ## Facebook
 
 Cada post aprobado también sale en la página de Facebook (ver `facebook.md`), a la misma hora y desde Metricool. En Facebook el enlace va directo en el texto y se usan máximo 3 hashtags. La cuadrícula tablero es solo de Instagram.

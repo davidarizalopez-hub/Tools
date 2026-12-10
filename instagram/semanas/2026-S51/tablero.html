@@ -122,6 +122,21 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
 .tabla th{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);font-weight:600}
 .tabla td:last-child,.tabla th:last-child{text-align:right}
 .tabla tfoot td{color:var(--hueso);font-weight:600}
+
+/* historias: tira de tarjetas 9:16 y la elegida en grande con su decisión */
+.sec-acciones{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.sec-acciones p{max-width:72ch;color:var(--gris)}
+.historias{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--oro-osc) var(--carbon)}
+.tarjeta{position:relative;flex:0 0 clamp(118px,13vw,150px);aspect-ratio:9/16;border:1px solid var(--linea);background:var(--panel);padding:0;cursor:pointer;overflow:hidden;scroll-snap-align:start}
+.tarjeta img{width:100%;height:100%;object-fit:cover;display:block}
+.tarjeta.activa{outline:3px solid var(--hueso);outline-offset:-3px}
+.tarjeta:focus-visible{outline:3px solid var(--oro-claro);outline-offset:-3px}
+.tarjeta .dia{position:absolute;left:6px;top:6px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;padding:3px 6px;background:rgba(11,10,8,.82);color:var(--oro-claro);text-transform:uppercase}
+.historia-detalle{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.historia-detalle>img{width:100%;height:auto;display:block;border:1px solid var(--linea)}
+@media (max-width:700px){.historia-detalle{grid-template-columns:minmax(0,1fr)}.historia-detalle>img{max-width:320px;margin:0 auto}}
+.historia-detalle h3.tit{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.05;color:var(--hueso);letter-spacing:.02em}
+.nota-hoja{font-size:14px;color:var(--gris);max-width:68ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -157,6 +172,17 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
     <article class="detalle" id="detalle" aria-live="polite"></article>
   </div>
 
+  <section class="seccion" aria-labelledby="titulo-historias">
+    <h2 id="titulo-historias">Historias · WOD gratis</h2>
+    <div class="sec-acciones">
+      <p id="nota-historias"></p>
+      <button class="accion principal" id="aprobar-historias" type="button" hidden>Aprobar las que faltan</button>
+    </div>
+    <p class="mensaje" id="msg-historias" aria-live="polite"></p>
+    <div class="historias" id="historias" aria-label="Historias de la semana"></div>
+    <div class="historia-detalle" id="historia-detalle" aria-live="polite"></div>
+  </section>
+
   <section class="seccion">
     <h2>Qué necesito de ti</h2>
     <p>Con esto el agente pasa de borradores a publicar solo. Lo de prioridad alta bloquea la primera semana.</p>
@@ -182,7 +208,7 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
     <h2>Cómo trabaja el agente cada semana</h2>
     <ol class="ciclo">
       <li><strong>Investiga</strong><span>Domingo: temas más comentados de CrossFit y estudios nuevos.</span></li>
-      <li><strong>Escribe</strong><span>6 posts: textos, captions y guiones de reel con tu tono.</span></li>
+      <li><strong>Escribe</strong><span>6 posts con captions y guiones, y las historias del WOD gratis desde tu hoja.</span></li>
       <li><strong>Diseña</strong><span>Plantillas negro y oro para los posts; Higgsfield para fotos y video.</span></li>
       <li class="tu"><strong>Tú apruebas</strong><span>En esta página: aprobar o pedir cambios. Nada más.</span></li>
       <li><strong>Publica</strong><span>Programa en Metricool lo aprobado, a la mejor hora de tu audiencia.</span></li>
@@ -205,7 +231,7 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
   </section>
 </div>
 
-<script id="datos" type="application/json">{"semana":"2026-S51","rango":"Lunes 14 – sábado 19 dic 2026","estado":"borradores para revisar; lo aprobado se programa en Metricool (marca The Process)","posts":[{"slot":1,"fecha":"2026-12-14T06:30:00","pilar":"programa","tono":"negro","formato":"post","tema":"WOD del lunes","pendiente":"Reemplazar por un WOD real de la programación de thefitprocess.com (este es un ejemplo).","caption":"Arrancamos semana con fuerza y un AMRAP que castiga las transiciones.\n\nFUERZA · Back Squat 5×3 @ 80–85 %\nMETCON · AMRAP 14'\n12 Wall Balls (20/14 lb)\n9 Toes to Bar\n6 Power Cleans (135/95 lb)\n200 m Run\n\nEstímulo: un ritmo que puedas sostener los 14 minutos. Si paras más de 10 s entre ejercicios, baja la carga.\n\n¿Cuántas rondas sacas? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.","hashtags":["#crossfit","#wod","#crossfitcolombia","#programacioncrossfit","#entrenamientofuncional","#theprocess"],"imagenes":["2026-S51/1-1.jpg"]},{"slot":2,"fecha":"2026-12-15T12:15:00","pilar":"mentalidad","tono":"oro","formato":"carrusel","tema":"Suplementación: creatina + carbohidratos","pendiente":"Verificar el abstract del estudio antes de publicar.","fuentes":["https://pubmed.ncbi.nlm.nih.gov/41888192/","https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2617283"],"caption":"¿Creatina sola o con carbohidratos? ⚡\n\nUn estudio publicado en Scientific Reports (marzo 2026) comparó 4 grupos en una prueba de sprints repetidos. Los que combinaron creatina con carbohidratos mejoraron entre 5 y 10 % su potencia media frente a su punto de partida.\n\nLo práctico:\n→ 3–5 g de creatina monohidrato al día\n→ con una comida que tenga carbohidratos\n→ todos los días, sin obsesionarte con la hora\n\nLa clave no es el suplemento: es la constancia. Disciplina > motivación.\n\nGuárdalo y compártelo con quien siempre pregunta qué suplementos tomar.\n\nInformación educativa; no reemplaza la consulta con tu médico o nutricionista.","hashtags":["#creatina","#nutriciondeportiva","#suplementacion","#disciplina","#crossfit","#theprocess"],"imagenes":["2026-S51/2-1.jpg","2026-S51/2-2.jpg","2026-S51/2-3.jpg","2026-S51/2-4.jpg","2026-S51/2-5.jpg"]},{"slot":3,"fecha":"2026-12-16T19:00:00","pilar":"voz","tono":"negro","formato":"reel","tema":"Tema caliente: HYROX vs CrossFit","pendiente":"Elegir postura (A, B o C) y cómo se graba: avatar IA con tu voz o tu video + apoyo IA.","fuentes":["https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/","https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/","https://athletechnews.com/crossfit-no-longer-up-for-sale-ceo-says/"],"guion":{"duracion":"30–40 s","gancho":"HYROX ya mueve más de un millón de atletas por temporada. ¿Se está comiendo al CrossFit?","contexto":"Los afiliados de CrossFit bajaron de más de 14.000 a menos de 10.000, y cada vez más boxes suman clases de HYROX.","posturas":{"A":"Aliado: HYROX es la puerta de entrada; el que llega por el sled se queda por la barra.","B":"Amenaza: HYROX ganó porque es simple de entender; CrossFit tiene que simplificar su competencia.","C":"Complemento: un atleta completo entrena ambos; lo que importa es la programación."},"cierre":"¿Tú de qué lado estás? Comenta HYROX o CROSSFIT."},"caption":"HYROX ya mueve más de un millón de atletas por temporada y muchos boxes lo están sumando a sus clases. ¿Le quita gente al CrossFit o le trae atletas nuevos?\n\nEsta es mi opinión 👇\n\n¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.","hashtags":["#hyrox","#crossfit","#fitnesscompetitivo","#crossfitcolombia","#theprocess"],"imagenes":["2026-S51/3-1.jpg"]},{"slot":4,"fecha":"2026-12-17T12:15:00","pilar":"programa","tono":"oro","formato":"post","tema":"Planes 2027: preventa","pendiente":"Confirmar nombres de los planes, precios, fecha límite de preventa y si hay cupos limitados.","caption":"2027 se entrena con un plan. 🏆\n\nAbrimos la preventa de los planes The Process 2027:\n◆ [Plan 1: nombre y precio]\n◆ [Plan 2: nombre y precio]\n◆ [Plan 3: nombre y precio]\n\nPrecio de preventa hasta el [fecha]. Escribe 2027 por DM y te enviamos los detalles.","hashtags":["#crossfit","#programacioncrossfit","#coachingonline","#metas2027","#theprocess"],"imagenes":["2026-S51/4-1.jpg"]},{"slot":5,"fecha":"2026-12-18T12:15:00","pilar":"mentalidad","tono":"negro","formato":"carrusel","tema":"Periodización: 9 semanas para el Open 2027","pendiente":"Confirmar fechas en games.crossfit.com (una fuente dice que el Open empieza el 18 feb).","fuentes":["https://games.crossfit.com/open/overview","https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open"],"caption":"Faltan 9 semanas para el 27.1 ⏳\n\nSi quieres llegar a tu mejor nivel, no basta con «entrenar duro»: hay que ordenar el trabajo.\n\n▪︎ Diciembre: base (fuerza y motor), sin soltar el hábito en las fiestas\n▪︎ Enero: intensidad\n▪︎ Febrero: especificidad y llegar fresco\n\nNovedad 2027: división por parejas. Etiqueta a tu pareja de Open 👇\n\nGuarda este carrusel y vuelve a él cada mes.","hashtags":["#crossfitopen","#open2027","#periodizacion","#crossfit","#programacioncrossfit","#theprocess"],"imagenes":["2026-S51/5-1.jpg","2026-S51/5-2.jpg","2026-S51/5-3.jpg","2026-S51/5-4.jpg","2026-S51/5-5.jpg","2026-S51/5-6.jpg"]},{"slot":6,"fecha":"2026-12-19T10:00:00","pilar":"voz","tono":"oro","formato":"reel","tema":"Campaña: Reto 27.0 (captación)","pendiente":"Confirmar premio del sorteo y fecha. Publicar también como Trial Reel para llegar a no seguidores.","guion":{"duracion":"20–25 s","gancho":"Faltan 9 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?","desarrollo":"Clip de burpees sobre la barra con cronómetro dorado; corte rápido a la cuenta regresiva del Open.","cierre":"Comenta tu score, etiqueta a tu pareja de Open y síguenos."},"caption":"RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts\n\n[CONFIRMAR] Sorteamos [premio] entre quienes participen hasta el [fecha].","hashtags":["#reto","#crossfitopen","#open2027","#burpees","#crossfit","#theprocess"],"imagenes":["2026-S51/6-1.jpg"]}],"temas":{"investigado":"2026-11-27","nota":"Fuentes de prensa especializada (Morning Chalk Up, The Barbell Spin, Athletech) y CrossFit Games. Verificar cifras contra la fuente original antes de usarlas en un video.","temas":[{"tema":"HYROX vs CrossFit","calor":5,"resumen":"HYROX reporta entre 1,3 y 1,6 millones de participantes en la temporada 2025/26 y muchos boxes lo suman a sus clases. Los afiliados de CrossFit bajaron de más de 14.000 a menos de 10.000.","angulo":"¿Amenaza o aliado para tu box? (reel de esta semana)","fuentes":["https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/","https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/"]},{"tema":"Open 2027: división por parejas e intramurales","calor":5,"resumen":"Inscripciones desde el 7 de enero; el Open va del 17 de febrero al 8 de marzo. Nueva competencia por parejas además de la individual, y una plataforma para que cada box arme su competencia interna.","angulo":"¿Las parejas reviven el Open en los boxes? Ideal para campaña de captación.","fuentes":["https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open","https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/"]},{"tema":"Clasificación por equipos solo presencial y campeonatos nacionales","calor":4,"resumen":"En 2027 los equipos clasifican solo en competencias presenciales (sin semifinal online) y CrossFit licenciará campeonatos nacionales independientes en cada país.","angulo":"¿Oportunidad para Colombia y Latinoamérica o más barreras para competir?","fuentes":["https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"]},{"tema":"Nuevo CEO y venta cancelada","calor":3,"resumen":"Berkshire Partners canceló la venta de CrossFit. Bruce Edwards asumió como CEO en mayo de 2026 tras la salida de Don Faul.","angulo":"¿Qué necesita CrossFit para volver a crecer?","fuentes":["https://athletechnews.com/crossfit-no-longer-up-for-sale-ceo-says/"]},{"tema":"Seguridad del atleta","calor":3,"resumen":"Desde 2026 los atletas de los Games deben pasar un examen médico previo, y hubo monitoreo fisiológico en tiempo real. Es parte de los cambios tras la muerte de Lazar Đukić en 2024.","angulo":"Intensidad sí, pero con control: qué deberían copiar los boxes.","fuentes":["https://www.crossfit.com/essentials/preparticipation-exams-crossfit-games-2026","https://games.crossfit.com/article/safety-enhancements-2026-crossfit-games-season"]},{"tema":"World Fitness Project: Finales en Copenhague","calor":3,"resumen":"Las finales son del 17 al 20 de diciembre. En la parada 2 se retiraron seis hombres y una mujer por lesiones; Laura Horváth defiende título.","angulo":"¿Calendarios demasiado exigentes para los atletas élite? (reel para la semana del 14 dic)","fuentes":["https://www.worldfitnessproject.com/","https://thebarbellspin.com/competition/2026-wfp-tour-stop-2-results/"]}],"estudios":[{"titulo":"Creatina + carbohidratos y sprints repetidos","dato":"+5–10 % de potencia media frente al punto de partida","fuente":"https://pubmed.ncbi.nlm.nih.gov/41888192/","usado":"Carrusel del martes"},{"titulo":"Creatina a corto plazo en atletas de fuerza","dato":"Más fuerza, menos dolor muscular y mejor salto a las 24 h","fuente":"https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2617283","usado":"Reserva"},{"titulo":"Proteína vs creatina vs omega-3 (meta-análisis en red)","dato":"Cada suplemento rinde según el objetivo: fuerza, resistencia o recuperación","fuente":"https://pubmed.ncbi.nlm.nih.gov/41901084/","usado":"Reserva"},{"titulo":"Creatina durante una inmovilización","dato":"No protege bien el músculo inmovilizado; ayuda más al volver a cargar","fuente":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13424173/","usado":"Reserva (recuperación de lesiones)"}]},"pendientes":[{"id":"landing","prioridad":"alta","titulo":"Arreglar la página de inicio de thefitprocess.com","detalle":"Hoy muestra una plantilla con texto de relleno (lorem ipsum) y logo genérico. Todo el tráfico de Instagram llegaría ahí. Puedo construir una página de aterrizaje nueva."},{"id":"programacion","prioridad":"alta","titulo":"Darme acceso a la programación","detalle":"Los programas están detrás del login. Opciones: exportar los WODs de la semana a un archivo, compartir una carpeta de Drive, o pegarlos aquí. No me pases contraseñas por el chat."},{"id":"planes2027","prioridad":"alta","titulo":"Planes y precios 2027","detalle":"Nombres de los planes, precios, fecha límite de preventa y si habrá cupos limitados o bono para fundadores."},{"id":"voz","prioridad":"media","titulo":"Cómo quieres aparecer en los reels de opinión","detalle":"A) Gemelo digital: entreno un avatar con 15–20 fotos tuyas y clono tu voz con un audio de 1 minuto. B) Tú grabas el video con el celular y yo agrego títulos, B-roll de IA y edición. C) Solo voz en off con video IA."},{"id":"premio","prioridad":"media","titulo":"Premio del Reto 27.0","detalle":"Ejemplo: 1 mes de programación gratis para 1 ganador. Define premio y fecha del sorteo."}]}</script>
+<script id="datos" type="application/json">{"semana":"2026-S51","rango":"Lunes 14 – sábado 19 dic 2026","estado":"borradores para revisar; lo aprobado se programa en Metricool (marca The Process)","posts":[{"slot":1,"fecha":"2026-12-14T06:30:00","pilar":"programa","tono":"negro","formato":"post","tema":"WOD del lunes","pendiente":"Se reemplaza por el WOD gratis del lunes 14 dic en cuanto lo escribas en la hoja (este es un ejemplo).","caption":"Arrancamos semana con fuerza y un AMRAP que castiga las transiciones.\n\nFUERZA · Back Squat 5×3 @ 80–85 %\nMETCON · AMRAP 14'\n12 Wall Balls (20/14 lb)\n9 Toes to Bar\n6 Power Cleans (135/95 lb)\n200 m Run\n\nEstímulo: un ritmo que puedas sostener los 14 minutos. Si paras más de 10 s entre ejercicios, baja la carga.\n\n¿Cuántas rondas sacas? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.","hashtags":["#crossfit","#wod","#crossfitcolombia","#programacioncrossfit","#entrenamientofuncional","#theprocess"],"imagenes":["2026-S51/1-1.jpg"]},{"slot":2,"fecha":"2026-12-15T12:15:00","pilar":"mentalidad","tono":"oro","formato":"carrusel","tema":"Suplementación: creatina + carbohidratos","pendiente":"Verificar el abstract del estudio antes de publicar.","fuentes":["https://pubmed.ncbi.nlm.nih.gov/41888192/","https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2617283"],"caption":"¿Creatina sola o con carbohidratos? ⚡\n\nUn estudio publicado en Scientific Reports (marzo 2026) comparó 4 grupos en una prueba de sprints repetidos. Los que combinaron creatina con carbohidratos mejoraron entre 5 y 10 % su potencia media frente a su punto de partida.\n\nLo práctico:\n→ 3–5 g de creatina monohidrato al día\n→ con una comida que tenga carbohidratos\n→ todos los días, sin obsesionarte con la hora\n\nLa clave no es el suplemento: es la constancia. Disciplina > motivación.\n\nGuárdalo y compártelo con quien siempre pregunta qué suplementos tomar.\n\nInformación educativa; no reemplaza la consulta con tu médico o nutricionista.","hashtags":["#creatina","#nutriciondeportiva","#suplementacion","#disciplina","#crossfit","#theprocess"],"imagenes":["2026-S51/2-1.jpg","2026-S51/2-2.jpg","2026-S51/2-3.jpg","2026-S51/2-4.jpg","2026-S51/2-5.jpg"]},{"slot":3,"fecha":"2026-12-16T19:00:00","pilar":"voz","tono":"negro","formato":"reel","tema":"Tema caliente: HYROX vs CrossFit","pendiente":"Elegir postura (A, B o C) y cómo se graba: avatar IA con tu voz o tu video + apoyo IA.","fuentes":["https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/","https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/","https://athletechnews.com/crossfit-no-longer-up-for-sale-ceo-says/"],"guion":{"duracion":"30–40 s","gancho":"HYROX ya mueve más de un millón de atletas por temporada. ¿Se está comiendo al CrossFit?","contexto":"Los afiliados de CrossFit bajaron de más de 14.000 a menos de 10.000, y cada vez más boxes suman clases de HYROX.","posturas":{"A":"Aliado: HYROX es la puerta de entrada; el que llega por el sled se queda por la barra.","B":"Amenaza: HYROX ganó porque es simple de entender; CrossFit tiene que simplificar su competencia.","C":"Complemento: un atleta completo entrena ambos; lo que importa es la programación."},"cierre":"¿Tú de qué lado estás? Comenta HYROX o CROSSFIT."},"caption":"HYROX ya mueve más de un millón de atletas por temporada y muchos boxes lo están sumando a sus clases. ¿Le quita gente al CrossFit o le trae atletas nuevos?\n\nEsta es mi opinión 👇\n\n¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.","hashtags":["#hyrox","#crossfit","#fitnesscompetitivo","#crossfitcolombia","#theprocess"],"imagenes":["2026-S51/3-1.jpg"]},{"slot":4,"fecha":"2026-12-17T12:15:00","pilar":"programa","tono":"oro","formato":"post","tema":"Planes 2027: preventa","pendiente":"Confirmar nombres de los planes, precios, fecha límite de preventa y si hay cupos limitados.","caption":"2027 se entrena con un plan. 🏆\n\nAbrimos la preventa de los planes The Process 2027:\n◆ [Plan 1: nombre y precio]\n◆ [Plan 2: nombre y precio]\n◆ [Plan 3: nombre y precio]\n\nPrecio de preventa hasta el [fecha]. Escribe 2027 por DM y te enviamos los detalles.","hashtags":["#crossfit","#programacioncrossfit","#coachingonline","#metas2027","#theprocess"],"imagenes":["2026-S51/4-1.jpg"]},{"slot":5,"fecha":"2026-12-18T12:15:00","pilar":"mentalidad","tono":"negro","formato":"carrusel","tema":"Periodización: 9 semanas para el Open 2027","pendiente":"Confirmar fechas en games.crossfit.com (una fuente dice que el Open empieza el 18 feb).","fuentes":["https://games.crossfit.com/open/overview","https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open"],"caption":"Faltan 9 semanas para el 27.1 ⏳\n\nSi quieres llegar a tu mejor nivel, no basta con «entrenar duro»: hay que ordenar el trabajo.\n\n▪︎ Diciembre: base (fuerza y motor), sin soltar el hábito en las fiestas\n▪︎ Enero: intensidad\n▪︎ Febrero: especificidad y llegar fresco\n\nNovedad 2027: división por parejas. Etiqueta a tu pareja de Open 👇\n\nGuarda este carrusel y vuelve a él cada mes.","hashtags":["#crossfitopen","#open2027","#periodizacion","#crossfit","#programacioncrossfit","#theprocess"],"imagenes":["2026-S51/5-1.jpg","2026-S51/5-2.jpg","2026-S51/5-3.jpg","2026-S51/5-4.jpg","2026-S51/5-5.jpg","2026-S51/5-6.jpg"]},{"slot":6,"fecha":"2026-12-19T10:00:00","pilar":"voz","tono":"oro","formato":"reel","tema":"Campaña: Reto 27.0 (captación)","pendiente":"Confirmar premio del sorteo y fecha. Publicar también como Trial Reel para llegar a no seguidores.","guion":{"duracion":"20–25 s","gancho":"Faltan 9 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?","desarrollo":"Clip de burpees sobre la barra con cronómetro dorado; corte rápido a la cuenta regresiva del Open.","cierre":"Comenta tu score, etiqueta a tu pareja de Open y síguenos."},"caption":"RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts\n\n[CONFIRMAR] Sorteamos [premio] entre quienes participen hasta el [fecha].","hashtags":["#reto","#crossfitopen","#open2027","#burpees","#crossfit","#theprocess"],"imagenes":["2026-S51/6-1.jpg"]}],"historias":[],"temas":{"investigado":"2026-11-27","nota":"Fuentes de prensa especializada (Morning Chalk Up, The Barbell Spin, Athletech) y CrossFit Games. Verificar cifras contra la fuente original antes de usarlas en un video.","temas":[{"tema":"HYROX vs CrossFit","calor":5,"resumen":"HYROX reporta entre 1,3 y 1,6 millones de participantes en la temporada 2025/26 y muchos boxes lo suman a sus clases. Los afiliados de CrossFit bajaron de más de 14.000 a menos de 10.000.","angulo":"¿Amenaza o aliado para tu box? (reel de esta semana)","fuentes":["https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/","https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/"]},{"tema":"Open 2027: división por parejas e intramurales","calor":5,"resumen":"Inscripciones desde el 7 de enero; el Open va del 17 de febrero al 8 de marzo. Nueva competencia por parejas además de la individual, y una plataforma para que cada box arme su competencia interna.","angulo":"¿Las parejas reviven el Open en los boxes? Ideal para campaña de captación.","fuentes":["https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open","https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/"]},{"tema":"Clasificación por equipos solo presencial y campeonatos nacionales","calor":4,"resumen":"En 2027 los equipos clasifican solo en competencias presenciales (sin semifinal online) y CrossFit licenciará campeonatos nacionales independientes en cada país.","angulo":"¿Oportunidad para Colombia y Latinoamérica o más barreras para competir?","fuentes":["https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"]},{"tema":"Nuevo CEO y venta cancelada","calor":3,"resumen":"Berkshire Partners canceló la venta de CrossFit. Bruce Edwards asumió como CEO en mayo de 2026 tras la salida de Don Faul.","angulo":"¿Qué necesita CrossFit para volver a crecer?","fuentes":["https://athletechnews.com/crossfit-no-longer-up-for-sale-ceo-says/"]},{"tema":"Seguridad del atleta","calor":3,"resumen":"Desde 2026 los atletas de los Games deben pasar un examen médico previo, y hubo monitoreo fisiológico en tiempo real. Es parte de los cambios tras la muerte de Lazar Đukić en 2024.","angulo":"Intensidad sí, pero con control: qué deberían copiar los boxes.","fuentes":["https://www.crossfit.com/essentials/preparticipation-exams-crossfit-games-2026","https://games.crossfit.com/article/safety-enhancements-2026-crossfit-games-season"]},{"tema":"World Fitness Project: Finales en Copenhague","calor":3,"resumen":"Las finales son del 17 al 20 de diciembre. En la parada 2 se retiraron seis hombres y una mujer por lesiones; Laura Horváth defiende título.","angulo":"¿Calendarios demasiado exigentes para los atletas élite? (reel para la semana del 14 dic)","fuentes":["https://www.worldfitnessproject.com/","https://thebarbellspin.com/competition/2026-wfp-tour-stop-2-results/"]}],"estudios":[{"titulo":"Creatina + carbohidratos y sprints repetidos","dato":"+5–10 % de potencia media frente al punto de partida","fuente":"https://pubmed.ncbi.nlm.nih.gov/41888192/","usado":"Carrusel del martes"},{"titulo":"Creatina a corto plazo en atletas de fuerza","dato":"Más fuerza, menos dolor muscular y mejor salto a las 24 h","fuente":"https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2617283","usado":"Reserva"},{"titulo":"Proteína vs creatina vs omega-3 (meta-análisis en red)","dato":"Cada suplemento rinde según el objetivo: fuerza, resistencia o recuperación","fuente":"https://pubmed.ncbi.nlm.nih.gov/41901084/","usado":"Reserva"},{"titulo":"Creatina durante una inmovilización","dato":"No protege bien el músculo inmovilizado; ayuda más al volver a cargar","fuente":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13424173/","usado":"Reserva (recuperación de lesiones)"}]},"pendientes":[{"id":"landing","prioridad":"alta","titulo":"Arreglar la página de inicio de thefitprocess.com","detalle":"Hoy muestra una plantilla con texto de relleno (lorem ipsum) y logo genérico. Todo el tráfico de Instagram llegaría ahí. Puedo construir una página de aterrizaje nueva."},{"id":"hojaWod","prioridad":"alta","titulo":"Llenar la hoja «WOD gratis · The Process»","detalle":"Escribe ahí los WODs de lunes a sábado antes del domingo a la 1:30 p. m. Con eso salen las historias diarias (5:00 a. m.) y el WOD del post del lunes. Esta semana: 14 – 19 dic. En la pestaña Domingos puedes pedir una promoción o un evento."},{"id":"planes2027","prioridad":"alta","titulo":"Planes y precios 2027","detalle":"Nombres de los planes, precios, fecha límite de preventa y si habrá cupos limitados o bono para fundadores."},{"id":"voz","prioridad":"media","titulo":"Cómo quieres aparecer en los reels de opinión","detalle":"A) Gemelo digital: entreno un avatar con 15–20 fotos tuyas y clono tu voz con un audio de 1 minuto. B) Tú grabas el video con el celular y yo agrego títulos, B-roll de IA y edición. C) Solo voz en off con video IA."},{"id":"premio","prioridad":"media","titulo":"Premio del Reto 27.0","detalle":"Ejemplo: 1 mes de programación gratis para 1 ganador. Define premio y fecha del sorteo."}],"hoja":{"nombre":"WOD gratis · The Process","url":"https://docs.google.com/spreadsheets/d/1a-4ZP2ir_2nkQJtmHL2HJd-SmUZUKHtphWDzSCPgJNY/edit"}}</script>
 <script>
 (function () {
   const D = JSON.parse(document.getElementById('datos').textContent);
@@ -221,9 +247,76 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
     return `${dia} ${d} ${MESES[m - 1]} · ${h12}:${String(mm).padStart(2, '0')} ${ap}`;
   }
   const idDe = (p) => `${D.semana}-${p.slot}`;
-  let decisiones = {};          // id -> {estado, nota, postura}
+  const H = D.historias || [];
+  const idH = (h) => `${D.semana}-${h.id}`;
+  const CLASE = { wod: 'WOD gratis', movimientos: 'Estándares', promo: 'Promoción', evento: 'Evento' };
+  let decisiones = {};          // id -> {estado, nota, postura, huella?}
   let seleccion = D.posts[0].slot;
+  let selH = H.length ? H[0].id : null;
   let db = null;
+  let aprobandoTodas = false;
+
+  // Una aprobación de historia vale para el contenido con el que se dio (huella): si la hoja cambió, se revisa otra vez.
+  function vigente(id, huella) {
+    const d = decisiones[id];
+    if (!d) return null;
+    return huella && d.huella !== huella ? { ...d, vieja: true } : d;
+  }
+  const claseEstado = (d) => (!d || d.vieja ? '' : d.estado === 'aprobado' ? 'ok' : 'cambio');
+  const textoEstado = (d) => (!d ? 'Sin revisar' : d.vieja ? 'Cambió · revisar otra vez' : d.estado === 'aprobado' ? 'Aprobado' : 'Pidió cambios');
+  function contar() {
+    const ds = [...D.posts.map((p) => vigente(idDe(p))), ...H.map((h) => vigente(idH(h), h.huella))];
+    const ok = ds.filter((d) => claseEstado(d) === 'ok').length;
+    const ca = ds.filter((d) => claseEstado(d) === 'cambio').length;
+    document.getElementById('n-ok').textContent = ok;
+    document.getElementById('n-cambio').textContent = ca;
+    document.getElementById('n-pend').textContent = ds.length - ok - ca;
+  }
+
+  // Caja Aprobar / Pedir cambios (posts e historias)
+  function cajaDecision({ id, dec, extra, posturas, pregunta, clave }) {
+    const box = el('div', 'decision');
+    const est = el('div', 'estado');
+    est.append(el('strong', null, pregunta), el('span', 'pill ' + claseEstado(dec), textoEstado(dec)));
+    box.append(est);
+
+    let posturaSel = dec && dec.postura || '';
+    if (posturas) {
+      const fs = el('fieldset', 'posturas');
+      fs.append(el('legend', null, 'Tu postura para el video'));
+      Object.entries(posturas).forEach(([k, v]) => {
+        const lab = el('label'); const r = el('input'); r.type = 'radio'; r.name = 'postura-' + clave; r.value = k; r.id = `postura-${clave}-${k}`;
+        r.checked = posturaSel === k; r.addEventListener('change', () => { posturaSel = k; });
+        lab.append(r, el('span', null, `${k}. ${v}`)); fs.append(lab);
+      });
+      box.append(fs);
+    }
+    const ta = el('textarea'); ta.id = 'nota-' + clave; ta.placeholder = 'Comentario o cambio que quieres (opcional para aprobar)'; ta.value = dec && dec.nota || '';
+    ta.setAttribute('aria-label', 'Comentario');
+    const bots = el('div', 'botones');
+    const bAp = el('button', 'accion principal', 'Aprobar'); bAp.type = 'button';
+    const bCa = el('button', 'accion', 'Pedir cambios'); bCa.type = 'button';
+    const msg = el('p', 'mensaje');
+    if (!db) { bAp.disabled = bCa.disabled = true; msg.textContent = 'Para guardar decisiones, abre esta página con tu cuenta de claude.ai.'; }
+    else if (dec && dec.vieja) msg.textContent = 'Cambió después de tu decisión (se editó la hoja o se ajustó). Revísala y decide otra vez.';
+    async function guardar(estado) {
+      if (estado === 'cambios' && !ta.value.trim()) { msg.textContent = 'Escribe qué quieres cambiar.'; ta.focus(); return; }
+      bAp.disabled = bCa.disabled = true; msg.textContent = 'Guardando…';
+      try {
+        await db.collection('aprobaciones').doc(id).set({
+          semana: D.semana, ...extra, estado, nota: ta.value.trim(), postura: posturaSel || '', actualizado: new Date().toISOString(),
+        });
+        msg.textContent = estado === 'aprobado' ? 'Aprobado. El agente lo programará.' : 'Cambio enviado. El agente lo ajustará.';
+      } catch (e) {
+        msg.textContent = (e && e.code === 'permission_denied') ? 'Solo quien edita esta página puede aprobar.' : 'No se pudo guardar. Intenta de nuevo.';
+      } finally { bAp.disabled = bCa.disabled = !db; }
+    }
+    bAp.addEventListener('click', () => guardar('aprobado'));
+    bCa.addEventListener('click', () => guardar('cambios'));
+    bots.append(bAp, bCa);
+    box.append(ta, bots, msg);
+    return box;
+  }
 
   document.getElementById('titulo-semana').textContent = `Semana ${D.semana.split('-S')[1]}`;
   document.getElementById('rango').textContent = `${D.rango} · ${D.estado}`;
@@ -244,11 +337,7 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
       g.append(b);
     });
     const ant = el('div', 'anteriores', 'Publicaciones anteriores'); g.append(ant);
-    const vals = Object.entries(decisiones).filter(([k]) => k.startsWith(D.semana + '-')).map(([, v]) => v.estado);
-    const ok = vals.filter((v) => v === 'aprobado').length; const ca = vals.filter((v) => v === 'cambios').length;
-    document.getElementById('n-ok').textContent = ok;
-    document.getElementById('n-cambio').textContent = ca;
-    document.getElementById('n-pend').textContent = D.posts.length - ok - ca;
+    contar();
   }
 
   // ---- detalle del post elegido
@@ -267,48 +356,9 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
     c.append(tira);
 
     // decisión
-    const box = el('div', 'decision');
-    const est = el('div', 'estado');
-    const pill = el('span', 'pill' + (dec ? (dec.estado === 'aprobado' ? ' ok' : ' cambio') : ''),
-      dec ? (dec.estado === 'aprobado' ? 'Aprobado' : 'Pidió cambios') : 'Sin revisar');
-    est.append(el('strong', null, '¿Lo publicamos?'), pill);
-    box.append(est);
-
-    let posturaSel = dec && dec.postura || '';
-    if (p.guion && p.guion.posturas) {
-      const fs = el('fieldset', 'posturas');
-      fs.append(el('legend', null, 'Tu postura para el video'));
-      Object.entries(p.guion.posturas).forEach(([k, v]) => {
-        const lab = el('label'); const r = el('input'); r.type = 'radio'; r.name = 'postura-' + p.slot; r.value = k; r.id = `postura-${p.slot}-${k}`;
-        r.checked = posturaSel === k; r.addEventListener('change', () => { posturaSel = k; });
-        lab.append(r, el('span', null, `${k}. ${v}`)); fs.append(lab);
-      });
-      box.append(fs);
-    }
-    const ta = el('textarea'); ta.id = 'nota-' + p.slot; ta.placeholder = 'Comentario o cambio que quieres (opcional para aprobar)'; ta.value = dec && dec.nota || '';
-    ta.setAttribute('aria-label', 'Comentario');
-    const bots = el('div', 'botones');
-    const bAp = el('button', 'accion principal', 'Aprobar'); bAp.type = 'button';
-    const bCa = el('button', 'accion', 'Pedir cambios'); bCa.type = 'button';
-    const msg = el('p', 'mensaje');
-    if (!db) { bAp.disabled = bCa.disabled = true; msg.textContent = 'Para guardar decisiones, abre esta página con tu cuenta de claude.ai.'; }
-    async function guardar(estado) {
-      if (estado === 'cambios' && !ta.value.trim()) { msg.textContent = 'Escribe qué quieres cambiar.'; ta.focus(); return; }
-      bAp.disabled = bCa.disabled = true; msg.textContent = 'Guardando…';
-      try {
-        await db.collection('aprobaciones').doc(idDe(p)).set({
-          semana: D.semana, slot: p.slot, estado, nota: ta.value.trim(), postura: posturaSel || '', actualizado: new Date().toISOString(),
-        });
-        msg.textContent = estado === 'aprobado' ? 'Aprobado. El agente lo programará.' : 'Cambio enviado. El agente lo ajustará.';
-      } catch (e) {
-        msg.textContent = (e && e.code === 'permission_denied') ? 'Solo quien edita esta página puede aprobar.' : 'No se pudo guardar. Intenta de nuevo.';
-      } finally { bAp.disabled = bCa.disabled = !db; }
-    }
-    bAp.addEventListener('click', () => guardar('aprobado'));
-    bCa.addEventListener('click', () => guardar('cambios'));
-    bots.append(bAp, bCa);
-    box.append(ta, bots, msg);
-    c.append(box);
+    c.append(cajaDecision({
+      id: idDe(p), dec, extra: { slot: p.slot }, posturas: p.guion && p.guion.posturas, pregunta: '¿Lo publicamos?', clave: p.slot,
+    }));
 
     if (p.pendiente) { const pe = el('div', 'pendiente'); pe.append(el('span', 'mono', 'Falta antes de publicar'), document.createTextNode(p.pendiente)); c.append(pe); }
 
@@ -341,6 +391,80 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
     }
   }
 
+  // ---- historias: tira + la elegida en grande
+  const enlaceHoja = () => { const a = el('a', null, D.hoja.nombre); a.href = D.hoja.url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const faltan = () => H.filter((h) => { const d = vigente(idH(h), h.huella); return !d || d.vieja; });
+  const notaH = document.getElementById('nota-historias');
+  if (H.length) {
+    notaH.append('Lunes a sábado a las 5:00 a. m., el WOD gratis del día (sale de la hoja ', enlaceHoja(),
+      '). El domingo a las 9:30 p. m., los movimientos de la semana, una promoción o un evento. Van a Instagram y Facebook; todo el texto va en la imagen.');
+  } else {
+    notaH.append('Todavía no hay historias para esta semana. Llena la hoja ', enlaceHoja(),
+      ' antes del domingo a la 1:30 p. m.; si la llenas después, el chequeo de la noche (8:30 p. m.) las arma y te las deja aquí.');
+  }
+
+  function pintarHistorias() {
+    const tira = document.getElementById('historias'); tira.replaceChildren();
+    H.forEach((h) => {
+      const dec = vigente(idH(h), h.huella);
+      const b = el('button', 'tarjeta' + (h.id === selH ? ' activa' : '')); b.type = 'button';
+      b.setAttribute('aria-label', `${cuando(h.fecha)}: ${h.eyebrow}`);
+      b.setAttribute('aria-pressed', String(h.id === selH));
+      const img = el('img'); img.src = h.imagen; img.alt = ''; img.loading = 'lazy';
+      const sello = el('span', 'sello ' + claseEstado(dec),
+        !dec ? 'por revisar' : dec.vieja ? 'revisar' : dec.estado === 'aprobado' ? '✓ aprobada' : 'cambios');
+      b.append(img, el('span', 'dia', cuando(h.fecha).split(' · ')[0]), sello);
+      b.addEventListener('click', () => { selH = h.id; pintarHistorias(); pintarHistoria(); });
+      tira.append(b);
+    });
+    const n = faltan().length; const bt = document.getElementById('aprobar-historias');
+    bt.hidden = !H.length;
+    bt.textContent = !n ? 'Todas revisadas' : n === 1 ? 'Aprobar la que falta' : `Aprobar las ${n} que faltan`;
+    bt.disabled = !db || !n || aprobandoTodas;
+  }
+
+  function pintarHistoria() {
+    const c = document.getElementById('historia-detalle'); c.replaceChildren();
+    const h = H.find((x) => x.id === selH); if (!h) return;
+    const dec = vigente(idH(h), h.huella);
+    const im = el('img'); im.src = h.imagen; im.alt = `Historia: ${h.eyebrow}. ${h.titulo.replace(/\n/g, ' ')}`;
+    const col = el('div', 'detalle');
+    const meta = el('div', 'meta');
+    meta.append(el('span', 'chip oro', CLASE[h.clase] || 'Historia'), el('span', 'chip', 'Instagram + Facebook'), el('span', 'cuando', cuando(h.fecha)));
+    if (h.programada) meta.append(el('span', 'chip', 'En Metricool'));
+    col.append(meta, el('h3', 'tit', h.eyebrow));
+    col.append(cajaDecision({
+      id: idH(h), dec, extra: { slot: h.id, tipo: 'historia', huella: h.huella }, pregunta: '¿La publicamos?', clave: h.id,
+    }));
+    const nota = el('p', 'nota-hoja');
+    if (h.origen && h.origen.hoja) {
+      nota.append(`Sale de la hoja (pestaña ${h.origen.hoja}, fila ${h.origen.fila}). Para cambiar el WOD, edítalo en `, enlaceHoja(),
+        ': el agente rehace la historia y te la deja aquí para aprobarla otra vez.');
+    } else if (h.clase === 'movimientos') {
+      nota.append('La escribe el agente con los movimientos de los WODs de la semana y sus estándares. Si algo no te cuadra, pide cambios.');
+    }
+    if (nota.childNodes.length) col.append(nota);
+    c.append(im, col);
+  }
+
+  document.getElementById('aprobar-historias').addEventListener('click', async () => {
+    const lista = faltan(); if (!db || !lista.length) return;
+    const msg = document.getElementById('msg-historias');
+    aprobandoTodas = true; pintarHistorias(); msg.textContent = 'Guardando…';
+    let hechas = 0;
+    try {
+      for (const h of lista) {
+        await db.collection('aprobaciones').doc(idH(h)).set({
+          semana: D.semana, slot: h.id, tipo: 'historia', huella: h.huella, estado: 'aprobado', nota: '', postura: '', actualizado: new Date().toISOString(),
+        });
+        hechas++;
+      }
+      msg.textContent = hechas === 1 ? 'Listo: 1 historia aprobada.' : `Listo: ${hechas} historias aprobadas. El agente las programará.`;
+    } catch (e) {
+      msg.textContent = (e && e.code === 'permission_denied') ? 'Solo quien edita esta página puede aprobar.' : `Se aprobaron ${hechas} de ${lista.length}. Intenta de nuevo para el resto.`;
+    } finally { aprobandoTodas = false; pintarHistorias(); }
+  });
+
   // ---- secciones fijas
   const pend = document.getElementById('pendientes');
   D.pendientes.forEach((x) => {
@@ -364,7 +488,7 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
     td.append(a); tr.append(td, el('td', null, s.dato), el('td', null, s.usado)); ci.append(tr);
   });
 
-  pintarCuadricula(); pintarDetalle();
+  pintarCuadricula(); pintarDetalle(); pintarHistorias(); pintarHistoria();
 
   // ---- base de datos de aprobaciones
   const aviso = document.getElementById('aviso-db');
@@ -372,15 +496,18 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
   if (window.claude && window.claude.use) {
     window.claude.use('db').then((x) => {
       clearTimeout(espera);
-      if (!x) { aviso.hidden = false; aviso.textContent = 'Vista de solo lectura: inicia sesión en claude.ai para aprobar posts.'; return; }
-      db = x; pintarDetalle();
+      if (!x) { aviso.hidden = false; aviso.textContent = 'Vista de solo lectura: inicia sesión en claude.ai para aprobar posts e historias.'; return; }
+      db = x; pintarDetalle(); pintarHistorias(); pintarHistoria();
       db.collection('aprobaciones').where('semana', '==', D.semana).onSnapshot((snap) => {
         const clave = idDe(D.posts.find((x) => x.slot === seleccion));
+        const claveH = selH ? `${D.semana}-${selH}` : '';
         const antes = JSON.stringify(decisiones[clave] || null);
+        const antesH = JSON.stringify(decisiones[claveH] || null);
         decisiones = {}; snap.docs.forEach((d) => { decisiones[d.id] = d.data(); });
-        pintarCuadricula();
-        // no repintar el detalle si no cambió: evita borrar lo que se está escribiendo
+        pintarCuadricula(); pintarHistorias();
+        // no repintar un detalle si no cambió: evita borrar lo que se está escribiendo
         if (JSON.stringify(decisiones[clave] || null) !== antes) pintarDetalle();
+        if (JSON.stringify(decisiones[claveH] || null) !== antesH) pintarHistoria();
       }, () => { aviso.hidden = false; aviso.textContent = 'Se perdió la conexión con el registro de aprobaciones. Recarga la página.'; });
     }).catch(() => { clearTimeout(espera); });
   } else { clearTimeout(espera); aviso.hidden = false; aviso.textContent = 'Vista de solo lectura: abre la página en claude.ai para aprobar posts.'; }

@@ -11,21 +11,36 @@
       "tono": "negro",
       "formato": "post",
       "tema": "WOD del lunes",
-      "pendiente": "Reemplazar por un WOD real de la programación de thefitprocess.com (este es un ejemplo).",
+      "pendiente": "Se reemplaza por el WOD gratis del lunes 14 dic en cuanto lo escribas en la hoja (este es un ejemplo).",
       "slides": [
         {
           "tipo": "wod",
           "eyebrow": "WOD · Lunes 14 dic",
           "titulo": "Oro puro",
           "bloques": [
-            { "nombre": "Fuerza", "formato": "Back Squat", "detalle": "5 × 3 @ 80–85 %\nDescanso 2:00 entre series" },
-            { "nombre": "Metcon", "formato": "AMRAP 14'", "detalle": "12 Wall Balls · 20/14 lb\n9 Toes to Bar\n6 Power Cleans · 135/95 lb\n200 m Run" }
+            {
+              "nombre": "Fuerza",
+              "formato": "Back Squat",
+              "detalle": "5 × 3 @ 80–85 %\nDescanso 2:00 entre series"
+            },
+            {
+              "nombre": "Metcon",
+              "formato": "AMRAP 14'",
+              "detalle": "12 Wall Balls · 20/14 lb\n9 Toes to Bar\n6 Power Cleans · 135/95 lb\n200 m Run"
+            }
           ],
           "nota": "Estímulo: ritmo sostenible, transiciones de menos de 10 s.\nEscala: knee raises · cleans 95/65 lb"
         }
       ],
       "caption": "Arrancamos semana con fuerza y un AMRAP que castiga las transiciones.\n\nFUERZA · Back Squat 5×3 @ 80–85 %\nMETCON · AMRAP 14'\n12 Wall Balls (20/14 lb)\n9 Toes to Bar\n6 Power Cleans (135/95 lb)\n200 m Run\n\nEstímulo: un ritmo que puedas sostener los 14 minutos. Si paras más de 10 s entre ejercicios, baja la carga.\n\n¿Cuántas rondas sacas? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.",
-      "hashtags": ["#crossfit", "#wod", "#crossfitcolombia", "#programacioncrossfit", "#entrenamientofuncional", "#theprocess"]
+      "hashtags": [
+        "#crossfit",
+        "#wod",
+        "#crossfitcolombia",
+        "#programacioncrossfit",
+        "#entrenamientofuncional",
+        "#theprocess"
+      ]
     },
     {
       "slot": 2,
@@ -40,14 +55,62 @@
         "https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2617283"
       ],
       "slides": [
-        { "tipo": "portada", "eyebrow": "Tip de la semana · Suplementación", "titulo": "Creatina\n+ carbos", "tamano": 200, "bajada": "Lo que dice un estudio de 2026 sobre tu potencia en los WODs." },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "El estudio", "titulo": "60 atletas,\n4 grupos", "items": ["Creatina sola", "Creatina + carbohidrato", "Creatina + carbohidrato + proteína", "Placebo"], "fuente": "Scientific Reports · marzo 2026 · prueba de sprints repetidos" },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "El hallazgo", "dato": "+5–10 %", "titulo": "de potencia media", "texto": "Los dos grupos que tomaron creatina junto con carbohidratos (con o sin proteína) subieron entre 5 y 10 % su potencia media en sprints repetidos frente a su punto de partida." },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "Cómo aplicarlo", "titulo": "Simple y constante", "items": ["3–5 g de creatina monohidrato al día, todos los días", "Tómala con una comida que tenga carbohidratos: arroz, avena, fruta", "La constancia importa más que la hora exacta", "Si tienes una condición médica, consúltalo antes"] },
-        { "tipo": "punto", "eyebrow": "Guárdalo", "titulo": "Disciplina\ndiaria", "texto": "Cada martes, un tip para tu proceso. Lo que haces todos los días pesa más que el suplemento perfecto. Compártelo con tu compañero de WOD." }
+        {
+          "tipo": "portada",
+          "eyebrow": "Tip de la semana · Suplementación",
+          "titulo": "Creatina\n+ carbos",
+          "tamano": 200,
+          "bajada": "Lo que dice un estudio de 2026 sobre tu potencia en los WODs."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "El estudio",
+          "titulo": "60 atletas,\n4 grupos",
+          "items": [
+            "Creatina sola",
+            "Creatina + carbohidrato",
+            "Creatina + carbohidrato + proteína",
+            "Placebo"
+          ],
+          "fuente": "Scientific Reports · marzo 2026 · prueba de sprints repetidos"
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "El hallazgo",
+          "dato": "+5–10 %",
+          "titulo": "de potencia media",
+          "texto": "Los dos grupos que tomaron creatina junto con carbohidratos (con o sin proteína) subieron entre 5 y 10 % su potencia media en sprints repetidos frente a su punto de partida."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Cómo aplicarlo",
+          "titulo": "Simple y constante",
+          "items": [
+            "3–5 g de creatina monohidrato al día, todos los días",
+            "Tómala con una comida que tenga carbohidratos: arroz, avena, fruta",
+            "La constancia importa más que la hora exacta",
+            "Si tienes una condición médica, consúltalo antes"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "eyebrow": "Guárdalo",
+          "titulo": "Disciplina\ndiaria",
+          "texto": "Cada martes, un tip para tu proceso. Lo que haces todos los días pesa más que el suplemento perfecto. Compártelo con tu compañero de WOD."
+        }
       ],
       "caption": "¿Creatina sola o con carbohidratos? ⚡\n\nUn estudio publicado en Scientific Reports (marzo 2026) comparó 4 grupos en una prueba de sprints repetidos. Los que combinaron creatina con carbohidratos mejoraron entre 5 y 10 % su potencia media frente a su punto de partida.\n\nLo práctico:\n→ 3–5 g de creatina monohidrato al día\n→ con una comida que tenga carbohidratos\n→ todos los días, sin obsesionarte con la hora\n\nLa clave no es el suplemento: es la constancia. Disciplina > motivación.\n\nGuárdalo y compártelo con quien siempre pregunta qué suplementos tomar.\n\nInformación educativa; no reemplaza la consulta con tu médico o nutricionista.",
-      "hashtags": ["#creatina", "#nutriciondeportiva", "#suplementacion", "#disciplina", "#crossfit", "#theprocess"]
+      "hashtags": [
+        "#creatina",
+        "#nutriciondeportiva",
+        "#suplementacion",
+        "#disciplina",
+        "#crossfit",
+        "#theprocess"
+      ]
     },
     {
       "slot": 3,
@@ -74,10 +137,24 @@
         "cierre": "¿Tú de qué lado estás? Comenta HYROX o CROSSFIT."
       },
       "slides": [
-        { "tipo": "reel", "etiqueta": "Mi opinión", "titulo": "HYROX\nvs CrossFit", "tamano": 190, "bajada": "¿Amenaza o aliado? Te digo lo que pienso.", "fondo": "fondos/reel-opinion-hyrox.jpg", "fondoArriba": true }
+        {
+          "tipo": "reel",
+          "etiqueta": "Mi opinión",
+          "titulo": "HYROX\nvs CrossFit",
+          "tamano": 190,
+          "bajada": "¿Amenaza o aliado? Te digo lo que pienso.",
+          "fondo": "fondos/reel-opinion-hyrox.jpg",
+          "fondoArriba": true
+        }
       ],
       "caption": "HYROX ya mueve más de un millón de atletas por temporada y muchos boxes lo están sumando a sus clases. ¿Le quita gente al CrossFit o le trae atletas nuevos?\n\nEsta es mi opinión 👇\n\n¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.",
-      "hashtags": ["#hyrox", "#crossfit", "#fitnesscompetitivo", "#crossfitcolombia", "#theprocess"]
+      "hashtags": [
+        "#hyrox",
+        "#crossfit",
+        "#fitnesscompetitivo",
+        "#crossfitcolombia",
+        "#theprocess"
+      ]
     },
     {
       "slot": 4,
@@ -88,10 +165,23 @@
       "tema": "Planes 2027: preventa",
       "pendiente": "Confirmar nombres de los planes, precios, fecha límite de preventa y si hay cupos limitados.",
       "slides": [
-        { "tipo": "promo", "eyebrow": "Planes 2027", "titulo": "Preventa\n2027", "tamano": 176, "bajada": "Programación y coaching para tu mejor año. Asegura tu precio antes de que suba.", "fondo": "fondos/promo-planes-2027.jpg" }
+        {
+          "tipo": "promo",
+          "eyebrow": "Planes 2027",
+          "titulo": "Preventa\n2027",
+          "tamano": 176,
+          "bajada": "Programación y coaching para tu mejor año. Asegura tu precio antes de que suba.",
+          "fondo": "fondos/promo-planes-2027.jpg"
+        }
       ],
       "caption": "2027 se entrena con un plan. 🏆\n\nAbrimos la preventa de los planes The Process 2027:\n◆ [Plan 1: nombre y precio]\n◆ [Plan 2: nombre y precio]\n◆ [Plan 3: nombre y precio]\n\nPrecio de preventa hasta el [fecha]. Escribe 2027 por DM y te enviamos los detalles.",
-      "hashtags": ["#crossfit", "#programacioncrossfit", "#coachingonline", "#metas2027", "#theprocess"]
+      "hashtags": [
+        "#crossfit",
+        "#programacioncrossfit",
+        "#coachingonline",
+        "#metas2027",
+        "#theprocess"
+      ]
     },
     {
       "slot": 5,
@@ -106,20 +196,92 @@
         "https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open"
       ],
       "slides": [
-        { "tipo": "portada", "eyebrow": "Periodización · Open 2027", "titulo": "9 semanas\npara el Open", "tamano": 178, "bajada": "Cómo organizar tu entrenamiento desde hoy hasta el 27.1." },
-        { "tipo": "fechas", "tono": "negro", "eyebrow": "Fechas clave", "titulo": "Calendario", "filas": [
-          { "fecha": "7 ene", "evento": "Abren las inscripciones" },
-          { "fecha": "17 feb", "evento": "Se publica el 27.1" },
-          { "fecha": "8 mar", "evento": "Cierra el Open" },
-          { "fecha": "Nuevo", "evento": "División por parejas e intramurales en tu box" }
-        ], "fuente": "Fuente: games.crossfit.com" },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 1–3 · diciembre", "titulo": "Base", "tamano": 150, "items": ["Volumen de fuerza: sentadilla, peso muerto, press", "Motor aeróbico: intervalos largos a ritmo controlado", "Ataca tu punto débil de gimnasia", "En fiestas: entrena menos, pero no pares"] },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 4–6 · enero", "titulo": "Intensidad", "tamano": 150, "items": ["Menos volumen, más carga y velocidad", "Metcons cortos (7–15') a ritmo de competencia", "Gimnasia de alta habilidad bajo fatiga"] },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 7–9 · febrero", "titulo": "Especificidad", "tamano": 150, "items": ["Simula Opens anteriores con sus estándares", "Ensaya tu estrategia de ritmo y de re-test", "Baja el volumen la semana del 27.1 para llegar fresco"] },
-        { "tipo": "punto", "tono": "oro", "eyebrow": "Tu plan", "titulo": "¿Quieres llegar\nlisto al 27.1?", "texto": "La programación The Process va periodizada semana a semana. Link en la bio." }
+        {
+          "tipo": "portada",
+          "eyebrow": "Periodización · Open 2027",
+          "titulo": "9 semanas\npara el Open",
+          "tamano": 178,
+          "bajada": "Cómo organizar tu entrenamiento desde hoy hasta el 27.1."
+        },
+        {
+          "tipo": "fechas",
+          "tono": "negro",
+          "eyebrow": "Fechas clave",
+          "titulo": "Calendario",
+          "filas": [
+            {
+              "fecha": "7 ene",
+              "evento": "Abren las inscripciones"
+            },
+            {
+              "fecha": "17 feb",
+              "evento": "Se publica el 27.1"
+            },
+            {
+              "fecha": "8 mar",
+              "evento": "Cierra el Open"
+            },
+            {
+              "fecha": "Nuevo",
+              "evento": "División por parejas e intramurales en tu box"
+            }
+          ],
+          "fuente": "Fuente: games.crossfit.com"
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Semanas 1–3 · diciembre",
+          "titulo": "Base",
+          "tamano": 150,
+          "items": [
+            "Volumen de fuerza: sentadilla, peso muerto, press",
+            "Motor aeróbico: intervalos largos a ritmo controlado",
+            "Ataca tu punto débil de gimnasia",
+            "En fiestas: entrena menos, pero no pares"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Semanas 4–6 · enero",
+          "titulo": "Intensidad",
+          "tamano": 150,
+          "items": [
+            "Menos volumen, más carga y velocidad",
+            "Metcons cortos (7–15') a ritmo de competencia",
+            "Gimnasia de alta habilidad bajo fatiga"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Semanas 7–9 · febrero",
+          "titulo": "Especificidad",
+          "tamano": 150,
+          "items": [
+            "Simula Opens anteriores con sus estándares",
+            "Ensaya tu estrategia de ritmo y de re-test",
+            "Baja el volumen la semana del 27.1 para llegar fresco"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "oro",
+          "eyebrow": "Tu plan",
+          "titulo": "¿Quieres llegar\nlisto al 27.1?",
+          "texto": "La programación The Process va periodizada semana a semana. Link en la bio."
+        }
       ],
       "caption": "Faltan 9 semanas para el 27.1 ⏳\n\nSi quieres llegar a tu mejor nivel, no basta con «entrenar duro»: hay que ordenar el trabajo.\n\n▪︎ Diciembre: base (fuerza y motor), sin soltar el hábito en las fiestas\n▪︎ Enero: intensidad\n▪︎ Febrero: especificidad y llegar fresco\n\nNovedad 2027: división por parejas. Etiqueta a tu pareja de Open 👇\n\nGuarda este carrusel y vuelve a él cada mes.",
-      "hashtags": ["#crossfitopen", "#open2027", "#periodizacion", "#crossfit", "#programacioncrossfit", "#theprocess"]
+      "hashtags": [
+        "#crossfitopen",
+        "#open2027",
+        "#periodizacion",
+        "#crossfit",
+        "#programacioncrossfit",
+        "#theprocess"
+      ]
     },
     {
       "slot": 6,
@@ -136,10 +298,28 @@
         "cierre": "Comenta tu score, etiqueta a tu pareja de Open y síguenos."
       },
       "slides": [
-        { "tipo": "reel", "tono": "oro", "ventana": true, "etiqueta": "Reto 27.0", "titulo": "¿Listo para\nel Open?", "tamano": 150, "bajada": "7 minutos de burpees sobre la barra. Comenta tu score.", "fondo": "fondos/reel-campana-open.jpg", "posicion": "center 15%" }
+        {
+          "tipo": "reel",
+          "tono": "oro",
+          "ventana": true,
+          "etiqueta": "Reto 27.0",
+          "titulo": "¿Listo para\nel Open?",
+          "tamano": 150,
+          "bajada": "7 minutos de burpees sobre la barra. Comenta tu score.",
+          "fondo": "fondos/reel-campana-open.jpg",
+          "posicion": "center 15%"
+        }
       ],
       "caption": "RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts\n\n[CONFIRMAR] Sorteamos [premio] entre quienes participen hasta el [fecha].",
-      "hashtags": ["#reto", "#crossfitopen", "#open2027", "#burpees", "#crossfit", "#theprocess"]
+      "hashtags": [
+        "#reto",
+        "#crossfitopen",
+        "#open2027",
+        "#burpees",
+        "#crossfit",
+        "#theprocess"
+      ]
     }
-  ]
+  ],
+  "historias": []
 }

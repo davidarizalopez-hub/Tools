@@ -1,0 +1,11 @@
+{
+  "tablero": "https://claude.ai/artifact/DhidvFxiq2ZxihMzQo72AS",
+  "metricool": { "marca": "The Process", "blogId": 8727817, "zona": "America/Bogota" },
+  "hojaWod": {
+    "nombre": "WOD gratis · The Process",
+    "id": "1a-4ZP2ir_2nkQJtmHL2HJd-SmUZUKHtphWDzSCPgJNY",
+    "url": "https://docs.google.com/spreadsheets/d/1a-4ZP2ir_2nkQJtmHL2HJd-SmUZUKHtphWDzSCPgJNY/edit",
+    "rangos": { "wods": "WODs!A1:K400", "domingos": "Domingos!A1:E120" }
+  },
+  "historias": { "lunesASabado": "05:00", "domingo": "21:30" }
+}
