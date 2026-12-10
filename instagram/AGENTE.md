@@ -5,7 +5,7 @@ Este archivo es el procedimiento que sigue Claude cada semana. Una sesión progr
 Lee antes: `marca.md`, `estrategia.md`, `pendientes.json` y el `plan.json` de la semana anterior (para no repetir temas).
 
 Página de revisión (tablero): https://claude.ai/artifact/DhidvFxiq2ZxihMzQo72AS
-Marca de Metricool para publicar: **pendiente** (hoy solo existe `communitycupbaq`, que es otra cuenta: no publicar ahí).
+Marca de Metricool para publicar: **The Process** (`blogId` 8727817), con Instagram @theprocess.ts y la página de Facebook conectadas el 10 dic 2026. La otra marca, `communitycupbaq` (7262467), es otra cuenta: nunca publicar ahí.
 
 ## 0. Preparar
 
@@ -58,8 +58,8 @@ Publicar `semanas/AAAA-Snn/tablero.html` en la **misma URL** del tablero (Artifa
 
 ## 7. Programar lo aprobado en Metricool
 
-Solo cuando la marca "The Process" exista en Metricool con @theprocess.ts (y la página de Facebook, ver `facebook.md`):
-- `createScheduledPost` por cada post aprobado, en su `fecha` (zona America/Bogota), `providers: [{network: "instagram"}, {network: "facebook"}]` (solo Instagram si Facebook aún no está conectado), `instagramData.type` POST / REEL (o TRIAL_REEL para campañas), `facebookData.type` POST / REEL, `isAiGenerated` cuando aplique, `autoPublish: true`.
+En la marca The Process (`blogId` 8727817):
+- `createScheduledPost` por cada post aprobado, en su `fecha` (zona America/Bogota), `providers: [{network: "instagram"}, {network: "facebook"}]`, `instagramData.type` POST / REEL (o TRIAL_REEL para campañas), `facebookData.type` POST / REEL, `isAiGenerated` cuando aplique, `autoPublish: true`.
 - Facebook lleva su propio texto: si el post es TRIAL_REEL o la caption dice "link en la bio", programar Facebook como post aparte con el enlace directo (thefitprocess.com) y máximo 3 hashtags.
 - Las imágenes necesitan URL pública: subirlas a Higgsfield (`media_upload`) o a la carpeta de Drive enlazada a Metricool.
 - Nunca programar un post sin aprobación en el tablero.
@@ -68,6 +68,8 @@ Solo cuando la marca "The Process" exista en Metricool con @theprocess.ts (y la 
 
 - La cuadrícula solo recibe los 6 posts del plan. Lo demás va a Historias.
 - El logo no se modifica nunca (ver `marca.md`): solo se escala; sobre dorado va con placa negra.
+- Unidades de los WODs: todo en libras (lb) salvo las kettlebells, que van en kilos. Wall balls siempre 20/14 lb. Barra en estándares de libras (p. ej. 135/95, 95/65).
+- Si las fechas de una semana ya pasaron sin aprobación, se mueve completa a la siguiente semana (lunes a sábado) y se actualizan fechas y cuentas regresivas.
 - Información de salud siempre con fuente y aviso educativo.
 - No publicar nada en la marca `communitycupbaq`.
 - Si algo de `pendientes.json` bloquea, decirlo en el resumen de la semana en lugar de improvisar.

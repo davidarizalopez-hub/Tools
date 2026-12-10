@@ -1,12 +1,12 @@
 {
-  "semana": "2026-S49",
-  "rango": "Lunes 30 nov – sábado 5 dic 2026",
+  "semana": "2026-S51",
+  "rango": "Lunes 14 – sábado 19 dic 2026",
   "zonaHoraria": "America/Bogota",
-  "estado": "piloto: borradores para revisar, nada programado todavía",
+  "estado": "borradores para revisar; lo aprobado se programa en Metricool (marca The Process)",
   "posts": [
     {
       "slot": 1,
-      "fecha": "2026-11-30T06:30:00",
+      "fecha": "2026-12-14T06:30:00",
       "pilar": "programa",
       "tono": "negro",
       "formato": "post",
@@ -15,21 +15,21 @@
       "slides": [
         {
           "tipo": "wod",
-          "eyebrow": "WOD · Lunes 30 nov",
+          "eyebrow": "WOD · Lunes 14 dic",
           "titulo": "Oro puro",
           "bloques": [
             { "nombre": "Fuerza", "formato": "Back Squat", "detalle": "5 × 3 @ 80–85 %\nDescanso 2:00 entre series" },
-            { "nombre": "Metcon", "formato": "AMRAP 14'", "detalle": "12 Wall Balls · 9/6 kg\n9 Toes to Bar\n6 Power Cleans · 60/40 kg\n200 m Run" }
+            { "nombre": "Metcon", "formato": "AMRAP 14'", "detalle": "12 Wall Balls · 20/14 lb\n9 Toes to Bar\n6 Power Cleans · 135/95 lb\n200 m Run" }
           ],
-          "nota": "Estímulo: ritmo sostenible, transiciones de menos de 10 s.\nEscala: knee raises · cleans 40/25 kg"
+          "nota": "Estímulo: ritmo sostenible, transiciones de menos de 10 s.\nEscala: knee raises · cleans 95/65 lb"
         }
       ],
-      "caption": "Arrancamos semana con fuerza y un AMRAP que castiga las transiciones.\n\nFUERZA · Back Squat 5×3 @ 80–85 %\nMETCON · AMRAP 14'\n12 Wall Balls (9/6 kg)\n9 Toes to Bar\n6 Power Cleans (60/40 kg)\n200 m Run\n\nEstímulo: un ritmo que puedas sostener los 14 minutos. Si paras más de 10 s entre ejercicios, baja la carga.\n\n¿Cuántas rondas sacas? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.",
+      "caption": "Arrancamos semana con fuerza y un AMRAP que castiga las transiciones.\n\nFUERZA · Back Squat 5×3 @ 80–85 %\nMETCON · AMRAP 14'\n12 Wall Balls (20/14 lb)\n9 Toes to Bar\n6 Power Cleans (135/95 lb)\n200 m Run\n\nEstímulo: un ritmo que puedas sostener los 14 minutos. Si paras más de 10 s entre ejercicios, baja la carga.\n\n¿Cuántas rondas sacas? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.",
       "hashtags": ["#crossfit", "#wod", "#crossfitcolombia", "#programacioncrossfit", "#entrenamientofuncional", "#theprocess"]
     },
     {
       "slot": 2,
-      "fecha": "2026-12-01T12:15:00",
+      "fecha": "2026-12-15T12:15:00",
       "pilar": "mentalidad",
       "tono": "oro",
       "formato": "carrusel",
@@ -51,7 +51,7 @@
     },
     {
       "slot": 3,
-      "fecha": "2026-12-02T19:00:00",
+      "fecha": "2026-12-16T19:00:00",
       "pilar": "voz",
       "tono": "negro",
       "formato": "reel",
@@ -81,7 +81,7 @@
     },
     {
       "slot": 4,
-      "fecha": "2026-12-03T12:15:00",
+      "fecha": "2026-12-17T12:15:00",
       "pilar": "programa",
       "tono": "oro",
       "formato": "post",
@@ -95,35 +95,35 @@
     },
     {
       "slot": 5,
-      "fecha": "2026-12-04T12:15:00",
+      "fecha": "2026-12-18T12:15:00",
       "pilar": "mentalidad",
       "tono": "negro",
       "formato": "carrusel",
-      "tema": "Periodización: 11 semanas para el Open 2027",
+      "tema": "Periodización: 9 semanas para el Open 2027",
       "pendiente": "Confirmar fechas en games.crossfit.com (una fuente dice que el Open empieza el 18 feb).",
       "fuentes": [
         "https://games.crossfit.com/open/overview",
         "https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open"
       ],
       "slides": [
-        { "tipo": "portada", "eyebrow": "Periodización · Open 2027", "titulo": "11 semanas\npara el Open", "tamano": 178, "bajada": "Cómo organizar tu entrenamiento desde hoy hasta el 27.1." },
+        { "tipo": "portada", "eyebrow": "Periodización · Open 2027", "titulo": "9 semanas\npara el Open", "tamano": 178, "bajada": "Cómo organizar tu entrenamiento desde hoy hasta el 27.1." },
         { "tipo": "fechas", "tono": "negro", "eyebrow": "Fechas clave", "titulo": "Calendario", "filas": [
           { "fecha": "7 ene", "evento": "Abren las inscripciones" },
           { "fecha": "17 feb", "evento": "Se publica el 27.1" },
           { "fecha": "8 mar", "evento": "Cierra el Open" },
           { "fecha": "Nuevo", "evento": "División por parejas e intramurales en tu box" }
         ], "fuente": "Fuente: games.crossfit.com" },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 1–4 · diciembre", "titulo": "Base", "tamano": 150, "items": ["Volumen de fuerza: sentadilla, peso muerto, press", "Motor aeróbico: intervalos largos a ritmo controlado", "Ataca tu punto débil de gimnasia"] },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 5–8 · enero", "titulo": "Intensidad", "tamano": 150, "items": ["Menos volumen, más carga y velocidad", "Metcons cortos (7–15') a ritmo de competencia", "Gimnasia de alta habilidad bajo fatiga"] },
-        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 9–11 · febrero", "titulo": "Especificidad", "tamano": 150, "items": ["Simula Opens anteriores con sus estándares", "Ensaya tu estrategia de ritmo y de re-test", "Baja el volumen la semana del 27.1 para llegar fresco"] },
+        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 1–3 · diciembre", "titulo": "Base", "tamano": 150, "items": ["Volumen de fuerza: sentadilla, peso muerto, press", "Motor aeróbico: intervalos largos a ritmo controlado", "Ataca tu punto débil de gimnasia", "En fiestas: entrena menos, pero no pares"] },
+        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 4–6 · enero", "titulo": "Intensidad", "tamano": 150, "items": ["Menos volumen, más carga y velocidad", "Metcons cortos (7–15') a ritmo de competencia", "Gimnasia de alta habilidad bajo fatiga"] },
+        { "tipo": "punto", "tono": "negro", "eyebrow": "Semanas 7–9 · febrero", "titulo": "Especificidad", "tamano": 150, "items": ["Simula Opens anteriores con sus estándares", "Ensaya tu estrategia de ritmo y de re-test", "Baja el volumen la semana del 27.1 para llegar fresco"] },
         { "tipo": "punto", "tono": "oro", "eyebrow": "Tu plan", "titulo": "¿Quieres llegar\nlisto al 27.1?", "texto": "La programación The Process va periodizada semana a semana. Link en la bio." }
       ],
-      "caption": "Faltan 11 semanas para el 27.1 ⏳\n\nSi quieres llegar a tu mejor nivel, no basta con «entrenar duro»: hay que ordenar el trabajo.\n\n▪︎ Diciembre: base (fuerza y motor)\n▪︎ Enero: intensidad\n▪︎ Febrero: especificidad y llegar fresco\n\nNovedad 2027: división por parejas. Etiqueta a tu pareja de Open 👇\n\nGuarda este carrusel y vuelve a él cada mes.",
+      "caption": "Faltan 9 semanas para el 27.1 ⏳\n\nSi quieres llegar a tu mejor nivel, no basta con «entrenar duro»: hay que ordenar el trabajo.\n\n▪︎ Diciembre: base (fuerza y motor), sin soltar el hábito en las fiestas\n▪︎ Enero: intensidad\n▪︎ Febrero: especificidad y llegar fresco\n\nNovedad 2027: división por parejas. Etiqueta a tu pareja de Open 👇\n\nGuarda este carrusel y vuelve a él cada mes.",
       "hashtags": ["#crossfitopen", "#open2027", "#periodizacion", "#crossfit", "#programacioncrossfit", "#theprocess"]
     },
     {
       "slot": 6,
-      "fecha": "2026-12-05T10:00:00",
+      "fecha": "2026-12-19T10:00:00",
       "pilar": "voz",
       "tono": "oro",
       "formato": "reel",
@@ -131,7 +131,7 @@
       "pendiente": "Confirmar premio del sorteo y fecha. Publicar también como Trial Reel para llegar a no seguidores.",
       "guion": {
         "duracion": "20–25 s",
-        "gancho": "Faltan 11 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?",
+        "gancho": "Faltan 9 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?",
         "desarrollo": "Clip de burpees sobre la barra con cronómetro dorado; corte rápido a la cuenta regresiva del Open.",
         "cierre": "Comenta tu score, etiqueta a tu pareja de Open y síguenos."
       },

@@ -31,13 +31,13 @@ Sistema semi-automático para la cuenta de Instagram (y la página de Facebook) 
 ```bash
 cd instagram
 npm install
-node herramientas/render.mjs semanas/2026-S49
-node herramientas/tablero.mjs semanas/2026-S49
+node herramientas/render.mjs semanas/2026-S51
+node herramientas/tablero.mjs semanas/2026-S51
 ```
 
 ## Estado (10 dic 2026)
 
-- Semana piloto 2026-S49 (30 nov – 5 dic) lista para revisión: 6 posts, 15 imágenes, ya con el logo oficial.
+- Semana 2026-S51 (14 – 19 dic) lista para revisión: 6 posts, 15 imágenes, con el logo oficial. Es la semana piloto (antes S49), movida porque sus fechas pasaron sin aprobación.
 - Pilares: Voz · Mentalidad y disciplina · Programa.
-- Página de Facebook creada (10 dic). Falta conectarla en Metricool junto con Instagram.
-- Bloqueos: @theprocess.ts no está conectada en Metricool, la página de inicio de thefitprocess.com es una plantilla vacía, faltan los WODs reales y los precios 2027. Ver `pendientes.json`.
+- Metricool: marca The Process con Instagram @theprocess.ts y Facebook conectados (10 dic).
+- Bloqueos: la página de inicio de thefitprocess.com es una plantilla vacía, faltan los WODs reales y los precios 2027. Ver `pendientes.json`.
