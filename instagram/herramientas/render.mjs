@@ -1,6 +1,7 @@
 // Renderiza los posts de una semana a JPEG con las plantillas de marca.
 // Uso: node herramientas/render.mjs semanas/2026-S49
 // Lee <semana>/plan.json y escribe <semana>/render/<slot>-<n>.jpg (JPEG, listo para Instagram)
+// y, si el plan trae "historias", render/h-<n>.jpg (historias 1080x1920 del WOD gratis del día)
 
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -128,6 +129,16 @@ body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
 .negro .etiqueta{background:var(--oro);color:var(--negro)}
 .oro .etiqueta{background:var(--negro);color:var(--oro)}
 .play{width:0;height:0;border-left:18px solid currentColor;border-top:11px solid transparent;border-bottom:11px solid transparent}
+
+/* historia 1080x1920: arriba y abajo los tapa la interfaz de Instagram (barra de progreso, perfil, responder) */
+.lienzo.historia{padding:250px 76px 290px}
+.historia .bloque p{font-size:38px}
+.historia .bloque .formato{font-size:60px}
+.historia .nota{font-size:30px}
+.reto{font-family:Plex;font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);position:relative;z-index:2;margin-bottom:22px}
+.cta{position:relative;z-index:2;background:var(--metal);color:var(--negro);padding:30px 36px;display:flex;flex-direction:column;gap:10px}
+.cta b{font-family:Anton;font-weight:400;font-size:54px;line-height:1;text-transform:uppercase}
+.cta span{font-size:31px;line-height:1.3;font-weight:600}
 `;
 
 const DIAS = ['L', 'M', 'X', 'J', 'V', 'S'];
@@ -206,6 +217,22 @@ const PLANTILLAS = {
       ${s.fondo ? `<div class="ventana" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
     </div>`,
 
+  // historia diaria: WOD gratis del día (siempre en negro para que se lea bien en el celular)
+  historia: (s, post) => `
+    ${cabecera(post)}
+    <div class="cuerpo" style="justify-content:flex-start;padding-top:56px;gap:26px">
+      <div class="eyebrow">${esc(s.eyebrow)}</div>
+      <h1 class="titulo" style="font-size:${s.tamano || tam(s.titulo, 150)}px">${lineas(s.titulo)}</h1>
+      <div class="wod">${s.bloques.map((b) => `
+        <div class="bloque"><h3>${esc(b.nombre)}</h3><div>
+          <div class="formato">${esc(b.formato)}</div>
+          <p>${lineas(b.detalle)}</p></div></div>`).join('')}
+      </div>
+      ${s.nota ? `<p class="nota">${lineas(s.nota)}</p>` : ''}
+    </div>
+    ${s.reto ? `<p class="reto">${esc(s.reto)}</p>` : ''}
+    ${s.cta ? `<div class="cta"><b>${esc(s.cta.titulo)}</b><span>${esc(s.cta.texto)}</span></div>` : ''}`,
+
   // reel: fondo a sangre (tono negro) o en ventana sobre oro (s.ventana = true)
   reel: (s, post) => `
     ${s.fondo && !s.ventana ? `<div class="foto ${s.fondoArriba ? 'arriba' : ''}" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
@@ -225,14 +252,14 @@ const PLANTILLAS = {
 
 function html(post, s, i, total) {
   const w = 1080;
-  const h = s.tipo === 'reel' ? 1920 : 1350;
+  const h = s.tipo === 'reel' || s.tipo === 'historia' ? 1920 : 1350;
   const tono = s.tono || post.tono;
   const cuerpo = PLANTILLAS[s.tipo](s, post);
-  const conPie = s.tipo === 'reel' ? cuerpo : cuerpo + pie(post, i, total);
+  const conPie = s.tipo === 'reel' || s.tipo === 'historia' ? cuerpo : cuerpo + pie(post, i, total);
   return {
     w, h,
     doc: `<!doctype html><html><head><meta charset="utf-8"><style>${FUENTES}${CSS}</style></head>
-      <body style="--w:${w}px;--h:${h}px"><div class="lienzo ${tono} ${s.tipo === 'reel' ? 'reel' : ''}">${conPie}</div></body></html>`,
+      <body style="--w:${w}px;--h:${h}px"><div class="lienzo ${tono} ${s.tipo === 'reel' || s.tipo === 'historia' ? s.tipo : ''}">${conPie}</div></body></html>`,
   };
 }
 
@@ -241,7 +268,7 @@ mkdirSync(salida, { recursive: true });
 const navegador = await chromium.launch();
 const pagina = await navegador.newPage({ deviceScaleFactor: 1 });
 const generados = [];
-for (const post of plan.posts) {
+for (const post of plan.posts || []) {
   for (const [i, s] of post.slides.entries()) {
     const { w, h, doc } = html(post, s, i, post.slides.length);
     await pagina.setViewportSize({ width: w, height: h });
@@ -251,6 +278,16 @@ for (const post of plan.posts) {
     await pagina.screenshot({ path: archivo, type: "jpeg", quality: 92 });
     generados.push(archivo.replace(semanaDir + '/', ''));
   }
+}
+// Historias diarias (no entran a la cuadrícula): render/h-<n>.jpg
+for (const [i, h] of (plan.historias || []).entries()) {
+  const { w, h: alto, doc } = html({ pilar: 'WOD gratis', tono: 'negro' }, { tipo: 'historia', tono: 'negro', ...h }, 0, 1);
+  await pagina.setViewportSize({ width: w, height: alto });
+  await pagina.setContent(doc, { waitUntil: 'load' });
+  await pagina.evaluate(() => document.fonts.ready);
+  const archivo = join(salida, `h-${i + 1}.jpg`);
+  await pagina.screenshot({ path: archivo, type: 'jpeg', quality: 92 });
+  generados.push(archivo.replace(semanaDir + '/', ''));
 }
 await navegador.close();
 writeFileSync(join(salida, 'indice.json'), JSON.stringify(generados, null, 2));
