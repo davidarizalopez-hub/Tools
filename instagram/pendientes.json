@@ -3,13 +3,7 @@
     "id": "metricool",
     "prioridad": "alta",
     "titulo": "Conectar @theprocess.ts y Facebook en Metricool",
-    "detalle": "Hoy Metricool solo tiene la marca communitycupbaq. Crea la marca \"The Process\" y conecta ahí Instagram @theprocess.ts (cuenta profesional: Empresa o Creador) y la página de Facebook. Sin esto no puedo programar."
-  },
-  {
-    "id": "facebook",
-    "prioridad": "alta",
-    "titulo": "Crear la página de Facebook",
-    "detalle": "Meta solo permite crearla desde tu cuenta personal (3 minutos). Te dejé nombre, bio, foto de perfil, portada y el paso a paso en facebook.md. Luego vincúlala a @theprocess.ts y conéctala en Metricool."
+    "detalle": "Hoy Metricool solo tiene la marca communitycupbaq. Crea la marca \"The Process\" y conecta ahí Instagram @theprocess.ts (cuenta profesional: Empresa o Creador) y la página de Facebook que ya creaste. Antes, vincula la página con @theprocess.ts en Facebook (Configuración → Cuentas vinculadas → Instagram). Sin esto no puedo programar."
   },
   {
     "id": "landing",

@@ -35,8 +35,9 @@ node herramientas/render.mjs semanas/2026-S49
 node herramientas/tablero.mjs semanas/2026-S49
 ```
 
-## Estado (3 dic 2026)
+## Estado (10 dic 2026)
 
 - Semana piloto 2026-S49 (30 nov – 5 dic) lista para revisión: 6 posts, 15 imágenes, ya con el logo oficial.
 - Pilares: Voz · Mentalidad y disciplina · Programa.
+- Página de Facebook creada (10 dic). Falta conectarla en Metricool junto con Instagram.
 - Bloqueos: @theprocess.ts no está conectada en Metricool, la página de inicio de thefitprocess.com es una plantilla vacía, faltan los WODs reales y los precios 2027. Ver `pendientes.json`.

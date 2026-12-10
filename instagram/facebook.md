@@ -1,5 +1,7 @@
 # Página de Facebook · The Process
 
+**Estado:** página creada por el dueño el 10 dic 2026. Falta conectarla en Metricool (marca "The Process").
+
 Meta no permite crear páginas por API: la página se crea desde la cuenta personal de Facebook del dueño (unos 3 minutos). Este kit deja todo listo para copiar y subir. Una vez creada y conectada en Metricool, el agente publica cada post aprobado en Instagram y Facebook a la vez.
 
 ## Para qué sirve
