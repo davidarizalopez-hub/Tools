@@ -705,6 +705,846 @@
       },
       "huella": "1fcbe42ca8",
       "frase": "Cinco días, un objetivo: tu mejor versión en 2027."
+    },
+    {
+      "id": "r21-1",
+      "repiteDe": "p2",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Personalizado · Follow Alone",
+      "titulo": "Comp Prep\nProgram",
+      "texto": "Programación personalizada para competir. Después del primer mes, solo renuevas.",
+      "precios": {
+        "filas": [
+          {
+            "etiqueta": "Primer mes",
+            "meses": 0,
+            "valor": 750000,
+            "nota": "Incluye la app de por vida ($390.000) · 1 pago o 3 cuotas"
+          },
+          {
+            "etiqueta": "Renueva 1 mes",
+            "meses": 1,
+            "valor": 360000
+          },
+          {
+            "etiqueta": "Renueva 2 meses",
+            "meses": 2,
+            "valor": 660000
+          },
+          {
+            "etiqueta": "Renueva 3 meses",
+            "meses": 3,
+            "valor": 880000
+          }
+        ],
+        "ancho": 340
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "El podio se gana en los días que nadie ve.",
+      "fecha": "2026-12-21T07:00",
+      "huella": "08808dc21d"
+    },
+    {
+      "id": "r21-2",
+      "repiteDe": "p3",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Home\nEdition",
+      "texto": "Programación abierta para entrenar desde casa.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 150000
+          },
+          {
+            "meses": 2,
+            "valor": 270000
+          },
+          {
+            "meses": 3,
+            "valor": 390000
+          },
+          {
+            "meses": 6,
+            "valor": 650000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
+      "fecha": "2026-12-21T07:01",
+      "huella": "5e379baf28"
+    },
+    {
+      "id": "r21-3",
+      "repiteDe": "p4",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Open Box",
+      "texto": "Programación abierta para entrenar en tu box.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 390000
+          },
+          {
+            "meses": 2,
+            "valor": 750000
+          },
+          {
+            "meses": 3,
+            "valor": 1070000
+          },
+          {
+            "meses": 6,
+            "valor": 2000000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Tu box pone los fierros. Nosotros, el plan.",
+      "fecha": "2026-12-21T07:02",
+      "huella": "2da27c46d8"
+    },
+    {
+      "id": "r21-4",
+      "repiteDe": "p5",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "titulo": "Partners\nProg",
+      "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 370000
+          },
+          {
+            "meses": 2,
+            "valor": 670000
+          },
+          {
+            "meses": 3,
+            "valor": 900000
+          },
+          {
+            "meses": 6,
+            "valor": 1590000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Solo vas rápido. En pareja llegas más lejos.",
+      "fecha": "2026-12-21T07:03",
+      "huella": "49cf622d35"
+    },
+    {
+      "id": "r21-5",
+      "repiteDe": "p6",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 3 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 600000
+          },
+          {
+            "meses": 2,
+            "valor": 1100000
+          },
+          {
+            "meses": 3,
+            "valor": 1500000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
+      "fecha": "2026-12-21T07:04",
+      "huella": "48c47f2990"
+    },
+    {
+      "id": "r21-6",
+      "repiteDe": "p7",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 5 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 800000
+          },
+          {
+            "meses": 2,
+            "valor": 1500000
+          },
+          {
+            "meses": 3,
+            "valor": 2200000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
+      "fecha": "2026-12-21T07:05",
+      "huella": "819649ec87"
+    },
+    {
+      "id": "r24-1",
+      "repiteDe": "p2",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Personalizado · Follow Alone",
+      "titulo": "Comp Prep\nProgram",
+      "texto": "Programación personalizada para competir. Después del primer mes, solo renuevas.",
+      "precios": {
+        "filas": [
+          {
+            "etiqueta": "Primer mes",
+            "meses": 0,
+            "valor": 750000,
+            "nota": "Incluye la app de por vida ($390.000) · 1 pago o 3 cuotas"
+          },
+          {
+            "etiqueta": "Renueva 1 mes",
+            "meses": 1,
+            "valor": 360000
+          },
+          {
+            "etiqueta": "Renueva 2 meses",
+            "meses": 2,
+            "valor": 660000
+          },
+          {
+            "etiqueta": "Renueva 3 meses",
+            "meses": 3,
+            "valor": 880000
+          }
+        ],
+        "ancho": 340
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "El podio se gana en los días que nadie ve.",
+      "fecha": "2026-12-24T07:00",
+      "huella": "d8c44c42c8"
+    },
+    {
+      "id": "r24-2",
+      "repiteDe": "p3",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Home\nEdition",
+      "texto": "Programación abierta para entrenar desde casa.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 150000
+          },
+          {
+            "meses": 2,
+            "valor": 270000
+          },
+          {
+            "meses": 3,
+            "valor": 390000
+          },
+          {
+            "meses": 6,
+            "valor": 650000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
+      "fecha": "2026-12-24T07:01",
+      "huella": "5cce706340"
+    },
+    {
+      "id": "r24-3",
+      "repiteDe": "p4",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Open Box",
+      "texto": "Programación abierta para entrenar en tu box.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 390000
+          },
+          {
+            "meses": 2,
+            "valor": 750000
+          },
+          {
+            "meses": 3,
+            "valor": 1070000
+          },
+          {
+            "meses": 6,
+            "valor": 2000000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Tu box pone los fierros. Nosotros, el plan.",
+      "fecha": "2026-12-24T07:02",
+      "huella": "089964bd76"
+    },
+    {
+      "id": "r24-4",
+      "repiteDe": "p5",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "titulo": "Partners\nProg",
+      "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 370000
+          },
+          {
+            "meses": 2,
+            "valor": 670000
+          },
+          {
+            "meses": 3,
+            "valor": 900000
+          },
+          {
+            "meses": 6,
+            "valor": 1590000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Solo vas rápido. En pareja llegas más lejos.",
+      "fecha": "2026-12-24T07:03",
+      "huella": "941e758296"
+    },
+    {
+      "id": "r24-5",
+      "repiteDe": "p6",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 3 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 600000
+          },
+          {
+            "meses": 2,
+            "valor": 1100000
+          },
+          {
+            "meses": 3,
+            "valor": 1500000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
+      "fecha": "2026-12-24T07:04",
+      "huella": "a2066e30d3"
+    },
+    {
+      "id": "r24-6",
+      "repiteDe": "p7",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 5 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 800000
+          },
+          {
+            "meses": 2,
+            "valor": 1500000
+          },
+          {
+            "meses": 3,
+            "valor": 2200000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
+      "fecha": "2026-12-24T07:05",
+      "huella": "621760b5a9"
+    },
+    {
+      "id": "r27-1",
+      "repiteDe": "p2",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Personalizado · Follow Alone",
+      "titulo": "Comp Prep\nProgram",
+      "texto": "Programación personalizada para competir. Después del primer mes, solo renuevas.",
+      "precios": {
+        "filas": [
+          {
+            "etiqueta": "Primer mes",
+            "meses": 0,
+            "valor": 750000,
+            "nota": "Incluye la app de por vida ($390.000) · 1 pago o 3 cuotas"
+          },
+          {
+            "etiqueta": "Renueva 1 mes",
+            "meses": 1,
+            "valor": 360000
+          },
+          {
+            "etiqueta": "Renueva 2 meses",
+            "meses": 2,
+            "valor": 660000
+          },
+          {
+            "etiqueta": "Renueva 3 meses",
+            "meses": 3,
+            "valor": 880000
+          }
+        ],
+        "ancho": 340
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "El podio se gana en los días que nadie ve.",
+      "fecha": "2026-12-27T07:00",
+      "huella": "b1e260e541"
+    },
+    {
+      "id": "r27-2",
+      "repiteDe": "p3",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Home\nEdition",
+      "texto": "Programación abierta para entrenar desde casa.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 150000
+          },
+          {
+            "meses": 2,
+            "valor": 270000
+          },
+          {
+            "meses": 3,
+            "valor": 390000
+          },
+          {
+            "meses": 6,
+            "valor": 650000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
+      "fecha": "2026-12-27T07:01",
+      "huella": "e9135bc55f"
+    },
+    {
+      "id": "r27-3",
+      "repiteDe": "p4",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Open Box",
+      "texto": "Programación abierta para entrenar en tu box.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 390000
+          },
+          {
+            "meses": 2,
+            "valor": 750000
+          },
+          {
+            "meses": 3,
+            "valor": 1070000
+          },
+          {
+            "meses": 6,
+            "valor": 2000000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Tu box pone los fierros. Nosotros, el plan.",
+      "fecha": "2026-12-27T07:02",
+      "huella": "796571d0ee"
+    },
+    {
+      "id": "r27-4",
+      "repiteDe": "p5",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "titulo": "Partners\nProg",
+      "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 370000
+          },
+          {
+            "meses": 2,
+            "valor": 670000
+          },
+          {
+            "meses": 3,
+            "valor": 900000
+          },
+          {
+            "meses": 6,
+            "valor": 1590000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Solo vas rápido. En pareja llegas más lejos.",
+      "fecha": "2026-12-27T07:03",
+      "huella": "1aefcc2691"
+    },
+    {
+      "id": "r27-5",
+      "repiteDe": "p6",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 3 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 600000
+          },
+          {
+            "meses": 2,
+            "valor": 1100000
+          },
+          {
+            "meses": 3,
+            "valor": 1500000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
+      "fecha": "2026-12-27T07:04",
+      "huella": "44af124575"
+    },
+    {
+      "id": "r27-6",
+      "repiteDe": "p7",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 5 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 800000
+          },
+          {
+            "meses": 2,
+            "valor": 1500000
+          },
+          {
+            "meses": 3,
+            "valor": 2200000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
+      "fecha": "2026-12-27T07:05",
+      "huella": "e9614ece60"
+    },
+    {
+      "id": "r30-1",
+      "repiteDe": "p2",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Personalizado · Follow Alone",
+      "titulo": "Comp Prep\nProgram",
+      "texto": "Programación personalizada para competir. Después del primer mes, solo renuevas.",
+      "precios": {
+        "filas": [
+          {
+            "etiqueta": "Primer mes",
+            "meses": 0,
+            "valor": 750000,
+            "nota": "Incluye la app de por vida ($390.000) · 1 pago o 3 cuotas"
+          },
+          {
+            "etiqueta": "Renueva 1 mes",
+            "meses": 1,
+            "valor": 360000
+          },
+          {
+            "etiqueta": "Renueva 2 meses",
+            "meses": 2,
+            "valor": 660000
+          },
+          {
+            "etiqueta": "Renueva 3 meses",
+            "meses": 3,
+            "valor": 880000
+          }
+        ],
+        "ancho": 340
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "El podio se gana en los días que nadie ve.",
+      "fecha": "2026-12-30T07:00",
+      "huella": "0b00bcbf42"
+    },
+    {
+      "id": "r30-2",
+      "repiteDe": "p3",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Home\nEdition",
+      "texto": "Programación abierta para entrenar desde casa.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 150000
+          },
+          {
+            "meses": 2,
+            "valor": 270000
+          },
+          {
+            "meses": 3,
+            "valor": 390000
+          },
+          {
+            "meses": 6,
+            "valor": 650000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
+      "fecha": "2026-12-30T07:01",
+      "huella": "6bbddac429"
+    },
+    {
+      "id": "r30-3",
+      "repiteDe": "p4",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Open Box",
+      "texto": "Programación abierta para entrenar en tu box.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 390000
+          },
+          {
+            "meses": 2,
+            "valor": 750000
+          },
+          {
+            "meses": 3,
+            "valor": 1070000
+          },
+          {
+            "meses": 6,
+            "valor": 2000000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Tu box pone los fierros. Nosotros, el plan.",
+      "fecha": "2026-12-30T07:02",
+      "huella": "c67c4bece9"
+    },
+    {
+      "id": "r30-4",
+      "repiteDe": "p5",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "titulo": "Partners\nProg",
+      "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 370000
+          },
+          {
+            "meses": 2,
+            "valor": 670000
+          },
+          {
+            "meses": 3,
+            "valor": 900000
+          },
+          {
+            "meses": 6,
+            "valor": 1590000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Solo vas rápido. En pareja llegas más lejos.",
+      "fecha": "2026-12-30T07:03",
+      "huella": "504fd84194"
+    },
+    {
+      "id": "r30-5",
+      "repiteDe": "p6",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 3 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 600000
+          },
+          {
+            "meses": 2,
+            "valor": 1100000
+          },
+          {
+            "meses": 3,
+            "valor": 1500000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
+      "fecha": "2026-12-30T07:04",
+      "huella": "6be9a02511"
+    },
+    {
+      "id": "r30-6",
+      "repiteDe": "p7",
+      "clase": "promo",
+      "eyebrow": "Planes 2027 · Presencial · 5 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 800000
+          },
+          {
+            "meses": 2,
+            "valor": 1500000
+          },
+          {
+            "meses": 3,
+            "valor": 2200000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
+      "fecha": "2026-12-30T07:05",
+      "huella": "3c5cd9b469"
     }
   ]
 }

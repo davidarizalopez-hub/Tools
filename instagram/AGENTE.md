@@ -50,6 +50,16 @@ WODs de los posts: el del lunes (slot 1) es el WOD gratis del lunes de la hoja (
 4. Cambios pedidos en el tablero sobre una historia de la hoja: ponerlos en `"ajustes"` de esa historia (p. ej. `{"nota": "Escala: ring rows"}`); el script los reaplica cada vez. Nunca editar la hoja salvo que el dueño lo pida.
 5. Escribir en la columna Estado de la hoja (solo esa columna, celdas que imprime el script) con `update_values`: "En el tablero · por aprobar", "Programada · lun 14 dic 5:00 a. m." o "Cambió · por aprobar otra vez".
 
+### Historias de promoción repetidas (campañas)
+
+Una tanda de promoción puede repetirse en otras fechas: cada repetición es una historia propia con id `r<día>-<n>` y `"repiteDe": "<id original>"`, mismo contenido y su propia fecha y huella. Las de una misma tanda salen una tras otra, con un minuto de diferencia (7:00, 7:01, …) para que Instagram las muestre en orden. Pueden quedar en el `plan.json` de la semana en que se pidieron aunque su fecha caiga en semanas siguientes.
+
+Campaña vigente: Planes 2027 (p2–p7, 15–20 dic) se repite completa el 21, 24, 27 y 30 dic a partir de las 7:00 a. m. (`r21-*`, `r24-*`, `r27-*`, `r30-*` en `2026-S51`). Al armar una semana nueva, las repeticiones de la semana anterior que sigan sin aprobar y con fecha futura se mueven al `plan.json` nuevo (para que aparezcan en el tablero); las aprobadas se quedan donde están y el chequeo nocturno las programa.
+
+### Destacadas
+
+Instagram no permite crear Destacadas por API: el dueño las arma en la app. Las portadas salen de `node herramientas/destacadas.mjs` (`marca/destacadas/<id>.jpg`). Cuando una historia de campaña ya salió, recordarle al dueño añadirla a su Destacada.
+
 ## 4. Imágenes y video (Higgsfield)
 
 - Fondos: `generate_image_batch` con `gpt_image_2_6`, calidad media, 2K; prompts en negro y oro, sin texto ni logos, con espacio vacío donde irá el título. Bajarlos a `fondos/` en JPEG (máx. 1440 px de ancho).
@@ -80,7 +90,7 @@ En la marca The Process (`blogId` 8727817):
 - Las imágenes necesitan URL pública: subirlas a Higgsfield (`media_upload`) o a la carpeta de Drive enlazada a Metricool.
 - Nunca programar un post sin aprobación en el tablero.
 
-Historias (cada una aprobada con su huella vigente y con fecha futura):
+Historias (cada una aprobada con su huella vigente y con fecha futura; revisar la semana del tablero y también las anteriores que tengan historias aprobadas con fecha futura sin `programada`):
 - `createScheduledPost` con `providers: [{network: "instagram"}, {network: "facebook"}]`, `instagramData: {type: "STORY"}`, `facebookData: {type: "STORY"}`, sin `text`, `media` con la URL pública de `render/<id>.jpg`, `publicationDate: {dateTime: fecha, timezone: "America/Bogota"}`, `autoPublish: true`. No llevan `isAiGenerated` (son plantilla, sin IA) salvo que usen fondo de Higgsfield.
 - Guardar en la historia `"programada": {"id", "uuid", "huella", "fecha"}` y escribir el Estado en la hoja. Commit y push.
 - Si una historia programada cambió de huella y se aprobó otra vez: `updateScheduledPost` con la imagen nueva y actualizar `programada`. Si cambió y no se ha vuelto a aprobar, avisar al dueño antes de que salga.

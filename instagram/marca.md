@@ -49,6 +49,14 @@ Plantilla `historia` de `herramientas/render.mjs`. Arriba, logo y etiqueta (WOD 
 - **Promoción o evento:** título grande, texto corto y, si hace falta, un dato grande (fecha) o una foto de fondo.
 - La letra del cuerpo se ajusta sola (hasta 64 %) para que quepa todo lo que venga de la hoja; si aun así no cabe, el render avisa.
 
+### Destacadas
+
+Portadas negras con círculo dorado, isotipo oficial (sin modificar), palabra en Plex y número o título en Anton dorado; todo dentro del círculo central porque Instagram recorta un círculo. Archivo: `marca/destacadas/<id>.jpg` (`node herramientas/destacadas.mjs`).
+
+| Destacada | Portada | Qué guarda |
+|---|---|---|
+| Planes 2027 | `planes-2027.jpg` | Las 6 historias de precios (Comp Prep, Home Edition, Open Box, Partners Prog, One On One 3 y 5 días) |
+
 ## Tono de voz
 
 Directo, de coach a atleta. Disciplina y constancia por encima de la motivación. No hablamos como científicos: los estudios se citan con su fuente y se traducen a qué hacer. Tuteo. Una idea por slide. Cifras con su fuente. Sin promesas médicas: los tips de salud cierran con "información educativa; no reemplaza la consulta con tu médico o nutricionista".

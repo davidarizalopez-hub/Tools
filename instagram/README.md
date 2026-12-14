@@ -23,6 +23,7 @@ Sistema semi-automático para la cuenta de Instagram (y la página de Facebook) 
 | `pendientes.json` | Lo que falta del dueño (se muestra en el tablero) |
 | `config.json` | Tablero, marca de Metricool, hoja «WOD gratis · The Process» y horarios de las historias |
 | `herramientas/historias.mjs` | Convierte la hoja de WODs gratis en las historias de la semana (`plan.json` → `historias`) |
+| `herramientas/destacadas.mjs` | Portadas de las Destacadas de Instagram (`marca/destacadas/`) |
 | `herramientas/render.mjs` | Convierte `plan.json` en imágenes JPEG listas para Instagram |
 | `herramientas/vectorizar_logo.py` + `marca.mjs` | Vectoriza el logo original y exporta PNG y foto de perfil |
 | `herramientas/tablero.mjs` + `tablero.plantilla.html` | Arma la página de revisión de la semana |
