@@ -177,29 +177,34 @@
           "tono": "negro",
           "eyebrow": "Personalizado · Follow Alone",
           "titulo": "Comp Prep\nProgram",
-          "texto": "Tu programación personalizada para competir. El pago inicial es obligatorio y activa la app de por vida; después renuevas.",
+          "texto": "Programación personalizada para competir. Después del primer mes, solo renuevas.",
           "precios": {
             "filas": [
               {
-                "etiqueta": "Pago inicial",
+                "etiqueta": "Primer mes",
                 "meses": 0,
-                "valor": 390000,
-                "nota": "Incluye la app de por vida"
+                "valor": 750000,
+                "nota": "Incluye la app de por vida ($390.000) · 1 pago o 3 cuotas"
               },
               {
+                "etiqueta": "Renueva 1 mes",
                 "meses": 1,
                 "valor": 360000
               },
               {
+                "etiqueta": "Renueva 2 meses",
                 "meses": 2,
                 "valor": 660000
               },
               {
+                "etiqueta": "Renueva 3 meses",
                 "meses": 3,
                 "valor": 880000
               }
-            ]
-          }
+            ],
+            "ancho": 340
+          },
+          "frase": "El podio se gana en los días que nadie ve."
         },
         {
           "tipo": "precios",
@@ -226,7 +231,8 @@
                 "valor": 650000
               }
             ]
-          }
+          },
+          "frase": "No necesitas un box para ser disciplinado. Necesitas empezar."
         },
         {
           "tipo": "precios",
@@ -253,14 +259,15 @@
                 "valor": 2000000
               }
             ]
-          }
+          },
+          "frase": "Tu box pone los fierros. Nosotros, el plan."
         },
         {
           "tipo": "precios",
           "tono": "negro",
-          "eyebrow": "Abierto",
+          "eyebrow": "Abierto · Precio por pareja",
           "titulo": "Partners\nProg",
-          "texto": "Programación abierta para entrenar en pareja.",
+          "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
           "precios": {
             "filas": [
               {
@@ -280,7 +287,8 @@
                 "valor": 1590000
               }
             ]
-          }
+          },
+          "frase": "Solo vas rápido. En pareja llegas más lejos."
         },
         {
           "tipo": "precios",
@@ -304,7 +312,8 @@
               }
             ]
           },
-          "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar."
+          "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+          "frase": "Cada repetición, corregida. Cada sesión, con propósito."
         },
         {
           "tipo": "precios",
@@ -328,7 +337,8 @@
               }
             ]
           },
-          "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar."
+          "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+          "frase": "Cinco días, un objetivo: tu mejor versión en 2027."
         },
         {
           "tipo": "punto",
@@ -343,7 +353,7 @@
           ]
         }
       ],
-      "caption": "2027 se entrena con un plan. 🏆\n\nThe Process Training Series:\n◆ Home Edition: desde $108.000 al mes (plan de 6 meses)\n◆ Open Box: desde $333.000 al mes\n◆ Partners Prog: desde $265.000 al mes\n◆ Comp Prep Program (personalizado): pago inicial $390.000 con la app de por vida, renovaciones desde $293.000 al mes\n◆ One On One presencial: 3 o 5 días a la semana, desde $500.000 al mes\n\nDesliza para ver todos los precios. Escríbenos PLAN por DM y te ayudamos a elegir.",
+      "caption": "2027 se entrena con un plan. 🏆\n\nThe Process Training Series:\n◆ Home Edition: desde $108.000 al mes (plan de 6 meses)\n◆ Open Box: desde $333.000 al mes\n◆ Partners Prog: desde $265.000 al mes por pareja\n◆ Comp Prep Program (personalizado): primer mes $750.000 con la app de por vida incluida (en 1 pago o 3 cuotas), renovaciones desde $293.000 al mes\n◆ One On One presencial: 3 o 5 días a la semana, desde $500.000 al mes\n\nDesliza para ver todos los precios. Escríbenos PLAN por DM y te ayudamos a elegir.",
       "hashtags": [
         "#crossfit",
         "#programacioncrossfit",
@@ -498,34 +508,39 @@
       "fecha": "2026-12-15T07:00",
       "eyebrow": "Planes 2027 · Personalizado · Follow Alone",
       "titulo": "Comp Prep\nProgram",
-      "texto": "Tu programación personalizada para competir. El pago inicial es obligatorio y activa la app de por vida; después renuevas.",
+      "texto": "Programación personalizada para competir. Después del primer mes, solo renuevas.",
       "precios": {
         "filas": [
           {
-            "etiqueta": "Pago inicial",
+            "etiqueta": "Primer mes",
             "meses": 0,
-            "valor": 390000,
-            "nota": "Incluye la app de por vida"
+            "valor": 750000,
+            "nota": "Incluye la app de por vida ($390.000) · 1 pago o 3 cuotas"
           },
           {
+            "etiqueta": "Renueva 1 mes",
             "meses": 1,
             "valor": 360000
           },
           {
+            "etiqueta": "Renueva 2 meses",
             "meses": 2,
             "valor": 660000
           },
           {
+            "etiqueta": "Renueva 3 meses",
             "meses": 3,
             "valor": 880000
           }
-        ]
+        ],
+        "ancho": 340
       },
       "cta": {
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "b8a6fed2f8"
+      "huella": "220d3eb36e",
+      "frase": "El podio se gana en los días que nadie ve."
     },
     {
       "id": "p3",
@@ -558,7 +573,8 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "d1b1419899"
+      "huella": "aeddff6b99",
+      "frase": "No necesitas un box para ser disciplinado. Necesitas empezar."
     },
     {
       "id": "p4",
@@ -591,15 +607,16 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "43428b0234"
+      "huella": "dd172c1369",
+      "frase": "Tu box pone los fierros. Nosotros, el plan."
     },
     {
       "id": "p5",
       "clase": "promo",
       "fecha": "2026-12-18T07:00",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
       "titulo": "Partners\nProg",
-      "texto": "Programación abierta para entrenar en pareja.",
+      "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
       "precios": {
         "filas": [
           {
@@ -624,7 +641,8 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "7c2c6fd1f1"
+      "huella": "9c5107e677",
+      "frase": "Solo vas rápido. En pareja llegas más lejos."
     },
     {
       "id": "p6",
@@ -654,7 +672,8 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "b49528bef9"
+      "huella": "8c31f83c62",
+      "frase": "Cada repetición, corregida. Cada sesión, con propósito."
     },
     {
       "id": "p7",
@@ -684,7 +703,8 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "bff3a042f7"
+      "huella": "1fcbe42ca8",
+      "frase": "Cinco días, un objetivo: tu mejor versión en 2027."
     }
   ]
 }

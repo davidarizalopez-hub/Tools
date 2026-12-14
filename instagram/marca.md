@@ -74,11 +74,19 @@ Precios del dueño (14 dic 2026), en pesos colombianos. La plantilla `precios` (
 
 | Plan | Tipo | Precios |
 |---|---|---|
-| Comp Prep Program | Personalizado · Follow Alone | Pago inicial $390.000 (obligatorio; app de por vida) · renovación 1 mes $360.000 · 2 meses $660.000 · 3 meses $880.000 |
+| Comp Prep Program | Personalizado · Follow Alone | Primer mes $750.000 (incluye el pago inicial de $390.000 por la app de por vida; en 1 pago o 3 cuotas) · renovación 1 mes $360.000 · 2 meses $660.000 · 3 meses $880.000 |
 | Home Edition | Abierto | 1 mes $150.000 · 2 meses $270.000 · 3 meses $390.000 · 6 meses $650.000 |
 | Open Box | Abierto | 1 mes $390.000 · 2 meses $750.000 · 3 meses $1.070.000 · 6 meses $2.000.000 |
-| Partners Prog | Abierto | 1 mes $370.000 · 2 meses $670.000 · 3 meses $900.000 · 6 meses $1.590.000 |
+| Partners Prog | Abierto · precio por pareja | 1 mes $370.000 · 2 meses $670.000 · 3 meses $900.000 · 6 meses $1.590.000 |
 | One On One 3 días/semana | Presencial | 1 mes $600.000 · 2 meses $1.100.000 · 3 meses $1.500.000 |
 | One On One 5 días/semana | Presencial | 1 mes $800.000 · 2 meses $1.500.000 · 3 meses $2.200.000 |
 
 Sesiones presenciales de 70 a 120 min según la intensidad y la carga.
+
+Cada plan lleva una frase motivadora (campo `frase`, en oro con barra a la izquierda) entre el título y la descripción. Frases cortas, deportivas, en tú, sin promesas de resultados:
+- Comp Prep: «El podio se gana en los días que nadie ve.»
+- Home Edition: «No necesitas un box para ser disciplinado. Necesitas empezar.»
+- Open Box: «Tu box pone los fierros. Nosotros, el plan.»
+- Partners Prog: «Solo vas rápido. En pareja llegas más lejos.»
+- One On One 3 días: «Cada repetición, corregida. Cada sesión, con propósito.»
+- One On One 5 días: «Cinco días, un objetivo: tu mejor versión en 2027.»
