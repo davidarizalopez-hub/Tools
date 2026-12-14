@@ -7,5 +7,5 @@
     "url": "https://docs.google.com/spreadsheets/d/1a-4ZP2ir_2nkQJtmHL2HJd-SmUZUKHtphWDzSCPgJNY/edit",
     "rangos": { "wods": "WODs!A1:K400", "domingos": "Domingos!A1:E120" }
   },
-  "historias": { "lunesASabado": "05:00", "domingo": "21:30" }
+  "historias": { "lunesASabado": "05:00", "domingo": "21:30", "wodDesde": "2027-01-01", "promo": "07:00" }
 }

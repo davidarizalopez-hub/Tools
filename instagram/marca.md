@@ -67,3 +67,18 @@ Directo, de coach a atleta. Disciplina y constancia por encima de la motivación
 Los SVG salen de `herramientas/vectorizar_logo.py` (traza contornos y mide los degradados del original; diferencia media contra el original menor a 1 sobre 255). Los PNG y la foto de perfil: `node herramientas/marca.mjs`.
 
 Fondos: el logo es dorado, así que va sobre negro o sobre foto oscura. Sobre dorado se pone una placa negra detrás; nunca se recolorea.
+
+## Planes 2027 (The Process Training Series)
+
+Precios del dueño (14 dic 2026), en pesos colombianos. La plantilla `precios` (posts) y el campo `precios` de las historias calculan solos el precio por mes y el ahorro contra el plan mensual.
+
+| Plan | Tipo | Precios |
+|---|---|---|
+| Comp Prep Program | Personalizado · Follow Alone | Pago inicial $390.000 (obligatorio; app de por vida) · renovación 1 mes $360.000 · 2 meses $660.000 · 3 meses $880.000 |
+| Home Edition | Abierto | 1 mes $150.000 · 2 meses $270.000 · 3 meses $390.000 · 6 meses $650.000 |
+| Open Box | Abierto | 1 mes $390.000 · 2 meses $750.000 · 3 meses $1.070.000 · 6 meses $2.000.000 |
+| Partners Prog | Abierto | 1 mes $370.000 · 2 meses $670.000 · 3 meses $900.000 · 6 meses $1.590.000 |
+| One On One 3 días/semana | Presencial | 1 mes $600.000 · 2 meses $1.100.000 · 3 meses $1.500.000 |
+| One On One 5 días/semana | Presencial | 1 mes $800.000 · 2 meses $1.500.000 · 3 meses $2.200.000 |
+
+Sesiones presenciales de 70 a 120 min según la intensidad y la carga.

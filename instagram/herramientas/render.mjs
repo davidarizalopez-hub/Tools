@@ -151,6 +151,15 @@ body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
 .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:calc(8px * var(--k)) 20px}
 .ficha dt{font-family:Plex;font-weight:600;font-size:calc(23px * var(--k));letter-spacing:.14em;text-transform:uppercase;color:var(--oro);padding-top:.4em;white-space:nowrap}
 .ficha dd{font-size:calc(34px * var(--k));line-height:1.28;color:#E8E1CF}
+/* tabla de precios (posts e historias): plazo | precio + precio por mes y ahorro */
+.precios{display:flex;flex-direction:column}
+.precios>div{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:baseline;padding:calc(18px * var(--k,1)) 0;border-top:2px solid rgba(11,10,8,.28)}
+.negro .precios>div{border-color:rgba(212,175,55,.35)}
+.precios b{font-family:Plex;font-weight:600;font-size:calc(26px * var(--k,1));letter-spacing:.12em;text-transform:uppercase}
+.negro .precios b{color:var(--oro)}
+.precios strong{display:block;font-family:Anton;font-weight:400;font-size:calc(64px * var(--k,1));line-height:1}
+.negro .precios strong{color:var(--hueso)}
+.precios small{display:block;margin-top:8px;font-size:calc(26px * var(--k,1));line-height:1.3;font-weight:600;opacity:.8}
 .reto{font-family:Plex;font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);position:relative;z-index:2;margin-bottom:22px}
 .cta{position:relative;z-index:2;background:var(--metal);color:var(--negro);padding:30px 36px;display:flex;flex-direction:column;gap:10px}
 .cta b{font-family:Anton;font-weight:400;font-size:54px;line-height:1;text-transform:uppercase}
@@ -160,6 +169,22 @@ body{font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
 const DIAS = ['L', 'M', 'X', 'J', 'V', 'S'];
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const lineas = (s = '') => esc(s).replace(/\n/g, '<br>');
+
+// Pesos colombianos: 390000 -> "$390.000"
+const pesos = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+// p = {filas: [{meses, valor, etiqueta?, nota?}]}: en planes de varios meses calcula el precio por mes y el ahorro contra el mensual
+function tablaPrecios(p) {
+  const base = (p.filas.find((f) => f.meses === 1) || {}).valor;
+  return `<div class="precios">${p.filas.map((f) => {
+    const plazo = f.etiqueta || (f.meses === 1 ? '1 mes' : `${f.meses} meses`);
+    let nota = f.nota || '';
+    if (!nota && base && f.meses > 1) {
+      const ahorro = base * f.meses - f.valor;
+      nota = `≈ ${pesos(Math.round(f.valor / f.meses / 1000) * 1000)} al mes${ahorro > 0 ? ` · ahorras ${pesos(ahorro)}` : ''}`;
+    }
+    return `<div><b>${esc(plazo)}</b><span><strong>${pesos(f.valor)}</strong>${nota ? `<small>${esc(nota)}</small>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
 
 const NOMBRE_PILAR = { programa: 'Programa', mentalidad: 'Mentalidad y disciplina', voz: 'Voz' };
 
@@ -224,6 +249,16 @@ const PLANTILLAS = {
       ${s.nota ? `<p class="nota">${lineas(s.nota)}</p>` : ''}
     </div>`,
 
+  precios: (s, post) => `
+    ${cabecera(post)}
+    <div class="cuerpo" style="justify-content:flex-start;padding-top:36px;gap:22px">
+      ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
+      <h2 class="titulo" style="font-size:${s.tamano || tam(s.titulo, 110)}px">${lineas(s.titulo)}</h2>
+      ${s.texto ? `<p class="texto" style="font-size:31px">${lineas(s.texto)}</p>` : ''}
+      ${tablaPrecios(s.precios)}
+      ${s.nota ? `<p class="fuente" style="font-size:22px">${lineas(s.nota)}</p>` : ''}
+    </div>`,
+
   promo: (s, post) => `
     ${cabecera(post)}
     <div class="cuerpo" style="justify-content:flex-start;padding-top:40px;gap:22px">
@@ -238,7 +273,7 @@ const PLANTILLAS = {
   //   movimientos  domingo: fichas de parámetros {nombre, parametros: [[etiqueta, valor], …]} (máx. 4, 2–3 parámetros)
   //   promo/evento domingo: texto (y dato, p. ej. la fecha del evento; fondo opcional)
   historia: (s, post) => {
-    const lista = s.bloques || s.fichas;
+    const lista = s.bloques || s.fichas || s.precios;
     return `
     ${s.fondo ? `<div class="foto" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
     ${cabecera(post)}
@@ -257,6 +292,7 @@ const PLANTILLAS = {
           <dl>${f.parametros.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div></div>`).join('')}
       </div>` : ''}
       ${s.texto ? `<p class="texto">${lineas(s.texto)}</p>` : ''}
+      ${s.precios ? tablaPrecios(s.precios) : ''}
       ${s.nota ? `<p class="nota">${lineas(s.nota)}</p>` : ''}
     </div>
     ${s.reto ? `<p class="reto">${esc(s.reto)}</p>` : ''}

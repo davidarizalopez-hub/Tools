@@ -33,7 +33,7 @@ Seis posts por semana, de lunes a sábado, siempre en el mismo orden. Como la cu
 
 ## Historias: WOD gratis diario
 
-Cortesía para quien no puede pagar la membresía: hace algo gratis con nosotros cada día, y eso trae tráfico y clientes. No entran a la cuadrícula.
+Cortesía para quien no puede pagar la membresía: hace algo gratis con nosotros cada día, y eso trae tráfico y clientes. No entran a la cuadrícula. **Arranca el 1 ene 2027** (`config.json` → `historias.wodDesde`); hasta entonces las historias son promociones de los planes 2027, una por plan, a las 7:00 a. m.
 
 | Cuándo | Qué | De dónde sale |
 |---|---|---|

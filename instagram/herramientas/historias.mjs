@@ -88,6 +88,7 @@ if (wodsArg) {
   const wods = filas(wodsArg);
   for (let k = 1; k <= 6; k++) {
     const d = dia(k); const id = `h${k}`;
+    if (config.historias.wodDesde && iso(d) < config.historias.wodDesde) continue; // el WOD gratis arranca en esa fecha
     const fila = buscar(wods, iso(d));
     const [, , nombre, t1, f1, d1, t2, f2, d2, nota] = fila ? fila.c : [];
     const vacia = !fila || ![nombre, t1, f1, d1, t2, f2, d2, nota].some(Boolean);

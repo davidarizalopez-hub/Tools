@@ -7,15 +7,9 @@
   },
   {
     "id": "hojaWod",
-    "prioridad": "alta",
+    "prioridad": "media",
     "titulo": "Llenar la hoja «WOD gratis · The Process»",
-    "detalle": "Escribe ahí los WODs de lunes a sábado antes del domingo a la 1:30 p. m. Con eso salen las historias diarias (5:00 a. m.) y el WOD del post del lunes. Esta semana: 14 – 19 dic. En la pestaña Domingos puedes pedir una promoción o un evento."
-  },
-  {
-    "id": "planes2027",
-    "prioridad": "alta",
-    "titulo": "Planes y precios 2027",
-    "detalle": "Nombres de los planes, precios, fecha límite de preventa y si habrá cupos limitados o bono para fundadores."
+    "detalle": "El WOD gratis en historias arranca el 1 ene 2027. Llena la semana antes del domingo anterior a la 1:30 p. m. (la primera: 1 – 2 ene). Hasta entonces las historias son promociones de los planes 2027."
   },
   {
     "id": "voz",

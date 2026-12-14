@@ -173,7 +173,7 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
   </div>
 
   <section class="seccion" aria-labelledby="titulo-historias">
-    <h2 id="titulo-historias">Historias · WOD gratis</h2>
+    <h2 id="titulo-historias">Historias</h2>
     <div class="sec-acciones">
       <p id="nota-historias"></p>
       <button class="accion principal" id="aprobar-historias" type="button" hidden>Aprobar las que faltan</button>
@@ -396,8 +396,8 @@ section.seccion>p{max-width:72ch;color:var(--gris)}
   const faltan = () => H.filter((h) => { const d = vigente(idH(h), h.huella); return !d || d.vieja; });
   const notaH = document.getElementById('nota-historias');
   if (H.length) {
-    notaH.append('Lunes a sábado a las 5:00 a. m., el WOD gratis del día (sale de la hoja ', enlaceHoja(),
-      '). El domingo a las 9:30 p. m., los movimientos de la semana, una promoción o un evento. Van a Instagram y Facebook; todo el texto va en la imagen.');
+    notaH.append('Van a Instagram y Facebook; todo el texto va en la imagen. El WOD gratis del día (hoja ', enlaceHoja(),
+      ') sale de lunes a sábado a las 5:00 a. m.; el domingo, movimientos de la semana, una promoción o un evento.');
   } else {
     notaH.append('Todavía no hay historias para esta semana. Llena la hoja ', enlaceHoja(),
       ' antes del domingo a la 1:30 p. m.; si la llenas después, el chequeo de la noche (8:30 p. m.) las arma y te las deja aquí.');

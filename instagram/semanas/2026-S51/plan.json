@@ -161,24 +161,194 @@
       "fecha": "2026-12-17T12:15:00",
       "pilar": "programa",
       "tono": "oro",
-      "formato": "post",
-      "tema": "Planes 2027: preventa",
-      "pendiente": "Confirmar nombres de los planes, precios, fecha límite de preventa y si hay cupos limitados.",
+      "formato": "carrusel",
+      "tema": "Planes 2027: The Process Training Series",
       "slides": [
         {
           "tipo": "promo",
-          "eyebrow": "Planes 2027",
-          "titulo": "Preventa\n2027",
+          "eyebrow": "The Process Training Series",
+          "titulo": "Planes\n2027",
           "tamano": 176,
-          "bajada": "Programación y coaching para tu mejor año. Asegura tu precio antes de que suba.",
+          "bajada": "Remoto o presencial: elige cómo entrenas este año. Desliza para ver los precios.",
           "fondo": "fondos/promo-planes-2027.jpg"
+        },
+        {
+          "tipo": "precios",
+          "tono": "negro",
+          "eyebrow": "Personalizado · Follow Alone",
+          "titulo": "Comp Prep\nProgram",
+          "texto": "Tu programación personalizada para competir. El pago inicial es obligatorio y activa la app de por vida; después renuevas.",
+          "precios": {
+            "filas": [
+              {
+                "etiqueta": "Pago inicial",
+                "meses": 0,
+                "valor": 390000,
+                "nota": "Incluye la app de por vida"
+              },
+              {
+                "meses": 1,
+                "valor": 360000
+              },
+              {
+                "meses": 2,
+                "valor": 660000
+              },
+              {
+                "meses": 3,
+                "valor": 880000
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "precios",
+          "tono": "negro",
+          "eyebrow": "Abierto",
+          "titulo": "Home\nEdition",
+          "texto": "Programación abierta para entrenar desde casa.",
+          "precios": {
+            "filas": [
+              {
+                "meses": 1,
+                "valor": 150000
+              },
+              {
+                "meses": 2,
+                "valor": 270000
+              },
+              {
+                "meses": 3,
+                "valor": 390000
+              },
+              {
+                "meses": 6,
+                "valor": 650000
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "precios",
+          "tono": "negro",
+          "eyebrow": "Abierto",
+          "titulo": "Open Box",
+          "texto": "Programación abierta para entrenar en tu box.",
+          "precios": {
+            "filas": [
+              {
+                "meses": 1,
+                "valor": 390000
+              },
+              {
+                "meses": 2,
+                "valor": 750000
+              },
+              {
+                "meses": 3,
+                "valor": 1070000
+              },
+              {
+                "meses": 6,
+                "valor": 2000000
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "precios",
+          "tono": "negro",
+          "eyebrow": "Abierto",
+          "titulo": "Partners\nProg",
+          "texto": "Programación abierta para entrenar en pareja.",
+          "precios": {
+            "filas": [
+              {
+                "meses": 1,
+                "valor": 370000
+              },
+              {
+                "meses": 2,
+                "valor": 670000
+              },
+              {
+                "meses": 3,
+                "valor": 900000
+              },
+              {
+                "meses": 6,
+                "valor": 1590000
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "precios",
+          "tono": "negro",
+          "eyebrow": "Presencial · 3 días a la semana",
+          "titulo": "One On One",
+          "texto": "Entrenamiento presencial uno a uno.",
+          "precios": {
+            "filas": [
+              {
+                "meses": 1,
+                "valor": 600000
+              },
+              {
+                "meses": 2,
+                "valor": 1100000
+              },
+              {
+                "meses": 3,
+                "valor": 1500000
+              }
+            ]
+          },
+          "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar."
+        },
+        {
+          "tipo": "precios",
+          "tono": "negro",
+          "eyebrow": "Presencial · 5 días a la semana",
+          "titulo": "One On One",
+          "texto": "Entrenamiento presencial uno a uno.",
+          "precios": {
+            "filas": [
+              {
+                "meses": 1,
+                "valor": 800000
+              },
+              {
+                "meses": 2,
+                "valor": 1500000
+              },
+              {
+                "meses": 3,
+                "valor": 2200000
+              }
+            ]
+          },
+          "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar."
+        },
+        {
+          "tipo": "punto",
+          "tono": "oro",
+          "eyebrow": "Planes 2027",
+          "titulo": "¿Cuál es\ntu plan?",
+          "texto": "Escríbenos PLAN por DM y te ayudamos a elegir el que va con tu nivel y tu agenda.",
+          "items": [
+            "Remoto: Home Edition, Open Box, Partners Prog",
+            "Personalizado: Comp Prep Program",
+            "Presencial: One On One"
+          ]
         }
       ],
-      "caption": "2027 se entrena con un plan. 🏆\n\nAbrimos la preventa de los planes The Process 2027:\n◆ [Plan 1: nombre y precio]\n◆ [Plan 2: nombre y precio]\n◆ [Plan 3: nombre y precio]\n\nPrecio de preventa hasta el [fecha]. Escribe 2027 por DM y te enviamos los detalles.",
+      "caption": "2027 se entrena con un plan. 🏆\n\nThe Process Training Series:\n◆ Home Edition: desde $108.000 al mes (plan de 6 meses)\n◆ Open Box: desde $333.000 al mes\n◆ Partners Prog: desde $265.000 al mes\n◆ Comp Prep Program (personalizado): pago inicial $390.000 con la app de por vida, renovaciones desde $293.000 al mes\n◆ One On One presencial: 3 o 5 días a la semana, desde $500.000 al mes\n\nDesliza para ver todos los precios. Escríbenos PLAN por DM y te ayudamos a elegir.",
       "hashtags": [
         "#crossfit",
         "#programacioncrossfit",
-        "#coachingonline",
+        "#entrenamientopersonalizado",
+        "#crossfitcolombia",
         "#metas2027",
         "#theprocess"
       ]
@@ -321,5 +491,200 @@
       ]
     }
   ],
-  "historias": []
+  "historias": [
+    {
+      "id": "p2",
+      "clase": "promo",
+      "fecha": "2026-12-15T07:00",
+      "eyebrow": "Planes 2027 · Personalizado · Follow Alone",
+      "titulo": "Comp Prep\nProgram",
+      "texto": "Tu programación personalizada para competir. El pago inicial es obligatorio y activa la app de por vida; después renuevas.",
+      "precios": {
+        "filas": [
+          {
+            "etiqueta": "Pago inicial",
+            "meses": 0,
+            "valor": 390000,
+            "nota": "Incluye la app de por vida"
+          },
+          {
+            "meses": 1,
+            "valor": 360000
+          },
+          {
+            "meses": 2,
+            "valor": 660000
+          },
+          {
+            "meses": 3,
+            "valor": 880000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "huella": "b8a6fed2f8"
+    },
+    {
+      "id": "p3",
+      "clase": "promo",
+      "fecha": "2026-12-16T07:00",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Home\nEdition",
+      "texto": "Programación abierta para entrenar desde casa.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 150000
+          },
+          {
+            "meses": 2,
+            "valor": 270000
+          },
+          {
+            "meses": 3,
+            "valor": 390000
+          },
+          {
+            "meses": 6,
+            "valor": 650000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "huella": "d1b1419899"
+    },
+    {
+      "id": "p4",
+      "clase": "promo",
+      "fecha": "2026-12-17T07:00",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Open Box",
+      "texto": "Programación abierta para entrenar en tu box.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 390000
+          },
+          {
+            "meses": 2,
+            "valor": 750000
+          },
+          {
+            "meses": 3,
+            "valor": 1070000
+          },
+          {
+            "meses": 6,
+            "valor": 2000000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "huella": "43428b0234"
+    },
+    {
+      "id": "p5",
+      "clase": "promo",
+      "fecha": "2026-12-18T07:00",
+      "eyebrow": "Planes 2027 · Abierto",
+      "titulo": "Partners\nProg",
+      "texto": "Programación abierta para entrenar en pareja.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 370000
+          },
+          {
+            "meses": 2,
+            "valor": 670000
+          },
+          {
+            "meses": 3,
+            "valor": 900000
+          },
+          {
+            "meses": 6,
+            "valor": 1590000
+          }
+        ]
+      },
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "huella": "7c2c6fd1f1"
+    },
+    {
+      "id": "p6",
+      "clase": "promo",
+      "fecha": "2026-12-19T07:00",
+      "eyebrow": "Planes 2027 · Presencial · 3 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 600000
+          },
+          {
+            "meses": 2,
+            "valor": 1100000
+          },
+          {
+            "meses": 3,
+            "valor": 1500000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "huella": "b49528bef9"
+    },
+    {
+      "id": "p7",
+      "clase": "promo",
+      "fecha": "2026-12-20T07:00",
+      "eyebrow": "Planes 2027 · Presencial · 5 días a la semana",
+      "titulo": "One On One",
+      "texto": "Entrenamiento presencial uno a uno.",
+      "precios": {
+        "filas": [
+          {
+            "meses": 1,
+            "valor": 800000
+          },
+          {
+            "meses": 2,
+            "valor": 1500000
+          },
+          {
+            "meses": 3,
+            "valor": 2200000
+          }
+        ]
+      },
+      "nota": "Sesiones de 70 a 120 min según la intensidad y la carga a trabajar.",
+      "cta": {
+        "titulo": "¿Te apuntas?",
+        "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
+      },
+      "huella": "bff3a042f7"
+    }
+  ]
 }
