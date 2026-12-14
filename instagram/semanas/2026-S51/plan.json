@@ -209,7 +209,7 @@
         {
           "tipo": "precios",
           "tono": "negro",
-          "eyebrow": "Abierto",
+          "eyebrow": "Abierto · Follow Alone",
           "titulo": "Home\nEdition",
           "texto": "Programación abierta para entrenar desde casa.",
           "precios": {
@@ -237,7 +237,7 @@
         {
           "tipo": "precios",
           "tono": "negro",
-          "eyebrow": "Abierto",
+          "eyebrow": "Abierto · Follow Alone",
           "titulo": "Open Box",
           "texto": "Programación abierta para entrenar en tu box.",
           "precios": {
@@ -265,7 +265,7 @@
         {
           "tipo": "precios",
           "tono": "negro",
-          "eyebrow": "Abierto · Precio por pareja",
+          "eyebrow": "Follow Alone · Precio por pareja",
           "titulo": "Partners\nProg",
           "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
           "precios": {
@@ -347,8 +347,8 @@
           "titulo": "¿Cuál es\ntu plan?",
           "texto": "Escríbenos PLAN por DM y te ayudamos a elegir el que va con tu nivel y tu agenda.",
           "items": [
-            "Remoto: Home Edition, Open Box, Partners Prog",
-            "Personalizado: Comp Prep Program",
+            "Follow Alone: Home Edition, Open Box, Partners Prog",
+            "Follow Alone personalizado: Comp Prep Program",
             "Presencial: One On One"
           ]
         }
@@ -546,7 +546,7 @@
       "id": "p3",
       "clase": "promo",
       "fecha": "2026-12-16T07:00",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Home\nEdition",
       "texto": "Programación abierta para entrenar desde casa.",
       "precios": {
@@ -573,14 +573,14 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "aeddff6b99",
+      "huella": "bcae731365",
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar."
     },
     {
       "id": "p4",
       "clase": "promo",
       "fecha": "2026-12-17T07:00",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Open Box",
       "texto": "Programación abierta para entrenar en tu box.",
       "precios": {
@@ -607,14 +607,14 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "dd172c1369",
+      "huella": "cde466afd9",
       "frase": "Tu box pone los fierros. Nosotros, el plan."
     },
     {
       "id": "p5",
       "clase": "promo",
       "fecha": "2026-12-18T07:00",
-      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "eyebrow": "Planes 2027 · Follow Alone · Por pareja",
       "titulo": "Partners\nProg",
       "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
       "precios": {
@@ -641,7 +641,7 @@
         "titulo": "¿Te apuntas?",
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
-      "huella": "9c5107e677",
+      "huella": "226c0dd8c0",
       "frase": "Solo vas rápido. En pareja llegas más lejos."
     },
     {
@@ -751,7 +751,7 @@
       "id": "r21-2",
       "repiteDe": "p3",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Home\nEdition",
       "texto": "Programación abierta para entrenar desde casa.",
       "precios": {
@@ -780,13 +780,13 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-21T07:01",
-      "huella": "5e379baf28"
+      "huella": "bd9be1c102"
     },
     {
       "id": "r21-3",
       "repiteDe": "p4",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Open Box",
       "texto": "Programación abierta para entrenar en tu box.",
       "precios": {
@@ -815,13 +815,13 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-21T07:02",
-      "huella": "2da27c46d8"
+      "huella": "1b66b14ee9"
     },
     {
       "id": "r21-4",
       "repiteDe": "p5",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "eyebrow": "Planes 2027 · Follow Alone · Por pareja",
       "titulo": "Partners\nProg",
       "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
       "precios": {
@@ -850,7 +850,7 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-21T07:03",
-      "huella": "49cf622d35"
+      "huella": "4ca6b3ad2f"
     },
     {
       "id": "r21-5",
@@ -961,7 +961,7 @@
       "id": "r24-2",
       "repiteDe": "p3",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Home\nEdition",
       "texto": "Programación abierta para entrenar desde casa.",
       "precios": {
@@ -990,13 +990,13 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-24T07:01",
-      "huella": "5cce706340"
+      "huella": "096efa2487"
     },
     {
       "id": "r24-3",
       "repiteDe": "p4",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Open Box",
       "texto": "Programación abierta para entrenar en tu box.",
       "precios": {
@@ -1025,13 +1025,13 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-24T07:02",
-      "huella": "089964bd76"
+      "huella": "7a7d7692cf"
     },
     {
       "id": "r24-4",
       "repiteDe": "p5",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "eyebrow": "Planes 2027 · Follow Alone · Por pareja",
       "titulo": "Partners\nProg",
       "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
       "precios": {
@@ -1060,7 +1060,7 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-24T07:03",
-      "huella": "941e758296"
+      "huella": "72b2f8167c"
     },
     {
       "id": "r24-5",
@@ -1171,7 +1171,7 @@
       "id": "r27-2",
       "repiteDe": "p3",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Home\nEdition",
       "texto": "Programación abierta para entrenar desde casa.",
       "precios": {
@@ -1200,13 +1200,13 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-27T07:01",
-      "huella": "e9135bc55f"
+      "huella": "7c60acec5f"
     },
     {
       "id": "r27-3",
       "repiteDe": "p4",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Open Box",
       "texto": "Programación abierta para entrenar en tu box.",
       "precios": {
@@ -1235,13 +1235,13 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-27T07:02",
-      "huella": "796571d0ee"
+      "huella": "b4e259f32d"
     },
     {
       "id": "r27-4",
       "repiteDe": "p5",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "eyebrow": "Planes 2027 · Follow Alone · Por pareja",
       "titulo": "Partners\nProg",
       "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
       "precios": {
@@ -1270,7 +1270,7 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-27T07:03",
-      "huella": "1aefcc2691"
+      "huella": "449d3ff155"
     },
     {
       "id": "r27-5",
@@ -1381,7 +1381,7 @@
       "id": "r30-2",
       "repiteDe": "p3",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Home\nEdition",
       "texto": "Programación abierta para entrenar desde casa.",
       "precios": {
@@ -1410,13 +1410,13 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-30T07:01",
-      "huella": "6bbddac429"
+      "huella": "6bec50029d"
     },
     {
       "id": "r30-3",
       "repiteDe": "p4",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto",
+      "eyebrow": "Planes 2027 · Abierto · Follow Alone",
       "titulo": "Open Box",
       "texto": "Programación abierta para entrenar en tu box.",
       "precios": {
@@ -1445,13 +1445,13 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-30T07:02",
-      "huella": "c67c4bece9"
+      "huella": "4bb9e04344"
     },
     {
       "id": "r30-4",
       "repiteDe": "p5",
       "clase": "promo",
-      "eyebrow": "Planes 2027 · Abierto · Precio por pareja",
+      "eyebrow": "Planes 2027 · Follow Alone · Por pareja",
       "titulo": "Partners\nProg",
       "texto": "Programación abierta para entrenar en pareja. Un solo precio para los dos.",
       "precios": {
@@ -1480,7 +1480,7 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-30T07:03",
-      "huella": "504fd84194"
+      "huella": "b50c3af16f"
     },
     {
       "id": "r30-5",
