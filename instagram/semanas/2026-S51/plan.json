@@ -124,7 +124,7 @@
       "tono": "negro",
       "formato": "reel",
       "tema": "Tema caliente: HYROX vs CrossFit",
-      "pendiente": "Postura propia (evento vs metodología). Falta crear la voz del dueño en Higgsfield y su foto de frente para el avatar IA (Intone).",
+      "pendiente": "Video listo. Falta aprobar de nuevo en el tablero (cambió guion, caption y portada).",
       "fuentes": [
         "https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/",
         "https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/",
@@ -167,7 +167,13 @@
         "#fitnesscompetitivo",
         "#crossfitcolombia",
         "#theprocess"
-      ]
+      ],
+      "video": {
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/68a2681e-8731-472f-a9b4-15f2b59a9445.mp4",
+        "duracion": 28,
+        "modelo": "Higgsfield Intone 720p + subtítulos Anton dorados",
+        "isAiGenerated": true
+      }
     },
     {
       "slot": 4,
