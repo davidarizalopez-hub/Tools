@@ -480,7 +480,7 @@
       "tono": "oro",
       "formato": "reel",
       "tema": "Campaña: Reto 27.0 (captación)",
-      "pendiente": "Confirmar premio del sorteo y fecha. Publicar también como Trial Reel para llegar a no seguidores.",
+      "pendiente": "Confirmar fecha de cierre del sorteo y que el ganador elige el premio. Falta el video. Publicar también como Trial Reel.",
       "guion": {
         "duracion": "20–25 s",
         "gancho": "Faltan 9 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?",
@@ -500,7 +500,7 @@
           "posicion": "center 15%"
         }
       ],
-      "caption": "RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts\n\n[CONFIRMAR] Sorteamos [premio] entre quienes participen hasta el [fecha].",
+      "caption": "RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts\n\n🎁 Sorteamos 1 trimestre gratis de un programa abierto (Home Edition, Open Box o Partners Prog) o 1 mes de Comp Prep Program, a elección del ganador, entre quienes participen hasta el [CONFIRMAR fecha].",
       "hashtags": [
         "#reto",
         "#crossfitopen",
@@ -712,7 +712,13 @@
       },
       "huella": "8c31f83c62",
       "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
-      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/f7bae271-6703-4e3e-93d2-d447b7f23cd5.jpg"
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/f7bae271-6703-4e3e-93d2-d447b7f23cd5.jpg",
+      "programada": {
+        "id": 468745458,
+        "uuid": "-6498098970795620963",
+        "huella": "8c31f83c62",
+        "fecha": "2026-12-19T07:00"
+      }
     },
     {
       "id": "p7",
