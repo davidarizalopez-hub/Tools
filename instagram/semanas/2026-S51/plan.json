@@ -486,43 +486,6 @@
         "#programacioncrossfit",
         "#theprocess"
       ]
-    },
-    {
-      "slot": 6,
-      "fecha": "2026-12-19T10:00:00",
-      "pilar": "voz",
-      "tono": "oro",
-      "formato": "reel",
-      "tema": "Campaña: Reto 27.0 (captación)",
-      "pendiente": "Sin sorteo (el dueño lo pospone para 2027). Falta el video del reel. Verificar \"nueva división por parejas\" del Open 2027.",
-      "guion": {
-        "duracion": "20–25 s",
-        "gancho": "Faltan 9 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?",
-        "desarrollo": "Clip de burpees sobre la barra con cronómetro dorado; corte rápido a la cuenta regresiva del Open.",
-        "cierre": "Comenta tu score, etiqueta a tu pareja de Open y síguenos."
-      },
-      "slides": [
-        {
-          "tipo": "reel",
-          "tono": "oro",
-          "ventana": true,
-          "etiqueta": "Reto 27.0",
-          "titulo": "¿Listo para\nel Open?",
-          "tamano": 150,
-          "bajada": "7 minutos de burpees sobre la barra. Comenta tu score.",
-          "fondo": "fondos/reel-campana-open.jpg",
-          "posicion": "center 15%"
-        }
-      ],
-      "caption": "RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts",
-      "hashtags": [
-        "#reto",
-        "#crossfitopen",
-        "#open2027",
-        "#burpees",
-        "#crossfit",
-        "#theprocess"
-      ]
     }
   ],
   "historias": [
@@ -1779,6 +1742,46 @@
         "huella": "3c5cd9b469",
         "fecha": "2026-12-30T07:05"
       }
+    }
+  ],
+  "descartados": [
+    {
+      "slot": 6,
+      "fecha": "2026-12-19T10:00:00",
+      "pilar": "voz",
+      "tono": "oro",
+      "formato": "reel",
+      "tema": "Campaña: Reto 27.0 (captación)",
+      "pendiente": "Sin sorteo (el dueño lo pospone para 2027). Falta el video del reel. Verificar \"nueva división por parejas\" del Open 2027.",
+      "guion": {
+        "duracion": "20–25 s",
+        "gancho": "Faltan 9 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?",
+        "desarrollo": "Clip de burpees sobre la barra con cronómetro dorado; corte rápido a la cuenta regresiva del Open.",
+        "cierre": "Comenta tu score, etiqueta a tu pareja de Open y síguenos."
+      },
+      "slides": [
+        {
+          "tipo": "reel",
+          "tono": "oro",
+          "ventana": true,
+          "etiqueta": "Reto 27.0",
+          "titulo": "¿Listo para\nel Open?",
+          "tamano": 150,
+          "bajada": "7 minutos de burpees sobre la barra. Comenta tu score.",
+          "fondo": "fondos/reel-campana-open.jpg",
+          "posicion": "center 15%"
+        }
+      ],
+      "caption": "RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts",
+      "hashtags": [
+        "#reto",
+        "#crossfitopen",
+        "#open2027",
+        "#burpees",
+        "#crossfit",
+        "#theprocess"
+      ],
+      "motivo": "El dueño lo quitó (15 dic); el sorteo se pospone para 2027."
     }
   ]
 }
