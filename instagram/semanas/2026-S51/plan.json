@@ -540,7 +540,14 @@
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
       "huella": "220d3eb36e",
-      "frase": "El podio se gana en los días que nadie ve."
+      "frase": "El podio se gana en los días que nadie ve.",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/507cb358-b4f3-42dd-9cab-6477ce4ff53d.jpg",
+      "programada": {
+        "id": 468724319,
+        "uuid": "5146530357243757002",
+        "huella": "220d3eb36e",
+        "fecha": "2026-12-15T07:00"
+      }
     },
     {
       "id": "p3",
@@ -574,7 +581,14 @@
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
       "huella": "bcae731365",
-      "frase": "No necesitas un box para ser disciplinado. Necesitas empezar."
+      "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/c88429fc-e70b-414d-9ec0-449fefefb0bb.jpg",
+      "programada": {
+        "id": 468724728,
+        "uuid": "6549587751798131206",
+        "huella": "bcae731365",
+        "fecha": "2026-12-16T07:00"
+      }
     },
     {
       "id": "p4",
@@ -608,7 +622,14 @@
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
       "huella": "cde466afd9",
-      "frase": "Tu box pone los fierros. Nosotros, el plan."
+      "frase": "Tu box pone los fierros. Nosotros, el plan.",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b9a42ce0-0048-4fec-8852-a390c4f948ad.jpg",
+      "programada": {
+        "id": 468724773,
+        "uuid": "3682099990599060612",
+        "huella": "cde466afd9",
+        "fecha": "2026-12-17T07:00"
+      }
     },
     {
       "id": "p5",
@@ -642,7 +663,14 @@
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
       "huella": "226c0dd8c0",
-      "frase": "Solo vas rápido. En pareja llegas más lejos."
+      "frase": "Solo vas rápido. En pareja llegas más lejos.",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/8796aa95-7276-4dd4-a104-61e6ff3eec62.jpg",
+      "programada": {
+        "id": 468724871,
+        "uuid": "7181368974140264281",
+        "huella": "226c0dd8c0",
+        "fecha": "2026-12-18T07:00"
+      }
     },
     {
       "id": "p6",
@@ -673,7 +701,8 @@
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
       "huella": "8c31f83c62",
-      "frase": "Cada repetición, corregida. Cada sesión, con propósito."
+      "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/f7bae271-6703-4e3e-93d2-d447b7f23cd5.jpg"
     },
     {
       "id": "p7",
@@ -704,7 +733,14 @@
         "texto": "Escríbenos PLAN por DM y te ayudamos a empezar."
       },
       "huella": "1fcbe42ca8",
-      "frase": "Cinco días, un objetivo: tu mejor versión en 2027."
+      "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/26767f5e-4af2-4c27-b503-9bbb58b6c659.jpg",
+      "programada": {
+        "id": 468724949,
+        "uuid": "8836651586515518691",
+        "huella": "1fcbe42ca8",
+        "fecha": "2026-12-20T07:00"
+      }
     },
     {
       "id": "r21-1",
@@ -745,7 +781,14 @@
       },
       "frase": "El podio se gana en los días que nadie ve.",
       "fecha": "2026-12-21T07:00",
-      "huella": "08808dc21d"
+      "huella": "08808dc21d",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/507cb358-b4f3-42dd-9cab-6477ce4ff53d.jpg",
+      "programada": {
+        "id": 468725392,
+        "uuid": "-512034090963286757",
+        "huella": "08808dc21d",
+        "fecha": "2026-12-21T07:00"
+      }
     },
     {
       "id": "r21-2",
@@ -780,7 +823,14 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-21T07:01",
-      "huella": "bd9be1c102"
+      "huella": "bd9be1c102",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/c88429fc-e70b-414d-9ec0-449fefefb0bb.jpg",
+      "programada": {
+        "id": 468725429,
+        "uuid": "-3872172935390541351",
+        "huella": "bd9be1c102",
+        "fecha": "2026-12-21T07:01"
+      }
     },
     {
       "id": "r21-3",
@@ -815,7 +865,14 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-21T07:02",
-      "huella": "1b66b14ee9"
+      "huella": "1b66b14ee9",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b9a42ce0-0048-4fec-8852-a390c4f948ad.jpg",
+      "programada": {
+        "id": 468725448,
+        "uuid": "-8103978372594971318",
+        "huella": "1b66b14ee9",
+        "fecha": "2026-12-21T07:02"
+      }
     },
     {
       "id": "r21-4",
@@ -850,7 +907,14 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-21T07:03",
-      "huella": "4ca6b3ad2f"
+      "huella": "4ca6b3ad2f",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/8796aa95-7276-4dd4-a104-61e6ff3eec62.jpg",
+      "programada": {
+        "id": 468725509,
+        "uuid": "-2780790186420386057",
+        "huella": "4ca6b3ad2f",
+        "fecha": "2026-12-21T07:03"
+      }
     },
     {
       "id": "r21-5",
@@ -882,7 +946,14 @@
       },
       "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
       "fecha": "2026-12-21T07:04",
-      "huella": "48c47f2990"
+      "huella": "48c47f2990",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/f7bae271-6703-4e3e-93d2-d447b7f23cd5.jpg",
+      "programada": {
+        "id": 468725535,
+        "uuid": "3481180105917612398",
+        "huella": "48c47f2990",
+        "fecha": "2026-12-21T07:04"
+      }
     },
     {
       "id": "r21-6",
@@ -914,7 +985,14 @@
       },
       "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
       "fecha": "2026-12-21T07:05",
-      "huella": "819649ec87"
+      "huella": "819649ec87",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/26767f5e-4af2-4c27-b503-9bbb58b6c659.jpg",
+      "programada": {
+        "id": 468725554,
+        "uuid": "-8210679413892627958",
+        "huella": "819649ec87",
+        "fecha": "2026-12-21T07:05"
+      }
     },
     {
       "id": "r24-1",
@@ -955,7 +1033,14 @@
       },
       "frase": "El podio se gana en los días que nadie ve.",
       "fecha": "2026-12-24T07:00",
-      "huella": "d8c44c42c8"
+      "huella": "d8c44c42c8",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/507cb358-b4f3-42dd-9cab-6477ce4ff53d.jpg",
+      "programada": {
+        "id": 468725658,
+        "uuid": "7994521337686150635",
+        "huella": "d8c44c42c8",
+        "fecha": "2026-12-24T07:00"
+      }
     },
     {
       "id": "r24-2",
@@ -990,7 +1075,14 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-24T07:01",
-      "huella": "096efa2487"
+      "huella": "096efa2487",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/c88429fc-e70b-414d-9ec0-449fefefb0bb.jpg",
+      "programada": {
+        "id": 468725682,
+        "uuid": "-2810395632322262141",
+        "huella": "096efa2487",
+        "fecha": "2026-12-24T07:01"
+      }
     },
     {
       "id": "r24-3",
@@ -1025,7 +1117,14 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-24T07:02",
-      "huella": "7a7d7692cf"
+      "huella": "7a7d7692cf",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b9a42ce0-0048-4fec-8852-a390c4f948ad.jpg",
+      "programada": {
+        "id": 468725713,
+        "uuid": "5632289570093351957",
+        "huella": "7a7d7692cf",
+        "fecha": "2026-12-24T07:02"
+      }
     },
     {
       "id": "r24-4",
@@ -1060,7 +1159,14 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-24T07:03",
-      "huella": "72b2f8167c"
+      "huella": "72b2f8167c",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/8796aa95-7276-4dd4-a104-61e6ff3eec62.jpg",
+      "programada": {
+        "id": 468725734,
+        "uuid": "-6571133238842733712",
+        "huella": "72b2f8167c",
+        "fecha": "2026-12-24T07:03"
+      }
     },
     {
       "id": "r24-5",
@@ -1092,7 +1198,14 @@
       },
       "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
       "fecha": "2026-12-24T07:04",
-      "huella": "a2066e30d3"
+      "huella": "a2066e30d3",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/f7bae271-6703-4e3e-93d2-d447b7f23cd5.jpg",
+      "programada": {
+        "id": 468725763,
+        "uuid": "6533050440309753543",
+        "huella": "a2066e30d3",
+        "fecha": "2026-12-24T07:04"
+      }
     },
     {
       "id": "r24-6",
@@ -1124,7 +1237,14 @@
       },
       "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
       "fecha": "2026-12-24T07:05",
-      "huella": "621760b5a9"
+      "huella": "621760b5a9",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/26767f5e-4af2-4c27-b503-9bbb58b6c659.jpg",
+      "programada": {
+        "id": 468725792,
+        "uuid": "-1384984297318037333",
+        "huella": "621760b5a9",
+        "fecha": "2026-12-24T07:05"
+      }
     },
     {
       "id": "r27-1",
@@ -1165,7 +1285,8 @@
       },
       "frase": "El podio se gana en los días que nadie ve.",
       "fecha": "2026-12-27T07:00",
-      "huella": "b1e260e541"
+      "huella": "b1e260e541",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/507cb358-b4f3-42dd-9cab-6477ce4ff53d.jpg"
     },
     {
       "id": "r27-2",
@@ -1200,7 +1321,8 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-27T07:01",
-      "huella": "7c60acec5f"
+      "huella": "7c60acec5f",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/c88429fc-e70b-414d-9ec0-449fefefb0bb.jpg"
     },
     {
       "id": "r27-3",
@@ -1235,7 +1357,8 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-27T07:02",
-      "huella": "b4e259f32d"
+      "huella": "b4e259f32d",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b9a42ce0-0048-4fec-8852-a390c4f948ad.jpg"
     },
     {
       "id": "r27-4",
@@ -1270,7 +1393,8 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-27T07:03",
-      "huella": "449d3ff155"
+      "huella": "449d3ff155",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/8796aa95-7276-4dd4-a104-61e6ff3eec62.jpg"
     },
     {
       "id": "r27-5",
@@ -1302,7 +1426,8 @@
       },
       "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
       "fecha": "2026-12-27T07:04",
-      "huella": "44af124575"
+      "huella": "44af124575",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/f7bae271-6703-4e3e-93d2-d447b7f23cd5.jpg"
     },
     {
       "id": "r27-6",
@@ -1334,7 +1459,8 @@
       },
       "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
       "fecha": "2026-12-27T07:05",
-      "huella": "e9614ece60"
+      "huella": "e9614ece60",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/26767f5e-4af2-4c27-b503-9bbb58b6c659.jpg"
     },
     {
       "id": "r30-1",
@@ -1375,7 +1501,8 @@
       },
       "frase": "El podio se gana en los días que nadie ve.",
       "fecha": "2026-12-30T07:00",
-      "huella": "0b00bcbf42"
+      "huella": "0b00bcbf42",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/507cb358-b4f3-42dd-9cab-6477ce4ff53d.jpg"
     },
     {
       "id": "r30-2",
@@ -1410,7 +1537,8 @@
       },
       "frase": "No necesitas un box para ser disciplinado. Necesitas empezar.",
       "fecha": "2026-12-30T07:01",
-      "huella": "6bec50029d"
+      "huella": "6bec50029d",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/c88429fc-e70b-414d-9ec0-449fefefb0bb.jpg"
     },
     {
       "id": "r30-3",
@@ -1445,7 +1573,8 @@
       },
       "frase": "Tu box pone los fierros. Nosotros, el plan.",
       "fecha": "2026-12-30T07:02",
-      "huella": "4bb9e04344"
+      "huella": "4bb9e04344",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b9a42ce0-0048-4fec-8852-a390c4f948ad.jpg"
     },
     {
       "id": "r30-4",
@@ -1480,7 +1609,8 @@
       },
       "frase": "Solo vas rápido. En pareja llegas más lejos.",
       "fecha": "2026-12-30T07:03",
-      "huella": "b50c3af16f"
+      "huella": "b50c3af16f",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/8796aa95-7276-4dd4-a104-61e6ff3eec62.jpg"
     },
     {
       "id": "r30-5",
@@ -1512,7 +1642,8 @@
       },
       "frase": "Cada repetición, corregida. Cada sesión, con propósito.",
       "fecha": "2026-12-30T07:04",
-      "huella": "6be9a02511"
+      "huella": "6be9a02511",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/f7bae271-6703-4e3e-93d2-d447b7f23cd5.jpg"
     },
     {
       "id": "r30-6",
@@ -1544,7 +1675,8 @@
       },
       "frase": "Cinco días, un objetivo: tu mejor versión en 2027.",
       "fecha": "2026-12-30T07:05",
-      "huella": "3c5cd9b469"
+      "huella": "3c5cd9b469",
+      "urlPublica": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/26767f5e-4af2-4c27-b503-9bbb58b6c659.jpg"
     }
   ]
 }
