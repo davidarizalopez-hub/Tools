@@ -124,7 +124,7 @@
       "tono": "negro",
       "formato": "reel",
       "tema": "Tema caliente: HYROX vs CrossFit",
-      "pendiente": "Elegir postura (A, B o C) y cómo se graba: avatar IA con tu voz o tu video + apoyo IA.",
+      "pendiente": "Postura C elegida. Falta definir cómo se graba (tu video + apoyo IA o avatar IA con tu voz) y el video.",
       "fuentes": [
         "https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/",
         "https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/",
@@ -139,7 +139,14 @@
           "B": "Amenaza: HYROX ganó porque es simple de entender; CrossFit tiene que simplificar su competencia.",
           "C": "Complemento: un atleta completo entrena ambos; lo que importa es la programación."
         },
-        "cierre": "¿Tú de qué lado estás? Comenta HYROX o CROSSFIT."
+        "cierre": "¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.",
+        "postura": "C",
+        "texto": [
+          "(0–3 s) HYROX ya mueve más de un millón de atletas por temporada. ¿Se está comiendo al CrossFit?",
+          "(3–10 s) Los afiliados de CrossFit bajaron de más de 14.000 a menos de 10.000, y cada vez más boxes suman clases de HYROX.",
+          "(10–25 s) Mi opinión: no es uno contra el otro. HYROX te da motor y resistencia; CrossFit te da fuerza, gimnasia y técnica. Un atleta completo entrena ambos. Lo que de verdad importa es la programación: qué haces, cuándo y por qué.",
+          "(25–35 s) Por eso en The Process programamos con propósito, semana a semana. ¿Tú de qué lado estás? Comenta HYROX o CROSSFIT."
+        ]
       },
       "slides": [
         {
@@ -152,7 +159,7 @@
           "fondoArriba": true
         }
       ],
-      "caption": "HYROX ya mueve más de un millón de atletas por temporada y muchos boxes lo están sumando a sus clases. ¿Le quita gente al CrossFit o le trae atletas nuevos?\n\nEsta es mi opinión 👇\n\n¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.",
+      "caption": "HYROX ya mueve más de un millón de atletas por temporada y muchos boxes lo están sumando a sus clases. ¿Le quita gente al CrossFit o le trae atletas nuevos?\n\nMi opinión: no es uno contra el otro. Un atleta completo entrena ambos; lo que importa es la programación. 👇\n\n¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.",
       "hashtags": [
         "#hyrox",
         "#crossfit",
