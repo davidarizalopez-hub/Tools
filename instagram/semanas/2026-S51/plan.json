@@ -49,7 +49,7 @@
       "tono": "oro",
       "formato": "carrusel",
       "tema": "Suplementación: creatina + carbohidratos",
-      "pendiente": "Verificar el abstract del estudio antes de publicar.",
+      "pendiente": "Verificado (Sci Rep 2026, 16:10958; 60 participantes, 4 grupos, +5–10 % potencia media). Mes cambiado a 2026 con OK del dueño.",
       "fuentes": [
         "https://pubmed.ncbi.nlm.nih.gov/41888192/",
         "https://www.tandfonline.com/doi/full/10.1080/15502783.2026.2617283"
@@ -73,7 +73,7 @@
             "Creatina + carbohidrato + proteína",
             "Placebo"
           ],
-          "fuente": "Scientific Reports · marzo 2026 · prueba de sprints repetidos"
+          "fuente": "Scientific Reports · 2026 · prueba de sprints repetidos"
         },
         {
           "tipo": "punto",
@@ -102,7 +102,7 @@
           "texto": "Cada martes, un tip para tu proceso. Lo que haces todos los días pesa más que el suplemento perfecto. Compártelo con tu compañero de WOD."
         }
       ],
-      "caption": "¿Creatina sola o con carbohidratos? ⚡\n\nUn estudio publicado en Scientific Reports (marzo 2026) comparó 4 grupos en una prueba de sprints repetidos. Los que combinaron creatina con carbohidratos mejoraron entre 5 y 10 % su potencia media frente a su punto de partida.\n\nLo práctico:\n→ 3–5 g de creatina monohidrato al día\n→ con una comida que tenga carbohidratos\n→ todos los días, sin obsesionarte con la hora\n\nLa clave no es el suplemento: es la constancia. Disciplina > motivación.\n\nGuárdalo y compártelo con quien siempre pregunta qué suplementos tomar.\n\nInformación educativa; no reemplaza la consulta con tu médico o nutricionista.",
+      "caption": "¿Creatina sola o con carbohidratos? ⚡\n\nUn estudio publicado en Scientific Reports (2026) comparó 4 grupos en una prueba de sprints repetidos. Los que combinaron creatina con carbohidratos mejoraron entre 5 y 10 % su potencia media frente a su punto de partida.\n\nLo práctico:\n→ 3–5 g de creatina monohidrato al día\n→ con una comida que tenga carbohidratos\n→ todos los días, sin obsesionarte con la hora\n\nLa clave no es el suplemento: es la constancia. Disciplina > motivación.\n\nGuárdalo y compártelo con quien siempre pregunta qué suplementos tomar.\n\nInformación educativa; no reemplaza la consulta con tu médico o nutricionista.",
       "hashtags": [
         "#creatina",
         "#nutriciondeportiva",
@@ -110,7 +110,12 @@
         "#disciplina",
         "#crossfit",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 468743163,
+        "uuid": "743164182017295161",
+        "fecha": "2026-12-15T12:15:00"
+      }
     },
     {
       "slot": 3,
