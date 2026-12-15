@@ -56,6 +56,8 @@ Una tanda de promoción puede repetirse en otras fechas: cada repetición es una
 
 Campaña vigente: Planes 2027 (p2–p7, 15–20 dic) se repite completa el 21, 24, 27 y 30 dic a partir de las 7:00 a. m. (`r21-*`, `r24-*`, `r27-*`, `r30-*` en `2026-S51`). Al armar una semana nueva, las repeticiones de la semana anterior que sigan sin aprobar y con fecha futura se mueven al `plan.json` nuevo (para que aparezcan en el tablero); las aprobadas se quedan donde están y el chequeo nocturno las programa.
 
+Sorteo vigente: Reto 27.0 (reel del 19 dic, `2026-S51` slot 6). Participa quien comenta su score, etiqueta a su pareja y sigue a @theprocess.ts; una participación por persona; cierre el 27 dic a las 11:59 p. m. El dueño sortea el 28 dic con un selector de comentarios al azar y graba la pantalla. En la semana `2026-S52` incluir: una historia el 27 dic recordando el cierre ("Hoy cierra el Reto 27.0") y una historia el 28 dic para anunciar al ganador (plantilla con la marca y espacio para el @ del ganador; el dueño la completa y sube el video del sorteo). Premio: 1 trimestre de programa abierto (Home Edition, Open Box o Partners Prog) o 1 mes de Comp Prep, a elección del ganador; si no responde el DM en 48 h, se sortea de nuevo.
+
 ### Destacadas
 
 Instagram no permite crear Destacadas por API: el dueño las arma en la app. Las portadas salen de `node herramientas/destacadas.mjs` (`marca/destacadas/<id>.jpg`). Cuando una historia de campaña ya salió, recordarle al dueño añadirla a su Destacada.
