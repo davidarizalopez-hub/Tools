@@ -488,7 +488,7 @@
       "tono": "oro",
       "formato": "reel",
       "tema": "Campaña: Reto 27.0 (captación)",
-      "pendiente": "Confirmar fecha de cierre del sorteo y que el ganador elige el premio. Falta el video. Publicar también como Trial Reel.",
+      "pendiente": "Falta el video del reel. Verificar \"nueva división por parejas\" del Open 2027. Definir método del sorteo. Historia de anuncio del ganador el 28 dic (semana S52).",
       "guion": {
         "duracion": "20–25 s",
         "gancho": "Faltan 9 semanas para el Open. ¿Cuántos burpees haces en 7 minutos?",
@@ -508,7 +508,7 @@
           "posicion": "center 15%"
         }
       ],
-      "caption": "RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts\n\n🎁 Sorteamos 1 trimestre gratis de un programa abierto (Home Edition, Open Box o Partners Prog) o 1 mes de Comp Prep Program, a elección del ganador, entre quienes participen hasta el [CONFIRMAR fecha].",
+      "caption": "RETO 27.0 · Calentamos motores para el Open 2027.\n\n7 minutos AMRAP de burpees sobre la barra.\n1. Grábate y comenta tu score\n2. Etiqueta a tu pareja para la nueva división por parejas\n3. Sigue a @theprocess.ts\n\n🎁 Sorteamos 1 trimestre gratis de un programa abierto (Home Edition, Open Box o Partners Prog) o 1 mes de Comp Prep Program, a elección del ganador, entre quienes participen hasta el 27 de diciembre a las 11:59 p. m. Anunciamos al ganador el 28 de diciembre en historias.\n\nPromoción sin relación con Instagram ni Meta.",
       "hashtags": [
         "#reto",
         "#crossfitopen",
@@ -516,7 +516,18 @@
         "#burpees",
         "#crossfit",
         "#theprocess"
-      ]
+      ],
+      "sorteo": {
+        "cierre": "2026-12-27T23:59",
+        "anuncio": "2026-12-28",
+        "requisitos": [
+          "comentar score",
+          "etiquetar pareja",
+          "seguir a @theprocess.ts"
+        ],
+        "premio": "1 trimestre de programa abierto (Home Edition, Open Box o Partners Prog) o 1 mes de Comp Prep, a elección del ganador",
+        "metodo": "pendiente de definir con el dueño"
+      }
     }
   ],
   "historias": [
