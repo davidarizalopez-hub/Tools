@@ -124,7 +124,7 @@
       "tono": "negro",
       "formato": "reel",
       "tema": "Tema caliente: HYROX vs CrossFit",
-      "pendiente": "Postura C. Falta foto de frente y audio de voz del dueño para el avatar IA (Intone).",
+      "pendiente": "Postura propia (evento vs metodología). Falta crear la voz del dueño en Higgsfield y su foto de frente para el avatar IA (Intone).",
       "fuentes": [
         "https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/",
         "https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/",
@@ -140,12 +140,12 @@
           "C": "Complemento: un atleta completo entrena ambos; lo que importa es la programación."
         },
         "cierre": "¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.",
-        "postura": "C",
+        "postura": "Propia: HYROX es un evento para el que te preparas; CrossFit es una metodología comprobada.",
         "texto": [
           "HYROX ya mueve más de un millón de atletas por temporada. ¿Se está comiendo al CrossFit?",
-          "Mi opinión: no es uno contra el otro. HYROX te da motor; CrossFit, fuerza, gimnasia y técnica. Un atleta completo entrena ambos.",
-          "Lo que importa es la programación: qué haces, cuándo y por qué. En The Process programamos con propósito.",
-          "¿Tú de qué lado estás? Comenta HYROX o CROSSFIT."
+          "Para mí no son lo mismo. HYROX es un evento: una carrera con un formato fijo para la que te preparas.",
+          "CrossFit es una metodología comprobada: te prepara para lo que venga, incluso para un HYROX.",
+          "En The Process entrenamos la metodología. ¿Tú de qué lado estás? Comenta HYROX o CROSSFIT."
         ],
         "produccion": "Avatar IA con la voz del dueño: Higgsfield Intone (foto de frente + audio), 9:16, 1080p."
       },
@@ -155,12 +155,12 @@
           "etiqueta": "Mi opinión",
           "titulo": "HYROX\nvs CrossFit",
           "tamano": 190,
-          "bajada": "¿Amenaza o aliado? Te digo lo que pienso.",
+          "bajada": "¿Evento o metodología? Te digo lo que pienso.",
           "fondo": "fondos/reel-opinion-hyrox.jpg",
           "fondoArriba": true
         }
       ],
-      "caption": "HYROX ya mueve más de un millón de atletas por temporada y muchos boxes lo están sumando a sus clases. ¿Le quita gente al CrossFit o le trae atletas nuevos?\n\nMi opinión: no es uno contra el otro. Un atleta completo entrena ambos; lo que importa es la programación. 👇\n\n¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.",
+      "caption": "HYROX ya mueve más de un millón de atletas por temporada y muchos boxes lo están sumando a sus clases. ¿Le quita gente al CrossFit?\n\nMi opinión: HYROX es un evento para el que te preparas. CrossFit es una metodología comprobada que te prepara para lo que venga, incluso para un HYROX. 👇\n\n¿Tú de qué lado estás? Comenta HYROX o CROSSFIT.",
       "hashtags": [
         "#hyrox",
         "#crossfit",
