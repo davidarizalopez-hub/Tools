@@ -65,6 +65,8 @@ Instagram no permite crear Destacadas por API: el dueño las arma en la app. Las
 - Fondos: `generate_image_batch` con `gpt_image_2_6`, calidad media, 2K; prompts en negro y oro, sin texto ni logos, con espacio vacío donde irá el título. Bajarlos a `fondos/` en JPEG (máx. 1440 px de ancho).
 - Reels: clips con MAGI-2 (1080p, 10 s); 2 clips por reel. Tope: **110 créditos por semana**. Cotizar con `estimate_video_cost` antes de generar; si se pasa, preguntar.
 - Declarar `isAiGenerated: true` en Metricool para todo contenido con IA.
+- Avatar del dueño (reels de opinión): modelo `intone` 9:16 720p (196 créditos). Foto: elegir de `fotos-dueno.json` (media_id en Higgsfield) según el tema; se puede cambiar el fondo (p. ej. `remove_background` + fondo negro/oro) si encaja mejor. Voz: SIEMPRE la grabación real del dueño (grabador `create_voice`, se usa la grabación, no el clon): las voces clonadas (seed_audio) salieron con acento italiano. Antes de subir cualquier foto, borrar nombres de atletas del tablero.
+- Música: el dueño quiere música en tendencia en los reels. Se agrega al programar en Metricool con `instagramData.audioConfiguration` (`audioId` = búsqueda de la canción; elegir algo en tendencia y apto para fitness). En reels con voz: `audioVolume` ~15 y `videoVolume` 100 para que la voz se entienda. Proponer la canción en el tablero para aprobación.
 
 ## 5. Renderizar
 
