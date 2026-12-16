@@ -124,7 +124,7 @@
       "tono": "negro",
       "formato": "reel",
       "tema": "Tema caliente: HYROX vs CrossFit",
-      "pendiente": "Video listo. Falta aprobar de nuevo en el tablero (cambió guion, caption y portada).",
+      "pendiente": "Elegir versión del video (oficina o box) y aprobar de nuevo en el tablero.",
       "fuentes": [
         "https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/",
         "https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/",
@@ -173,6 +173,11 @@
         "duracion": 28,
         "modelo": "Higgsfield Intone 720p + subtítulos Anton dorados",
         "isAiGenerated": true
+      },
+      "videoAlternativo": {
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/aa456d6b-c0d3-4e1f-b30e-3bcc3892211e.mp4",
+        "foto": "box (nombres del tablero difuminados)",
+        "duracion": 28
       }
     },
     {
