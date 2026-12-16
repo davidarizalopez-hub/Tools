@@ -124,7 +124,7 @@
       "tono": "negro",
       "formato": "reel",
       "tema": "Tema caliente: HYROX vs CrossFit",
-      "pendiente": "Elegir versión del video (oficina o box) y aprobar de nuevo en el tablero.",
+      "pendiente": "Video con voz real listo. Falta aprobar de nuevo en el tablero.",
       "fuentes": [
         "https://athletechnews.com/hyrox-or-crossfit-why-some-gym-owners-are-betting-on-both/",
         "https://boxlifemagazine.com/hyrox-surpasses-crossfit-sets-olympic-sights/",
@@ -147,7 +147,7 @@
           "CrossFit es una metodología comprobada: te prepara para lo que venga, incluso para un HYROX.",
           "¿Tú de qué lado estás? Comenta HYROX o CROSSFIT. En The Process te programamos con un propósito."
         ],
-        "produccion": "Avatar IA con la voz del dueño: Higgsfield Intone (foto de frente + audio), 9:16, 1080p."
+        "produccion": "Avatar Intone con la foto del box y la voz real del dueño (grabada 16 dic). La voz clonada salía con acento italiano."
       },
       "slides": [
         {
@@ -169,15 +169,10 @@
         "#theprocess"
       ],
       "video": {
-        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/68a2681e-8731-472f-a9b4-15f2b59a9445.mp4",
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/e782766f-b243-4d4b-9321-706413ee519a.mp4",
         "duracion": 28,
-        "modelo": "Higgsfield Intone 720p + subtítulos Anton dorados",
+        "modelo": "Higgsfield Intone 720p (foto del box + voz grabada por el dueño) + subtítulos Anton dorados arriba",
         "isAiGenerated": true
-      },
-      "videoAlternativo": {
-        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/aa456d6b-c0d3-4e1f-b30e-3bcc3892211e.mp4",
-        "foto": "box (nombres del tablero difuminados)",
-        "duracion": 28
       }
     },
     {
