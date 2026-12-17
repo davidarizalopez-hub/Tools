@@ -397,41 +397,40 @@
       "pilar": "mentalidad",
       "tono": "negro",
       "formato": "carrusel",
-      "tema": "Periodización: 9 semanas para el Open 2027",
-      "pendiente": "Confirmar fechas en games.crossfit.com (una fuente dice que el Open empieza el 18 feb).",
+      "tema": "Prepárate para el Open 2027 (camino a los Games en Pamplona, primera vez fuera de EE. UU.)",
       "fuentes": [
-        "https://games.crossfit.com/open/overview",
-        "https://games.crossfit.com/article/whats-new-for-the-2027-crossfit-open"
+        "https://games.crossfit.com/video/2027-crossfit-games-moves-to-pamplona-spain",
+        "https://www.eldiario.es/navarra/pamplona-acogera-2027-primeros-crossfit-games-celebraran-fuera-estados-unidos_1_13723279.html"
       ],
       "slides": [
         {
           "tipo": "portada",
-          "eyebrow": "Periodización · Open 2027",
-          "titulo": "9 semanas\npara el Open",
-          "tamano": 178,
-          "bajada": "Cómo organizar tu entrenamiento desde hoy hasta el 27.1."
+          "eyebrow": "Open 2027 · Camino a Pamplona",
+          "titulo": "Prepárate\npara el Open",
+          "tamano": 150,
+          "bajada": "Los CrossFit Games salen por primera vez de Estados Unidos: Pamplona, España."
         },
         {
           "tipo": "fechas",
           "tono": "negro",
-          "eyebrow": "Fechas clave",
-          "titulo": "Calendario",
+          "eyebrow": "El camino 2027",
+          "titulo": "Rumbo a Pamplona",
           "filas": [
             {
-              "fecha": "7 ene",
-              "evento": "Abren las inscripciones"
+              "fecha": "1.º",
+              "evento": "El Open: online, desde tu box"
             },
             {
-              "fecha": "17 feb",
-              "evento": "Se publica el 27.1"
+              "fecha": "2.º",
+              "evento": "Etapas de clasificación"
             },
             {
-              "fecha": "8 mar",
-              "evento": "Cierra el Open"
+              "fecha": "29 jul",
+              "evento": "CrossFit Games en Pamplona, España (hasta el 1 ago)"
             },
             {
-              "fecha": "Nuevo",
-              "evento": "División por parejas e intramurales en tu box"
+              "fecha": "Histórico",
+              "evento": "Primera vez fuera de Estados Unidos"
             }
           ],
           "fuente": "Fuente: games.crossfit.com"
@@ -439,7 +438,7 @@
         {
           "tipo": "punto",
           "tono": "negro",
-          "eyebrow": "Semanas 1–3 · diciembre",
+          "eyebrow": "Fase 1 · diciembre",
           "titulo": "Base",
           "tamano": 150,
           "items": [
@@ -452,7 +451,7 @@
         {
           "tipo": "punto",
           "tono": "negro",
-          "eyebrow": "Semanas 4–6 · enero",
+          "eyebrow": "Fase 2 · enero",
           "titulo": "Intensidad",
           "tamano": 150,
           "items": [
@@ -464,30 +463,30 @@
         {
           "tipo": "punto",
           "tono": "negro",
-          "eyebrow": "Semanas 7–9 · febrero",
+          "eyebrow": "Fase 3 · antes del Open",
           "titulo": "Especificidad",
           "tamano": 150,
           "items": [
             "Simula Opens anteriores con sus estándares",
             "Ensaya tu estrategia de ritmo y de re-test",
-            "Baja el volumen la semana del 27.1 para llegar fresco"
+            "Baja el volumen la semana del primer evento para llegar fresco"
           ]
         },
         {
           "tipo": "punto",
           "tono": "oro",
           "eyebrow": "Tu plan",
-          "titulo": "¿Quieres llegar\nlisto al 27.1?",
+          "titulo": "¿Quieres llegar\nlisto al Open?",
           "texto": "La programación The Process va periodizada semana a semana. Link en la bio."
         }
       ],
-      "caption": "Faltan 9 semanas para el 27.1 ⏳\n\nSi quieres llegar a tu mejor nivel, no basta con «entrenar duro»: hay que ordenar el trabajo.\n\n▪︎ Diciembre: base (fuerza y motor), sin soltar el hábito en las fiestas\n▪︎ Enero: intensidad\n▪︎ Febrero: especificidad y llegar fresco\n\nNovedad 2027: división por parejas. Etiqueta a tu pareja de Open 👇\n\nGuarda este carrusel y vuelve a él cada mes.",
+      "caption": "Prepárate para el Open 2027 ⏳\n\nY este año el camino termina en Europa: los CrossFit Games 2027 serán en Pamplona, España (29 jul – 1 ago), la primera vez fuera de Estados Unidos. 🇪🇸\n\nTodo empieza en el Open, desde tu box. Para llegar a tu mejor nivel no basta con «entrenar duro»: hay que ordenar el trabajo.\n\n▪︎ Diciembre: base (fuerza y motor), sin soltar el hábito en las fiestas\n▪︎ Enero: intensidad\n▪︎ Antes del Open: especificidad y llegar fresco\n\nGuarda este carrusel y etiqueta a quien va a hacer el Open contigo 👇",
       "hashtags": [
         "#crossfitopen",
         "#open2027",
-        "#periodizacion",
+        "#crossfitgames",
+        "#pamplona",
         "#crossfit",
-        "#programacioncrossfit",
         "#theprocess"
       ]
     }
