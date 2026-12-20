@@ -1,0 +1,322 @@
+{
+  "semana": "2026-S52",
+  "rango": "Lunes 21 – sábado 26 dic 2026",
+  "zonaHoraria": "America/Bogota",
+  "estado": "borradores para revisar; lo aprobado se programa en Metricool (marca The Process)",
+  "posts": [
+    {
+      "slot": 1,
+      "fecha": "2026-12-21T06:30:00",
+      "pilar": "programa",
+      "tono": "negro",
+      "formato": "post",
+      "tema": "WOD del lunes",
+      "pendiente": "Ejemplo: la hoja no tiene WOD para el lunes 21 dic (el WOD gratis arranca el 1 ene). Escríbelo en la hoja o apruébalo así.",
+      "slides": [
+        {
+          "tipo": "wod",
+          "eyebrow": "WOD · Lunes 21 dic",
+          "titulo": "Sin pausa",
+          "bloques": [
+            {
+              "nombre": "Fuerza",
+              "formato": "Deadlift",
+              "detalle": "5 × 3 @ 75–80 %\nDescanso 2:00 entre series"
+            },
+            {
+              "nombre": "Metcon",
+              "formato": "For time · 3 rondas",
+              "detalle": "15 Kettlebell Swings · 24/16 kg\n12 Box Jumps · 24/20 in\n9 Push Presses · 95/65 lb\n400 m Run"
+            }
+          ],
+          "nota": "Estímulo: 12–15 minutos, ritmo constante.\nEscala: step-ups · push press 65/45 lb"
+        }
+      ],
+      "caption": "Semana de fiestas, pero el proceso no se pausa. 🎄\n\nFUERZA · Deadlift 5×3 @ 75–80 %\nMETCON · 3 rondas por tiempo\n15 Kettlebell Swings (24/16 kg)\n12 Box Jumps (24/20 in)\n9 Push Presses (95/65 lb)\n400 m Run\n\nEstímulo: entre 12 y 15 minutos a ritmo constante. Si pasas de 18, baja la carga.\n\n¿En cuánto lo terminas? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.",
+      "hashtags": [
+        "#crossfit",
+        "#wod",
+        "#crossfitcolombia",
+        "#programacioncrossfit",
+        "#deadlift",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 2,
+      "fecha": "2026-12-22T12:15:00",
+      "pilar": "mentalidad",
+      "tono": "oro",
+      "formato": "carrusel",
+      "tema": "Recuperación y nutrición en fiestas: no pares, ajusta",
+      "slides": [
+        {
+          "tipo": "portada",
+          "eyebrow": "Tip de la semana · Fiestas",
+          "titulo": "No pares,\najusta",
+          "tamano": 190,
+          "bajada": "Cómo pasar diciembre sin perder lo que construiste este año."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Entrenamiento",
+          "titulo": "Menos, pero\nno cero",
+          "items": [
+            "2–3 sesiones cortas valen más que una semana en blanco",
+            "Un EMOM de 20' en casa también cuenta",
+            "Agenda tu WOD como agendas la cena"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Nutrición",
+          "titulo": "La regla\ndel plato",
+          "items": [
+            "Proteína primero en cada comida",
+            "Disfruta la cena de Navidad sin culpa",
+            "El día siguiente vuelves a tu rutina, sin compensar con ayuno"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Recuperación",
+          "titulo": "Sueño\ny agua",
+          "items": [
+            "Intenta mantener tu hora de levantarte",
+            "Un vaso de agua por cada bebida con alcohol",
+            "Camina después de las comidas grandes"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "eyebrow": "Guárdalo",
+          "titulo": "Disciplina\ndiaria",
+          "texto": "Cada martes, un tip para tu proceso. Diciembre no se trata de ser perfecto, sino de no soltar el hábito. Compártelo con tu compañero de WOD."
+        }
+      ],
+      "caption": "Diciembre no tiene que borrar tu año. 🎄\n\nLa clave no es entrenar igual que siempre, sino no soltar el hábito:\n\n▪︎ Entrena menos, pero no cero: 2–3 sesiones cortas\n▪︎ Proteína primero y disfruta la cena sin culpa\n▪︎ Cuida tu hora de levantarte y tómate tu agua\n\nEl 2 de enero tu cuerpo te lo va a agradecer.\n\nGuarda este carrusel y compártelo con tu compañero de WOD 👇\n\nContenido educativo: si tienes una condición médica, consulta a tu médico.",
+      "hashtags": [
+        "#mentalidad",
+        "#disciplina",
+        "#habitos",
+        "#crossfit",
+        "#navidad",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 3,
+      "fecha": "2026-12-23T19:00:00",
+      "pilar": "voz",
+      "tono": "negro",
+      "formato": "reel",
+      "tema": "Tema caliente: campeonatos nacionales y clasificación presencial por equipos en 2027",
+      "fuentes": [
+        "https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/",
+        "https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"
+      ],
+      "pendiente": "Elige postura (A, B o C) y cómo apareces. Ojo: quedan 146 créditos en Higgsfield y el avatar Intone 720p cuesta 196, así que este reel tendría que ser voz en off sobre video IA (≈50 créditos) o un video tuyo grabado con el celular, salvo que recargues créditos. Música propuesta: un tema en tendencia de fondo a volumen bajo.",
+      "guion": {
+        "duracion": "≈25 s",
+        "gancho": "En 2027 CrossFit va a licenciar campeonatos nacionales en cada país. ¿Le sirve a Colombia?",
+        "contexto": "Los equipos ya no clasifican online: solo en competencias presenciales. Y cada país podrá tener su propio campeonato nacional independiente.",
+        "posturas": {
+          "A": "Oportunidad: por fin un camino real para el atleta colombiano y latino, sin depender de viajar a EE. UU.",
+          "B": "Barrera: clasificar presencial cuesta viajes y plata; menos gente va a poder competir en equipo.",
+          "C": "Depende de nosotros: si los boxes de Colombia se organizan, el nacional puede ser grande."
+        },
+        "cierre": "En The Process te programamos con un propósito.",
+        "produccion": "Avatar Intone con una foto de fotos-dueno.json (fondo negro/oro) y la voz real del dueño, o voz en off. Subtítulos Anton dorados abajo. Música en tendencia vía Metricool (audioVolume 15, videoVolume 100)."
+      },
+      "slides": [
+        {
+          "tipo": "reel",
+          "etiqueta": "Mi opinión",
+          "titulo": "¿Nacional\nen Colombia?",
+          "tamano": 170,
+          "bajada": "CrossFit 2027 cambia cómo se clasifica. Te digo lo que pienso.",
+          "fondo": "fondos/reel-opinion-nacionales.jpg",
+          "fondoArriba": true
+        }
+      ],
+      "caption": "En 2027 cambia el camino a los Games: los equipos clasifican solo en competencias presenciales y CrossFit va a licenciar campeonatos nacionales independientes en cada país.\n\n¿Oportunidad para Colombia o una barrera más para competir?\n\nMi opinión, en el video. 👇\n\nEn The Process te programamos con un propósito.",
+      "hashtags": [
+        "#crossfit",
+        "#crossfitcolombia",
+        "#crossfitgames",
+        "#competencia",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 4,
+      "fecha": "2026-12-24T12:15:00",
+      "pilar": "programa",
+      "tono": "oro",
+      "formato": "carrusel",
+      "tema": "Planes 2027: ¿cuál es para ti? (guía para elegir)",
+      "slides": [
+        {
+          "tipo": "promo",
+          "eyebrow": "The Process Training Series",
+          "titulo": "¿Cuál es\ntu plan?",
+          "tamano": 176,
+          "bajada": "Tres preguntas para elegir cómo entrenas en 2027. Desliza.",
+          "fondo": "fondos/promo-planes-2027.jpg"
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Pregunta 1",
+          "titulo": "¿Dónde\nentrenas?",
+          "items": [
+            "En casa, con poco material → Home Edition",
+            "En tu box → Open Box",
+            "Con tu pareja → Partners Prog (un precio para los dos)"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Pregunta 2",
+          "titulo": "¿Quieres\ncompetir?",
+          "items": [
+            "Sí, y quiero un plan hecho para mí → Comp Prep Program (personalizado)",
+            "Quiero entrenar fuerte y constante → cualquier plan abierto"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Pregunta 3",
+          "titulo": "¿Solo o\nacompañado?",
+          "items": [
+            "Sigo el plan por mi cuenta → Follow Alone",
+            "Quiero un coach a mi lado → One On One presencial (3 o 5 días)"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "oro",
+          "eyebrow": "Planes 2027",
+          "titulo": "¿Ya sabes\ncuál?",
+          "texto": "Escríbenos PLAN por DM y te enviamos precios y detalles del que va con tu nivel y tu agenda. Los precios están en nuestras historias destacadas."
+        }
+      ],
+      "caption": "¿No sabes qué plan elegir para 2027? Tres preguntas:\n\n1. ¿Dónde entrenas? Casa, box o en pareja\n2. ¿Quieres competir? Comp Prep Program es personalizado\n3. ¿Solo o acompañado? Follow Alone o One On One presencial\n\nLos precios de todos los planes están en la destacada «Planes 2027». 📌\n\nEscríbenos PLAN por DM y te ayudamos a elegir. Feliz Nochebuena de parte de The Process. 🎄",
+      "hashtags": [
+        "#planes2027",
+        "#crossfit",
+        "#programacioncrossfit",
+        "#entrenamientopersonalizado",
+        "#crossfitcolombia",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 5,
+      "fecha": "2026-12-25T12:15:00",
+      "pilar": "mentalidad",
+      "tono": "negro",
+      "formato": "carrusel",
+      "tema": "Metas 2027 que sí se cumplen: el hábito tarda más de 21 días",
+      "fuentes": [
+        "https://doi.org/10.1002/ejsp.674"
+      ],
+      "pendiente": "Por verificar antes de programar: Lally y colegas, European Journal of Social Psychology, 2010 (96 personas, 12 semanas; mediana de 66 días, rango 18–254). Desde aquí no pude abrir el resumen original.",
+      "slides": [
+        {
+          "tipo": "portada",
+          "eyebrow": "Mentalidad y disciplina · 2027",
+          "titulo": "Metas que\nsí cumples",
+          "tamano": 170,
+          "bajada": "Lo que dice un estudio sobre cuánto tarda de verdad un hábito."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "El estudio",
+          "dato": "66 días",
+          "titulo": "no 21",
+          "texto": "En un estudio con 96 personas, crear un hábito nuevo tardó en promedio (mediana) 66 días en volverse automático. Hubo quien lo logró en 18 y quien tardó más de 250.",
+          "fuente": "European Journal of Social Psychology · 2010"
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Lo que más me gustó",
+          "titulo": "Fallar un día\nno te borra",
+          "texto": "Saltarse una vez no arruinó el proceso. Lo que cuenta es volver al día siguiente."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Cómo lo aplico",
+          "titulo": "Tu meta 2027",
+          "items": [
+            "Una meta chica y diaria, no diez",
+            "Mismo lugar y misma hora: el contexto dispara el hábito",
+            "Cuenta tus días: la meta es llegar a 66",
+            "Si fallas, mañana vuelves. Sin drama"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "oro",
+          "eyebrow": "Feliz Navidad",
+          "titulo": "Empieza\nhoy",
+          "texto": "No esperes al 1 de enero: tu día 1 puede ser hoy. Comenta tu meta y te ayudamos a cumplirla."
+        }
+      ],
+      "caption": "¿Por qué tantas metas de Año Nuevo se caen en febrero? Porque esperamos resultados en 21 días.\n\nUn estudio encontró que un hábito nuevo tarda en promedio 66 días en volverse automático (hubo quien tardó 18 y quien pasó de 250). Y fallar un día no arruinó el proceso.\n\n▪︎ Una meta chica y diaria\n▪︎ Mismo lugar, misma hora\n▪︎ Cuenta tus días hasta 66\n▪︎ Si fallas, mañana vuelves\n\nFeliz Navidad. 🎄 Comenta tu meta 2027 👇\n\nFuente: Lally et al., European Journal of Social Psychology (2010).",
+      "hashtags": [
+        "#mentalidad",
+        "#disciplina",
+        "#metas2027",
+        "#habitos",
+        "#crossfit",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 6,
+      "fecha": "2026-12-26T10:00:00",
+      "pilar": "voz",
+      "tono": "oro",
+      "formato": "reel",
+      "tema": "Campaña: rumbo al Open 2027 (captación, sin sorteo)",
+      "pendiente": "Sin sorteo (pospuesto a 2027). El video (2 clips MAGI-2, ≈50 créditos) lo genero cuando apruebes el guion; con los créditos actuales alcanza para este o para el reel de opinión, no para los dos. Música propuesta: un tema en tendencia de entrenamiento.",
+      "guion": {
+        "duracion": "15–20 s",
+        "gancho": "El Open 2027 llega en febrero. ¿Vas a llegar listo o vas a improvisar?",
+        "desarrollo": "Clips de un atleta entrenando de noche en un box negro y oro; cuenta regresiva dorada «8 semanas».",
+        "cierre": "Síguenos y etiqueta a quien hace el Open contigo."
+      },
+      "slides": [
+        {
+          "tipo": "reel",
+          "tono": "oro",
+          "ventana": true,
+          "etiqueta": "Rumbo al Open",
+          "titulo": "8 semanas\npara el Open",
+          "tamano": 150,
+          "bajada": "¿Vas a llegar listo o vas a improvisar?",
+          "fondo": "fondos/reel-campana-8semanas.jpg",
+          "posicion": "center 15%"
+        }
+      ],
+      "caption": "El Open 2027 llega en febrero. ⏳\n\nTienes unas 8 semanas para llegar con base, motor y estrategia, o para improvisar.\n\n1. Sigue a @theprocess.ts: cada semana te damos WODs, tips y el plan rumbo al Open\n2. Etiqueta a quien va a hacer el Open contigo\n\nProgramación periodizada para el Open: link en la bio.",
+      "hashtags": [
+        "#crossfitopen",
+        "#open2027",
+        "#crossfit",
+        "#crossfitcolombia",
+        "#theprocess"
+      ]
+    }
+  ],
+  "historias": []
+}

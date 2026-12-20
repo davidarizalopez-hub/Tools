@@ -1,0 +1,45 @@
+{
+  "investigado": "2026-12-20",
+  "nota": "No se pudo abrir games.crossfit.com ni el resumen de estudios desde este entorno; cifras y fechas sin confirmar quedan sin usar o marcadas.",
+  "temas": [
+    {
+      "tema": "Campeonatos nacionales independientes y clasificación presencial por equipos (2027)",
+      "calor": 4,
+      "angulo": "¿Oportunidad para Colombia? (reel de opinión)",
+      "fuentes": [
+        "https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/",
+        "https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"
+      ]
+    },
+    {
+      "tema": "World Fitness Project Finals, Copenhague (17–20 dic)",
+      "calor": 3,
+      "resumen": "Resultados aún no publicados al momento de investigar.",
+      "fuentes": [
+        "https://www.worldfitnessproject.com/"
+      ]
+    },
+    {
+      "tema": "Fechas del Open 2027",
+      "calor": 4,
+      "resumen": "Una nota automática habla del 18 feb, 25 feb y 4 mar; sin confirmar con CrossFit. En los posts se dice solo «febrero».",
+      "fuentes": [
+        "https://www.prismnews.com/sports/crossfit/crossfit-sets-2027-open-dates-as-2026-season-continues"
+      ]
+    }
+  ],
+  "estudios": [
+    {
+      "titulo": "Cuánto tarda un hábito (Lally et al., 2010)",
+      "dato": "Mediana 66 días (18–254); fallar un día no arruina el proceso",
+      "fuente": "https://doi.org/10.1002/ejsp.674",
+      "usado": "Carrusel del viernes (por verificar en el resumen)"
+    },
+    {
+      "titulo": "Micro metas diarias y actividad física (Behavioral Medicine, 2026)",
+      "dato": "Metas cortas diarias subieron la actividad más que metas menos frecuentes (sin verificar)",
+      "fuente": "https://openaccess.city.ac.uk/id/eprint/38301/",
+      "usado": "Reserva"
+    }
+  ]
+}

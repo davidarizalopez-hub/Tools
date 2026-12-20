@@ -1,0 +1,515 @@
+<title>Tablero The Process</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* Concepto: mesa de control del perfil. Izquierda, el perfil tal como se verá; derecha, el post elegido para aprobar. Un solo mundo visual: negro y oro de la marca. */
+:root{
+  --negro:#0B0A08; --carbon:#15120D; --panel:#1C1812; --linea:#2E281D;
+  --hueso:#F4EEDF; --texto:#D9D2C1; --gris:#9C9584;
+  --oro:#D4AF37; --oro-claro:#F3D98B; --oro-osc:#9A7420;
+  --ok:#8CC48B; --cambio:#E8A55A;
+  --metal:linear-gradient(135deg,#8A6420 0%,#C9A13B 22%,#F5DC8C 45%,#D4AF37 62%,#9A7420 85%,#C9A13B 100%);
+  --f-display:Anton,"Arial Narrow",Impact,sans-serif;
+  --f-texto:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+body{background:var(--negro);color:var(--texto);font-family:var(--f-texto);font-size:15px;line-height:1.5}
+h1,h2,h3,p,dl,dd,ol,fieldset{margin:0}
+fieldset{padding:0;min-width:0}
+a{color:var(--oro-claro)}
+.envoltura{max-width:1240px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+.mono{font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+
+/* cabecera */
+.cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px;border-bottom:1px solid var(--linea);padding-bottom:20px}
+.cabecera h1{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,6vw,56px);line-height:.95;letter-spacing:.04em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cabecera p{color:var(--gris);margin-top:6px}
+.resumen{display:flex;gap:20px;flex-wrap:wrap}
+.resumen div{display:flex;flex-direction:column;gap:2px}
+.resumen b{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1;color:var(--hueso);font-variant-numeric:tabular-nums}
+.resumen .ok b{color:var(--ok)} .resumen .cambio b{color:var(--cambio)}
+.aviso{background:var(--panel);border:1px solid var(--linea);padding:12px 16px;color:var(--gris);font-size:14px}
+
+/* zona principal */
+.mesa{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:900px){.mesa{grid-template-columns:minmax(0,1fr)}}
+
+/* perfil */
+.telefono{background:var(--carbon);border:1px solid var(--linea);border-radius:28px;padding:18px 0 0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);overflow:hidden}
+@media (max-width:900px){.telefono{position:static;max-width:440px;width:100%;margin:0 auto}}
+.perfil{display:flex;gap:14px;align-items:center;padding:0 16px 14px}
+.avatar{width:64px;height:64px;border-radius:50%;background:#0B0A08;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--carbon),0 0 0 4px var(--oro)}
+.avatar img{height:46px;display:block}
+.perfil strong{color:var(--hueso);font-size:15px}
+.perfil p{font-size:13px;color:var(--gris);line-height:1.4}
+.columnas{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;border-top:1px solid var(--linea)}
+.columnas span{text-align:center;padding:8px 4px;line-height:1.35;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--oro)}
+.cuadricula{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--negro)}
+.celda{position:relative;aspect-ratio:3/4;max-width:100%;border:0;padding:0;background:var(--panel);cursor:pointer;overflow:hidden;display:block}
+.celda img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.celda:hover img{transform:scale(1.03)}
+.celda.activa{outline:3px solid var(--hueso);outline-offset:-3px}
+.celda:focus-visible{outline:3px solid var(--oro-claro);outline-offset:-3px}
+.sello{position:absolute;left:6px;bottom:6px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;padding:3px 6px;background:rgba(11,10,8,.82);color:var(--gris);text-transform:uppercase}
+.sello.ok{color:var(--negro);background:var(--ok)} .sello.cambio{color:var(--negro);background:var(--cambio)}
+.anteriores{grid-column:1/-1;padding:14px;text-align:center;color:var(--gris);font-size:12px;background:var(--carbon)}
+
+/* detalle */
+.detalle{display:flex;flex-direction:column;gap:22px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--linea);color:var(--texto)}
+.chip.oro{border-color:var(--oro);color:var(--oro)}
+.detalle h2{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1;color:var(--hueso);letter-spacing:.02em;text-wrap:balance}
+.cuando{color:var(--gris)}
+.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--oro-osc) var(--carbon)}
+.tira img{height:min(440px,62vh);width:auto;max-width:none;scroll-snap-align:start;border:1px solid var(--linea);flex:none}
+@media (max-width:560px){.tira img{height:auto;width:82vw}}
+.decision{background:var(--panel);border:1px solid var(--linea);padding:18px;display:flex;flex-direction:column;gap:14px}
+.estado{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--linea);color:var(--gris)}
+.pill.ok{border-color:var(--ok);color:var(--ok)} .pill.cambio{border-color:var(--cambio);color:var(--cambio)}
+.botones{display:flex;gap:10px;flex-wrap:wrap}
+button.accion{font:600 15px var(--f-texto);padding:11px 18px;border:1px solid var(--oro);cursor:pointer;background:transparent;color:var(--oro-claro)}
+button.accion.principal{background:var(--metal);color:var(--negro);border-color:transparent}
+button.accion:hover{filter:brightness(1.1)}
+button.accion:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+textarea{width:100%;min-height:76px;background:var(--negro);color:var(--hueso);border:1px solid var(--linea);padding:10px;font:inherit;resize:vertical}
+.posturas{display:flex;flex-direction:column;gap:8px;border:0}
+.posturas legend{margin-bottom:6px;color:var(--hueso);font-weight:600}
+.posturas label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px;border:1px solid var(--linea);cursor:pointer}
+.posturas label:has(input:checked){border-color:var(--oro);background:rgba(212,175,55,.07)}
+.posturas input{accent-color:var(--oro);margin-top:4px}
+.mensaje{font-size:13px;color:var(--gris);min-height:1em}
+.pendiente{border-left:3px solid var(--cambio);padding:10px 14px;background:rgba(232,165,90,.08);color:var(--hueso)}
+.pendiente span{display:block;color:var(--cambio);margin-bottom:2px}
+.bloque h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.caption{white-space:pre-wrap;background:var(--carbon);border:1px solid var(--linea);padding:16px;color:var(--hueso);max-width:68ch}
+.hashtags{color:var(--oro-claro);margin-top:10px}
+button.copiar{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--linea);color:var(--texto);padding:5px 10px;cursor:pointer}
+.guion dl{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;max-width:72ch}
+.guion dt{color:var(--gris)} .guion dd{color:var(--hueso)}
+.fuentes{display:flex;flex-direction:column;gap:4px;font-size:13px;word-break:break-all}
+
+/* secciones inferiores */
+section.seccion{display:flex;flex-direction:column;gap:18px}
+section.seccion>h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3.6vw,36px);letter-spacing:.03em;color:var(--hueso);border-top:1px solid var(--linea);padding-top:26px}
+section.seccion>p{max-width:72ch;color:var(--gris)}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.tema{background:var(--carbon);border:1px solid var(--linea);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tema h3{font-size:17px;color:var(--hueso);line-height:1.3}
+.calor{display:flex;gap:3px} .calor i{width:16px;height:6px;background:var(--linea)} .calor i.on{background:var(--oro)}
+.tema .angulo{color:var(--oro-claro)}
+.tema .fuentes a{color:var(--gris)}
+.lista-pend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.pend{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:16px;border:1px solid var(--linea);background:var(--carbon)}
+.pend .nivel{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;height:fit-content}
+.pend .nivel.alta{background:var(--oro);color:var(--negro)} .pend .nivel.media{border:1px solid var(--oro-osc);color:var(--oro)}
+.pend strong{color:var(--hueso);display:block;margin-bottom:4px}
+.pend p{font-size:14px;color:var(--gris)}
+.ciclo{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;counter-reset:paso}
+.ciclo li{background:var(--carbon);padding:18px;counter-increment:paso;display:flex;flex-direction:column;gap:6px}
+.ciclo li::before{content:counter(paso,decimal-leading-zero);font-family:var(--f-display);font-size:30px;color:var(--oro);line-height:1}
+.ciclo li strong{color:var(--hueso)}
+.ciclo li span{font-size:14px;color:var(--gris)}
+.ciclo li.tu{background:var(--metal);color:var(--negro)}
+.ciclo li.tu::before,.ciclo li.tu strong,.ciclo li.tu span{color:var(--negro)}
+.tabla{overflow-x:auto}
+.tabla table{border-collapse:collapse;min-width:520px;width:100%;font-variant-numeric:tabular-nums}
+.tabla th,.tabla td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea)}
+.tabla th{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);font-weight:600}
+.tabla td:last-child,.tabla th:last-child{text-align:right}
+.tabla tfoot td{color:var(--hueso);font-weight:600}
+
+/* historias: tira de tarjetas 9:16 y la elegida en grande con su decisión */
+.sec-acciones{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.sec-acciones p{max-width:72ch;color:var(--gris)}
+.historias{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--oro-osc) var(--carbon)}
+.tarjeta{position:relative;flex:0 0 clamp(118px,13vw,150px);aspect-ratio:9/16;border:1px solid var(--linea);background:var(--panel);padding:0;cursor:pointer;overflow:hidden;scroll-snap-align:start}
+.tarjeta img{width:100%;height:100%;object-fit:cover;display:block}
+.tarjeta.activa{outline:3px solid var(--hueso);outline-offset:-3px}
+.tarjeta:focus-visible{outline:3px solid var(--oro-claro);outline-offset:-3px}
+.tarjeta .dia{position:absolute;left:6px;top:6px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;padding:3px 6px;background:rgba(11,10,8,.82);color:var(--oro-claro);text-transform:uppercase}
+.historia-detalle{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.historia-detalle>img{width:100%;height:auto;display:block;border:1px solid var(--linea)}
+@media (max-width:700px){.historia-detalle{grid-template-columns:minmax(0,1fr)}.historia-detalle>img{max-width:320px;margin:0 auto}}
+.historia-detalle h3.tit{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.05;color:var(--hueso);letter-spacing:.02em}
+.nota-hoja{font-size:14px;color:var(--gris);max-width:68ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="envoltura">
+  <header class="cabecera">
+    <div>
+      <div class="mono" style="color:var(--gris)">@theprocess.ts · tablero de contenido</div>
+      <h1 id="titulo-semana">Semana</h1>
+      <p id="rango"></p>
+    </div>
+    <div class="resumen" aria-live="polite">
+      <div class="ok"><b id="n-ok">0</b><span class="mono">Aprobados</span></div>
+      <div class="cambio"><b id="n-cambio">0</b><span class="mono">Con cambios</span></div>
+      <div><b id="n-pend">6</b><span class="mono">Por revisar</span></div>
+    </div>
+  </header>
+
+  <p class="aviso" id="aviso-db" hidden></p>
+
+  <div class="mesa">
+    <aside class="telefono" aria-label="Vista previa del perfil">
+      <div class="perfil">
+        <div class="avatar" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjY0NCAxMTAgNzk0IDEwMTUiIHdpZHRoPSI3OTQiIGhlaWdodD0iMTAxNSI+Cjx0aXRsZT5UaGUgUHJvY2VzczwvdGl0bGU+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImctbWFwYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMC4wMzMxIiBzdG9wLWNvbG9yPSIjOUQ3NzFDIi8+PHN0b3Agb2Zmc2V0PSIwLjAzNjkiIHN0b3AtY29sb3I9IiM5Rjc3MUYiLz48c3RvcCBvZmZzZXQ9IjAuMDk2OCIgc3RvcC1jb2xvcj0iIzlBNzIxRSIvPjxzdG9wIG9mZnNldD0iMC4yMjU1IiBzdG9wLWNvbG9yPSIjOTI2NjE3Ii8+PHN0b3Agb2Zmc2V0PSIwLjM2MTgiIHN0b3AtY29sb3I9IiM5MTY3MUEiLz48c3RvcCBvZmZzZXQ9IjAuNDM2OSIgc3RvcC1jb2xvcj0iIzlENzgyNCIvPjxzdG9wIG9mZnNldD0iMC41MDQ1IiBzdG9wLWNvbG9yPSIjQUI4OTMyIi8+PHN0b3Agb2Zmc2V0PSIwLjY2MzciIHN0b3AtY29sb3I9IiNENkMzNUEiLz48c3RvcCBvZmZzZXQ9IjAuNzM4OSIgc3RvcC1jb2xvcj0iI0Q1QzI1OSIvPjxzdG9wIG9mZnNldD0iMC43ODk4IiBzdG9wLWNvbG9yPSIjRDFCQjU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjg2MTEiIHN0b3AtY29sb3I9IiNDMkE4NDciLz48c3RvcCBvZmZzZXQ9IjAuOTMxMiIgc3RvcC1jb2xvcj0iI0FEODgzMSIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjQUQ4ODMyIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJnMCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMC4wMDQxIiBzdG9wLWNvbG9yPSIjOUU3ODFFIi8+PHN0b3Agb2Zmc2V0PSIwLjE2NjAiIHN0b3AtY29sb3I9IiM5NDY4MUEiLz48c3RvcCBvZmZzZXQ9IjAuMzQ0NCIgc3RvcC1jb2xvcj0iIzkxNjQxOCIvPjxzdG9wIG9mZnNldD0iMC40NzcyIiBzdG9wLWNvbG9yPSIjQTU3RTI5Ii8+PHN0b3Agb2Zmc2V0PSIwLjcwMTIiIHN0b3AtY29sb3I9IiNENkMzNTgiLz48c3RvcCBvZmZzZXQ9IjAuNzc1OSIgc3RvcC1jb2xvcj0iI0Q1QzI1OSIvPjxzdG9wIG9mZnNldD0iMC44NzU1IiBzdG9wLWNvbG9yPSIjQ0NCNTUwIi8+PHN0b3Agb2Zmc2V0PSIwLjkzNzgiIHN0b3AtY29sb3I9IiNDMEE0NDUiLz48c3RvcCBvZmZzZXQ9IjEuMDAwMCIgc3RvcC1jb2xvcj0iI0FEODgzNCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAuMDAyNyIgc3RvcC1jb2xvcj0iIzlGNzcxRiIvPjxzdG9wIG9mZnNldD0iMC4yNDY2IiBzdG9wLWNvbG9yPSIjOTE2NDE4Ii8+PHN0b3Agb2Zmc2V0PSIwLjM0MTUiIHN0b3AtY29sb3I9IiM5MTY0MTgiLz48c3RvcCBvZmZzZXQ9IjAuNDAxMSIgc3RvcC1jb2xvcj0iIzk2NkMxRCIvPjxzdG9wIG9mZnNldD0iMC40OTA1IiBzdG9wLWNvbG9yPSIjQTU4MDJCIi8+PHN0b3Agb2Zmc2V0PSIwLjcwMTkiIHN0b3AtY29sb3I9IiNENkMzNTgiLz48c3RvcCBvZmZzZXQ9IjAuNzg4NiIgc3RvcC1jb2xvcj0iI0Q3QzE1OSIvPjxzdG9wIG9mZnNldD0iMC44NjE4IiBzdG9wLWNvbG9yPSIjQ0VCODUyIi8+PHN0b3Agb2Zmc2V0PSIwLjkyMTQiIHN0b3AtY29sb3I9IiNDNUFBNDgiLz48c3RvcCBvZmZzZXQ9IjAuOTk3MyIgc3RvcC1jb2xvcj0iI0FEOEYzMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZzIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAuMDAzOCIgc3RvcC1jb2xvcj0iIzlDN0ExRiIvPjxzdG9wIG9mZnNldD0iMC4xNDg5IiBzdG9wLWNvbG9yPSIjOTY2QTFCIi8+PHN0b3Agb2Zmc2V0PSIwLjM1MTEiIHN0b3AtY29sb3I9IiM5MTY1MTgiLz48c3RvcCBvZmZzZXQ9IjAuNDgwOSIgc3RvcC1jb2xvcj0iI0E0N0YyOSIvPjxzdG9wIG9mZnNldD0iMC41OTkyIiBzdG9wLWNvbG9yPSIjQkRBMDQwIi8+PHN0b3Agb2Zmc2V0PSIwLjY5MDgiIHN0b3AtY29sb3I9IiNENUMwNTciLz48c3RvcCBvZmZzZXQ9IjAuNzEzNyIgc3RvcC1jb2xvcj0iI0Q2QzM1OSIvPjxzdG9wIG9mZnNldD0iMC43OTAxIiBzdG9wLWNvbG9yPSIjRDZDMTU5Ii8+PHN0b3Agb2Zmc2V0PSIwLjg4OTMiIHN0b3AtY29sb3I9IiNDQkIzNEUiLz48c3RvcCBvZmZzZXQ9IjAuOTQ2NiIgc3RvcC1jb2xvcj0iI0JEQTE0NCIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjQUU4OTM0Ii8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cGF0aCBkPSJNMTE5NS41MCwxMTQuMDAgTDExODguNzUsMTE4Ljc1IEwxMTg3LjUwLDEyMC4wMCBMMTE4NS43NSwxMjAuMjUgTDExODQuMDAsMTIxLjAwIEwxMTgxLjc1LDEyMS4yNSBMMTE4MS4wMCwxMjEuNzUgTDExNzguMjUsMTIyLjAwIEwxMTc2LjI1LDEyMy4wMCBMMTE3Mi43NSwxMjMuMDAgTDExNjkuNTAsMTIzLjc1IEwxMTY2LjAwLDEyNC4wMCBMMTE2My4wMCwxMjUuNzUgTDExNjIuMDAsMTI2LjAwIEwxMTYxLjI1LDEyNi43NSBMMTE1Ny4wMCwxMjguNzUgTDExNDkuNzUsMTI5LjAwIEwxMTQ5LjUwLDEyOS4yNSBMMTE0NC41MCwxMjkuNTAgTDExNDQuMjUsMTI5Ljc1IEwxMTM1LjUwLDEyOS43NSBMMTEzNC4yNSwxMzAuMjUgTDExMzAuMjUsMTMzLjAwIEwxMTMwLjI1LDEzNC4wMCBMMTEzMS4wMCwxMzYuMjUgTDExMzEuMDAsMTM3Ljc1IEwxMTMyLjAwLDE0MC4wMCBMMTEzMi4wMCwxNDUuNzUgTDExMjYuMDAsMTUyLjAwIEwxMTI1LjUwLDE1Mi4wMCBMMTEyMC43NSwxNTUuNzUgTDExMTkuNTAsMTU2LjAwIEwxMTE3LjUwLDE1NC4wMCBMMTExNy4wMCwxNTMuNzUgTDExMTYuMDAsMTU0LjAwIEwxMTA2Ljc1LDE2MC4wMCBMMTEwMy4yNSwxNjIuNzUgTDEwOTMuNTAsMTY5LjI1IEwxMDkxLjI1LDE3Mi43NSBMMTA5MS4wMCwxNzQuMDAgTDEwOTAuMjUsMTc0Ljc1IEwxMDg3Ljc1LDE4MC4yNSBMMTA3OC4wMCwxODkuNzUgTDEwNzUuMjUsMTkxLjAwIEwxMDc0LjAwLDE5MS4wMCBMMTA3Mi4wMCwxOTIuMDAgTDEwNzEuMDAsMTkyLjAwIEwxMDY1LjAwLDE5NC4wMCBMMTA1NS41MCwxOTkuMDAgTDEwNTMuMjUsMTk5LjI1IEwxMDQ3Ljc1LDIwMS4wMCBMMTAzMy4wMCwxOTkuNTAgTDEwMjcuMDAsMjAzLjc1IEwxMDI2LjAwLDIwNC43NSBMMTAyNC4wMCwyMTEuNzUgTDEwMjMuMjUsMjEyLjc1IEwxMDIyLjI1LDIxMy4yNSBMMTAxNC4yNSwyMjEuMDAgTDEwMTAuNTAsMjIzLjI1IEwxMDA5LjAwLDIyMy43NSBMMTAwNi4yNSwyMjQuMDAgTDEwMDUuMjUsMjI0Ljc1IEwxMDA0LjAwLDIyNy41MCBMMTAwMy4wMCwyMjguNzUgTDEwMDIuNzUsMjI5Ljc1IEw5OTkuMDAsMjM2LjI1IEw5OTguNzUsMjM5LjI1IEw5OTcuMjUsMjQ0Ljc1IEw5OTcuMDAsMjQ3LjAwIEw5OTYuMDAsMjQ4LjUwIEw5OTYuMDAsMjUwLjAwIEw5OTUuMDAsMjUyLjAwIEw5OTQuMDAsMjU2LjAwIEw5OTMuMDAsMjU4LjI1IEw5OTMuMDAsMjU5LjI1IEw5OTIuMDAsMjYwLjc1IEw5OTEuNzUsMjYyLjUwIEw5OTAuNzUsMjY0LjUwIEw5ODguMDAsMjY2LjUwIEw5ODUuNzUsMjY4Ljc1IEw5ODIuMjUsMjc0LjI1IEw5ODIuMjUsMjc2LjAwIEw5ODQuMDAsMjgyLjUwIEw5ODQuMDAsMjg1LjAwIEw5ODUuMDAsMjg4LjI1IEw5ODUuMDAsMjkwLjI1IEw5NzQuMjUsMzAyLjAwIEw5NjUuMjUsMzExLjAwIEw5NjQuMjUsMzExLjAwIEw5NjIuMjUsMzEyLjAwIEw5NTguNzUsMzEyLjI1IEw5NTcuNTAsMzEyLjc1IEw5NTAuMDAsMzE0LjAwIEw5NDIuNTAsMzE5LjAwIEw5MzUuMjUsMzE5LjAwIEw5MzAuNTAsMzIwLjAwIEw5MjEuNzUsMzIwLjUwIEw5MjEuMDAsMzIxLjAwIEw5MjAuMjUsMzIyLjI1IEw5MTkuMDAsMzI1LjUwIEw5MTguMjUsMzI2LjUwIEw5MTcuNzUsMzMwLjUwIEw5MTYuMDAsMzMxLjc1IEw5MTMuNzUsMzMyLjI1IEw5MTIuNTAsMzMzLjAwIEw5MTEuNTAsMzMzLjAwIEw5MTAuMDAsMzM0LjAwIEw5MDcuNzUsMzM0LjAwIEw5MDYuMDAsMzM1LjAwIEw5MDIuMjUsMzM1LjI1IEw5MDAuNzUsMzM2LjAwIEw4OTkuMjUsMzM2LjAwIEw4OTguMjUsMzM2LjUwIEw4OTcuNzUsMzM3LjUwIEw4OTcuNzUsMzM5LjAwIEw4OTcuMDAsMzQxLjI1IEw4OTcuMDAsMzQyLjI1IEw4OTYuMDAsMzQzLjI1IEw4OTMuNzUsMzQzLjUwIEw4OTIuNTAsMzQ0LjAwIEw4OTAuNzUsMzQ0LjAwIEw4ODkuMDAsMzQ0Ljc1IEw4ODUuMDAsMzQ1LjAwIEw4ODMuMDAsMzQ2LjAwIEw4NzkuMjUsMzQ2LjI1IEw4NzcuNzUsMzQ3LjAwIEw4NzYuMDAsMzQ3LjAwIEw4NzIuNTAsMzQ4LjAwIEw4NzAuNzUsMzQ4LjAwIEw4NjkuMjUsMzQ4Ljc1IEw4NjEuNzUsMzQ4Ljc1IEw4NjEuMDAsMzQ5LjUwIEw4NjEuMDAsMzUwLjI1IEw4NjAuMDAsMzUxLjUwIEw4NTguMDAsMzU2LjAwIEw4NTcuMDAsMzU3LjAwIEw4NTUuNzUsMzU3LjAwIEw4NTQuMjUsMzU4LjAwIEw4NTIuNTAsMzU4LjI1IEw4NTEuMjUsMzU5LjAwIEw4NDcuNTAsMzU5LjAwIEw4NDYuMjUsMzU4LjUwIEw4NDUuMDAsMzU4LjUwIEw4NDQuMjUsMzU5LjI1IEw4NDAuMDAsMzY3LjI1IEw4MzguMDAsMzY5LjI1IEw2NDkuMjUsMzY5LjI1IEw2NDkuMDAsMzY5LjUwIEw2NDkuMjUsMzcwLjc1IEw3MzguMDAsNDU5LjI1IEw3MzguMDAsNDYwLjAwIEw3MzYuMDAsNDYyLjI1IEw3MzUuMjUsNDY0LjI1IEw3MzQuNzUsNDY4LjI1IEw3MzQuMjUsNDY5LjUwIEw3MzQuMjUsNDcxLjUwIEw3MzYuMjUsNDc1Ljc1IEw3MzcuMDAsNDc2LjUwIEw3MzcuMjUsNDc4LjAwIEw3MzcuNzUsNDc4LjUwIEw3MzkuMDAsNDgxLjUwIEw3MzkuNzUsNDgyLjI1IEw3NDAuMDAsNDgzLjI1IEw3NDEuMDAsNDg0LjUwIEw3NDEuMDAsNDg1LjAwIEw3NDUuNTAsNDkzLjAwIEw3NDUuMDAsNDk1Ljc1IEw3NDQuMDAsNDk3LjUwIEw3NDQuMDAsNDk5LjAwIEw3NDMuMDAsNTAwLjUwIEw3NDIuNzUsNTAyLjI1IEw3NDEuNzUsNTA1LjAwIEw3NDEuMjUsNTA1LjUwIEw3NDEuMDAsNTA3LjI1IEw3NDAuMDAsNTA5LjAwIEw3NDAuMDAsNTEwLjI1IEw3MzkuMjUsNTEyLjAwIEw3MzkuMjUsNTEzLjI1IEw3NDAuMDAsNTE1Ljc1IEw3NDAuMDAsNTE5LjUwIEw3NDAuNTAsNTIyLjI1IEw3MzQuNTAsNTI4LjAwIEw3MzEuMDAsNTI5Ljc1IEw3MjkuNzUsNTMwLjAwIEw3MjguNTAsNTMxLjAwIEw3MjcuMjUsNTMxLjI1IEw3MTguNTAsNTQwLjAwIEw3MTIuNzUsNTQ0LjAwIEw3MTIuMjUsNTQ0LjAwIEw3MTAuMDAsNTQxLjI1IEw3MDUuMjUsNTMzLjAwIEw3MDIuMjUsNTMyLjAwIEw3MDEuMDAsNTMxLjI1IEw2OTkuMjUsNTMxLjAwIEw2OTYuNzUsNTMzLjUwIEw2OTUuNzUsNTM1LjI1IEw2OTguMjUsNTM3LjI1IEw2OTguMjUsNTM4LjI1IEw2OTYuNzUsNTM5Ljc1IEw2ODcuNzUsNTQ3LjAwIEw2ODUuNzUsNTQ3Ljc1IEw2ODQuMjUsNTQ4Ljc1IEw2ODIuNTAsNTQ5LjAwIEw2ODEuNzUsNTQ5Ljc1IEw2NzkuNzUsNTUwLjI1IEw2NzcuMDAsNTUxLjc1IEw2NzUuNTAsNTUyLjAwIEw2NzUuMDAsNTUyLjUwIEw2NzUuMDAsNTUzLjc1IEw2NzYuMDAsNTU1LjI1IEw2NzYuMDAsNTU2LjI1IEw2NzcuMDAsNTU4LjAwIEw2NzcuMDAsNTU4Ljc1IEw2NzguMDAsNTYwLjc1IEw2NzguNzUsNTYzLjUwIEw2NzguNTAsNTY4Ljc1IEw2NzguMjUsNTY5LjAwIEw2NzguMjUsNTczLjUwIEw2NzguMDAsNTczLjc1IEw2NzguMDAsNTgwLjI1IEw2ODUuNzUsNTg2Ljc1IEw2ODYuNTAsNTg3LjAwIEw2OTAuNTAsNTkwLjc1IEw2OTIuMjUsNTkxLjc1IEw2OTUuNTAsNTk0Ljc1IEw3MDEuNzUsNTk5LjUwIEw3MDUuMjUsNjAyLjc1IEw3MDguNTAsNjA1LjAwIEw3MTAuMjUsNjA2Ljc1IEw3MTQuMDAsNjA5LjUwIEw3MjIuMDAsNjE2LjI1IEw3MjIuMDAsNjE3LjAwIEw3MjMuMDAsNjE4Ljc1IEw3MjQuMDAsNjIyLjI1IEw3MjQuNzUsNjIzLjI1IEw3MjUuMDAsNjI0LjI1IEw3MzAuMDAsNjI5LjUwIEw3MzAuNzUsNjMxLjAwIEw3MzEuMDAsNjMzLjAwIEw3MzEuNzUsNjM0LjUwIEw3MzEuNzUsNjM2LjAwIEw3MzIuMjUsNjM4LjAwIEw3MzEuNzUsNjQ0LjAwIEw3MzEuMDAsNjQ2LjUwIEw3MzEuMDAsNjQ4LjUwIEw3MzAuMjUsNjUxLjI1IEw3MzAuMDAsNjU1LjI1IEw3MjkuMjUsNjU3LjI1IEw3MjkuMDAsNjU5LjI1IEw3MjguMjUsNjYwLjAwIEw3MjUuMjUsNjY1LjI1IEw3MjUuMDAsNjY2LjI1IEw3MjQuMjUsNjY3LjAwIEw3MjMuNTAsNjY4Ljc1IEw3MjIuMjUsNjcwLjUwIEw3MjIuMDAsNjcxLjUwIEw3MjEuMDAsNjcyLjc1IEw3MjAuNzUsNjczLjc1IEw3MjAuMDAsNjc0LjUwIEw3MjAuMDAsNjc1LjAwIEw3MTcuNzUsNjc5LjI1IEw3MTcuMDAsNjgwLjAwIEw3MTYuNzUsNjgxLjAwIEw3MTUuNzUsNjgyLjUwIEw3MTUuNzUsNjg2LjAwIEw3MTUuNTAsNjg2LjI1IEw3MTUuNTAsNzAwLjc1IEw3MTUuMjUsNzAxLjAwIEw3MTUuMjUsNzAzLjI1IEw3MTYuNzUsNzA4LjI1IEw3MTcuMDAsNzExLjAwIEw3MTguMDAsNzEzLjAwIEw3MTguMjUsNzE1Ljc1IEw3MTguNzUsNzE2LjUwIEw3MTkuMDAsNzE4LjAwIEw3MjIuMDAsNzIyLjI1IEw3MjMuNzUsNzIzLjc1IEw3MjUuNzUsNzIzLjc1IEw3MjYuNzUsNzI0LjUwIEw3MjcuNTAsNzI1Ljc1IEw3MjguMDAsNzI3Ljc1IEw3MjkuMDAsNzI5LjI1IEw3MjkuMDAsNzMwLjI1IEw3MzAuMDAsNzMxLjc1IEw3MzAuMDAsNzMyLjUwIEw3MjguNTAsNzMzLjc1IEw3MjcuMjUsNzM0LjAwIEw3MjYuMjUsNzM1LjAwIEw3MjUuNTAsNzM1LjAwIEw3MjMuNzUsNzM2LjI1IEw3MjMuMjUsNzM3LjUwIEw3MjMuMDAsNzQwLjAwIEw3MjIuMDAsNzQyLjc1IEw3MjIuMDAsNzQ0LjUwIEw3MjEuMjUsNzQ1LjUwIEw3MjAuNzUsNzQ3LjAwIEw3MTguMjUsNzUxLjAwIEw3MTcuNzUsNzUyLjUwIEw3MTEuMDAsNzYwLjAwIEw3MTAuMDAsNzc2LjAwIEw3MDkuMjUsNzc3LjAwIEw3MDguMDAsNzgwLjUwIEw3MDcuMjUsNzgxLjUwIEw3MDcuMDAsNzgzLjI1IEw3MDYuMDAsNzg0LjUwIEw3MDQuMDAsNzkxLjUwIEw3MDMuMDAsNzkzLjc1IEw3MDMuMDAsNzk1LjI1IEw3MDIuMDAsNzk2LjI1IEw2OTkuMDAsNzk2LjAwIEw2OTUuMjUsNzk4LjAwIEw2OTQuMjUsNzk5LjAwIEw2OTMuMjUsNzk5LjI1IEw2ODguNTAsODAzLjUwIEw2ODcuMDAsODA1LjUwIEw2ODcuMDAsODA2LjI1IEw2ODYuMDAsODA4LjI1IEw2ODYuMDAsODEwLjUwIEw2ODcuMDAsODEzLjI1IEw2ODkuNzUsODE2LjI1IEw2OTUuNzUsODE5Ljc1IEw2OTkuMjUsODE4Ljc1IEw3MDAuNTAsODE4Ljc1IEw3MDEuNzUsODE4LjAwIEw3MDUuNTAsODE3Ljc1IEw3MDcuNTAsODE2Ljc1IEw3MTMuNTAsODE2LjUwIEw3MTQuNTAsODE2LjAwIEw3MTYuMDAsODE2LjAwIEw3MTYuMjUsODE1Ljc1IEw3MjAuMjUsODE1Ljc1IEw3MjIuNTAsODE2LjUwIEw3MjUuMjUsODE2Ljc1IEw3MjcuMDAsODE3Ljc1IEw3MjguMDAsODE3Ljc1IEw3MzAuMjUsODE5LjAwIEw3MzEuMjUsODIwLjAwIEw3MzEuNzUsODIwLjAwIEw3MzMuNTAsODE4LjAwIEw3MzQuMjUsODE3Ljc1IEw3MzUuMjUsODE2Ljc1IEw3MzcuMDAsODE2LjUwIEw3MzguNTAsODE1Ljc1IEw3NDEuMjUsODE1Ljc1IEw3NDMuMDAsODE2LjUwIEw3NDYuMjUsODE3LjAwIEw3NDcuMjUsODE3Ljc1IEw3NDguMDAsODE3Ljc1IEw3NDkuNTAsODE4Ljc1IEw3NTEuMDAsODE5LjAwIEw3NTEuNTAsODE5LjUwIEw3NTMuMDAsODE5Ljc1IEw3NTQuMDAsODIwLjUwIEw3NTYuMDAsODIwLjc1IEw3NTcuMjUsODIxLjc1IEw3NTguNzUsODIxLjc1IEw3NjAuNzUsODIyLjc1IEw3NjEuNzUsODIyLjc1IEw3NjIuNTAsODIzLjI1IEw3NjUuMjUsODIzLjc1IEw3NjcuNTAsODI0Ljc1IEw3NjkuMjUsODI0Ljc1IEw3NzEuMjUsODI1Ljc1IEw3NzQuMDAsODI2LjAwIEw3NzUuMjUsODI2Ljc1IEw3NzYuNzUsODI2Ljc1IEw3NzguNTAsODI3LjUwIEw3ODEuMjUsODI3Ljc1IEw3ODMuNTAsODI4Ljc1IEw3ODcuMDAsODI5LjAwIEw3ODguMjUsODI5Ljc1IEw3ODkuMDAsODI5Ljc1IEw3OTIuMDAsODMxLjAwIEw3OTUuNTAsODMzLjAwIEw3OTguMjUsODM1LjUwIEw3OTkuNzUsODM3Ljc1IEw4MDAuMDAsODM4LjUwIEw4MDAuMDAsODQyLjUwIEw3OTkuNzUsODQzLjI1IEw3OTcuMDAsODQ3LjUwIEw3OTIuMjUsODUyLjAwIEw3OTEuNTAsODUyLjAwIEw3OTAuMjUsODUzLjAwIEw3ODkuNTAsODUzLjAwIEw3ODguMDAsODUzLjc1IEw3ODQuMjUsODU0LjAwIEw3ODMuNTAsODU0LjUwIEw3ODMuNTAsODU1LjUwIEw3ODUuNTAsODU3LjUwIEw3ODcuNTAsODU3Ljc1IEw3ODkuMjUsODU4LjUwIEw3OTEuNzUsODU5LjAwIEw3OTQuNzUsODYxLjAwIEw3OTkuNzUsODY1LjUwIEw4MDQuMDAsODY3Ljc1IEw4MDUuNTAsODY3Ljc1IEw4MDYuMjUsODY4LjUwIEw4MDYuNzUsODY5Ljc1IEw4MDYuNTAsODgwLjI1IEw4MTEuMDAsODg2LjAwIEw4MTEuMjUsODg2Ljc1IEw4MTEuMDAsODkyLjI1IEw4MjEuMjUsOTAwLjI1IEw4MjUuNTAsOTA3Ljc1IEw4MjYuMDAsOTA5LjI1IEw4MjYuNzUsOTEwLjAwIEw4MjcuMjUsOTExLjUwIEw4MjguMDAsOTEyLjI1IEw4MjguMDAsOTEyLjc1IEw4MjkuNzUsOTE1LjUwIEw4MzAuMDAsOTE2LjUwIEw4MzAuNzUsOTE3LjI1IEw4MzEuMDAsOTE4LjI1IEw4MzIuNTAsOTE5Ljc1IEw4MzQuMjUsOTE5Ljc1IEw4MzYuMjUsOTIwLjI1IEw4MzcuMDAsOTIwLjc1IEw4NDAuMjUsOTIxLjAwIEw4NDUuNzUsOTE3LjI1IEw4NDcuMjUsOTE2Ljc1IEw4NDguMDAsOTE2LjAwIEw4NDkuMjUsOTE1Ljc1IEw4NTAuNTAsOTE0Ljc1IEw4NTIuNzUsOTEzLjc1IEw4NTYuMjUsOTEyLjc1IEw4NTcuNzUsOTExLjc1IEw4NjAuMDAsOTExLjUwIEw4NjEuMjUsOTEwLjc1IEw4NjMuNzUsOTEwLjUwIEw4NjUuNTAsOTA5Ljc1IEw4NjcuNTAsOTA5Ljc1IEw4NjguMjUsOTA5LjI1IEw4NjkuNzUsOTA5LjAwIEw4NzguMjUsOTA4Ljc1IEw4ODEuMDAsOTA4LjAwIEw4ODUuMjUsOTA4LjAwIEw4ODUuNTAsOTA3Ljc1IEw5MDEuNzUsOTA3Ljc1IEw5MDYuMDAsOTEwLjAwIEw5MDkuNzUsOTEzLjAwIEw5MTYuMjUsOTE5Ljc1IEw5MjcuNzUsOTM0Ljc1IEw5MjguMDAsOTM1LjUwIEw5MjkuMjUsOTM2Ljc1IEw5MzcuNzUsOTQ4Ljc1IEw5NDQuNzUsOTU1LjI1IEw5NDYuNzUsOTU2Ljc1IEw5NDcuMjUsOTU2Ljc1IEw5NDguMjUsOTU3Ljc1IEw5NDkuMjUsOTU4LjAwIEw5NTIuMjUsOTU5Ljc1IEwxMTA0LjI1LDExMTEuNTAgTDExMTAuMjUsMTExOC41MCBMMTExMS4yNSwxMTIwLjI1IEwxMTEyLjUwLDExMjAuMjUgTDExMTMuMDAsMTEyMC43NSBMMTExNC4wMCwxMTIwLjc1IEwxMTE0LjUwLDExMjAuMDAgTDExMTQuMjUsMTExOS43NSBMMTExNC4yNSwxMTE0LjUwIEwxMTE1Ljc1LDExMDkuMDAgTDExMTUuNzUsMTEwOC4wMCBMMTExNi43NSwxMTA2LjI1IEwxMTE2Ljc1LDExMDUuMDAgTDExMTcuNzUsMTEwMy4wMCBMMTExNy43NSwxMTAyLjAwIEwxMTE4Ljc1LDEwOTkuNTAgTDExMTguNzUsMTA5OC41MCBMMTExOS41MCwxMDk3LjI1IEwxMTE5Ljc1LDEwOTUuMDAgTDExMjAuNzUsMTA5My41MCBMMTEyMS4wMCwxMDkxLjI1IEwxMTIxLjc1LDEwOTAuMDAgTDExMjEuNzUsMTA4OS4wMCBMMTEyMi43NSwxMDg2LjUwIEwxMTIyLjc1LDEwODUuNTAgTDExMjMuNzUsMTA4My41MCBMMTEyNC4wMCwxMDgxLjUwIEwxMTI0Ljc1LDEwODAuNTAgTDExMjUuMDAsMTA3OC41MCBMMTEyNi41MCwxMDc0LjUwIEwxMTI2Ljc1LDEwNzIuNTAgTDExMjcuNzUsMTA3MC41MCBMMTEyOC4wMCwxMDY4LjUwIEwxMTI4Ljc1LDEwNjcuNTAgTDExMjkuMDAsMTA2NS41MCBMMTEzMC41MCwxMDYxLjUwIEwxMTMwLjc1LDEwNTkuNzUgTDExMzguNTAsMTA1MC4yNSBMMTE0MS43NSwxMDQ1LjI1IEwxMTQyLjc1LDEwNDQuMjUgTDExNDIuNzUsMTA0My43NSBMMTE0Ny43NSwxMDM2LjI1IEwxMTUwLjAwLDEwMzEuMjUgTDExNTAuNzUsMTAzMC41MCBMMTE1MC43NSwxMDI5LjUwIEwxMTUxLjc1LDEwMjguMDAgTDExNTIuNzUsMTAyNC41MCBMMTE1My41MCwxMDIzLjUwIEwxMTU1LjI1LDEwMTkuNTAgTDExNTcuNTAsMTAxOC4wMCBMMTE1OS4wMCwxMDE3Ljc1IEwxMTYwLjUwLDEwMTYuNzUgTDExNjIuMjUsMTAxNi4yNSBMMTE2Mi43NSwxMDE1LjUwIEwxMTYzLjI1LDEwMDkuNTAgTDExNjMuNzUsMTAwNy41MCBMMTE2My43NSwxMDA0Ljc1IEwxMTY0LjUwLDEwMDEuNTAgTDExNjQuNzUsOTk1LjI1IEwxMTY1Ljc1LDk5Mi43NSBMMTE2NS43NSw5OTAuMDAgTDExNjYuNzUsOTg2Ljc1IEwxMTY2Ljc1LDk4NS4wMCBMMTE2Ny41MCw5ODIuMDAgTDExNjcuNzUsOTc5LjAwIEwxMTY4LjUwLDk3Ny41MCBMMTE2OC43NSw5NzYuMDAgTDExNjkuNTAsOTc1LjAwIEwxMTY5Ljc1LDk3My43NSBMMTE3MC43NSw5NzIuMDAgTDExNzEuNzUsOTY4Ljc1IEwxMTcyLjc1LDk2Ny4yNSBMMTE3Mi43NSw5NjYuMjUgTDExNzMuNzUsOTY0Ljc1IEwxMTc0LjAwLDk2My4yNSBMMTE3Ni43NSw5NTcuMjUgTDExNzYuNzUsOTQ4LjUwIEwxMTc3LjI1LDk0Ny41MCBMMTE4Ni43NSw5MzcuNTAgTDExOTcuNzUsOTI3LjAwIEwxMTk5LjUwLDkyNi41MCBMMTIwMi4wMCw5MjYuNTAgTDEyMDMuMDAsOTI2LjAwIEwxMjA0LjUwLDkyNi4wMCBMMTIwNC43NSw5MjUuNzUgTDEyMTAuMDAsOTI1LjUwIEwxMjEyLjc1LDkyNC43NSBMMTIxNS4yNSw5MjQuNzUgTDEyMTguMDAsOTI0LjAwIEwxMjI4Ljc1LDkxNC43NSBMMTIzMC4wMCw5MTMuMjUgTDEyMzAuNzUsOTExLjAwIEwxMjMwLjc1LDkwOS43NSBMMTIzMS43NSw5MDYuMjUgTDEyMzEuNzUsOTA1LjI1IEwxMjMyLjUwLDkwMy41MCBMMTIzMi43NSw5MDAuMjUgTDEyMzMuNzUsODk4LjI1IEwxMjM0LjAwLDg5NS41MCBMMTIzNC43NSw4OTQuMDAgTDEyMzQuNzUsODkyLjc1IEwxMjM1Ljc1LDg4OS41MCBMMTIzNS43NSw4ODguNTAgTDEyMzYuNzUsODg2LjAwIEwxMjM2Ljc1LDg4NC4wMCBMMTIzNy43NSw4ODIuMDAgTDEyMzcuNzUsODgwLjUwIEwxMjM4LjUwLDg3OC4yNSBMMTIzOC43NSw4NjQuNTAgTDEyMzkuMDAsODY0LjI1IEwxMjM5LjAwLDg1OS41MCBMMTIzOS4yNSw4NTkuMjUgTDEyMzkuMjUsODU0LjUwIEwxMjM5LjUwLDg1NC4yNSBMMTIzOS41MCw4NDMuMjUgTDEyMzkuNzUsODQzLjAwIEwxMjQwLjAwLDgzMS41MCBMMTI0MC43NSw4MzAuMDAgTDEyNDAuNzUsODI5LjAwIEwxMjQxLjc1LDgyNy4yNSBMMTI0Mi43NSw4MjMuNTAgTDEyNDMuNTAsODIyLjI1IEwxMjQzLjc1LDgyMC41MCBMMTI0NC43NSw4MTguNzUgTDEyNDQuNzUsODE4LjAwIEwxMjQ1Ljc1LDgxNi41MCBMMTI0Ni43NSw4MTMuNTAgTDEyNDcuNzUsODEyLjAwIEwxMjQ3Ljc1LDgxMS4yNSBMMTI0OC43NSw4MTAuMDAgTDEyNDguNzUsODA5LjI1IEwxMjUyLjAwLDgwMy4yNSBMMTI1Mi43NSw4MDIuNzUgTDEyNTQuMDAsODAyLjc1IEwxMjU0Ljc1LDgwMi4wMCBMMTI1Ni4wMCw4MDEuNzUgTDEyNjAuNzUsNzk5LjAwIEwxMjYyLjAwLDc5OC43NSBMMTI2Ni41MCw3OTYuMDAgTDEyNzAuNTAsNzk1Ljc1IEwxMjcyLjAwLDc5NS4wMCBMMTI3Ny4yNSw3OTQuNzUgTDEyODAuNTAsNzkzLjc1IEwxMjkwLjI1LDc4Ni4wMCBMMTI5NC4wMCw3ODQuNzUgTDEyOTUuMjUsNzg0Ljc1IEwxMjk2LjI1LDc4NC4wMCBMMTI5Ny4yNSw3ODMuNzUgTDEyOTguNTAsNzgyLjI1IEwxMjk5LjI1LDc4Mi4wMCBMMTQzNC4wMCw3ODIuMDAgTDE0MzQuNTAsNzgxLjUwIEwxNDM0LjUwLDM3MS4wMCBMMTQzNC43NSwzNzAuNTAgTDE0MzQuMjUsMzcwLjAwIEwxNDMyLjc1LDM3MS4wMCBMMTQzMS43NSwzNzMuMDAgTDE0MzAuMDAsMzc1LjI1IEwxNDMwLjAwLDM3NS43NSBMMTQyOS4wMCwzNzcuMDAgTDE0MjguNTAsMzc4LjI1IEwxNDI2Ljc1LDM4MC41MCBMMTQyNS43NSwzODIuNTAgTDE0MjQuNzUsMzgzLjUwIEwxNDI0Ljc1LDM4NC4wMCBMMTQyMi43NSwzODYuNzUgTDE0MjIuNzUsMzg3LjI1IEwxNDIxLjAwLDM4OS41MCBMMTQxOC41MCwzOTMuNzUgTDE0MTguMDAsMzk0LjAwIEwxNDE3Ljc1LDM5NS4wMCBMMTQxNi41MCwzOTYuNTAgTDE0MTIuNTAsNDAzLjI1IEwxNDEyLjAwLDQwMy41MCBMMTQxMS41MCw0MDQuNzUgTDE0MTAuNzUsNDA1LjUwIEwxNDEwLjc1LDQwNi4wMCBMMTQwOS43NSw0MDcuMDAgTDE0MDkuMjUsNDA4LjI1IEwxNDA4LjAwLDQwOS43NSBMMTQwOC4wMCw0MTAuMjUgTDE0MDcuMDAsNDExLjI1IEwxNDA2Ljc1LDQxMi4yNSBMMTQwNS43NSw0MTMuMjUgTDE0MDUuNTAsNDE0LjI1IEwxNDA1LjAwLDQxNC41MCBMMTQwMy41MCw0MTcuMjUgTDE0MDAuMDAsNDIyLjI1IEwxMzk5Ljc1LDQyMy4yNSBMMTM5Ny43NSw0MjUuNzUgTDEzOTcuNzUsNDI2LjI1IEwxMzk2LjAwLDQyOC41MCBMMTM5NS43NSw0MjkuNTAgTDEzOTQuNzUsNDMwLjUwIEwxMzk0Ljc1LDQzMS4wMCBMMTM4OS4wMCw0MzkuNTAgTDEzODguNzUsNDQwLjUwIEwxMzg2Ljc1LDQ0My4wMCBMMTM4NS43NSw0NDUuMDAgTDEzODQuMDAsNDQ3LjI1IEwxMzgzLjc1LDQ0OC4yNSBMMTM4Mi43NSw0NDkuMjUgTDEzODAuNzUsNDUyLjUwIEwxMzgwLjc1LDQ1My4wMCBMMTM3OS43NSw0NTQuMDAgTDEzNzcuNzUsNDU3LjUwIEwxMzc3LjAwLDQ1OC4yNSBMMTM3Ni43NSw0NTkuMjUgTDEzNzUuNzUsNDYwLjI1IEwxMzc0Ljc1LDQ2MS43NSBMMTM3NC43NSw0NjIuMjUgTDEzNzIuMDAsNDY2LjAwIEwxMzcxLjUwLDQ2Ny4yNSBMMTM2NS4wMCw0NzcuMDAgTDEzNjQuNTAsNDc4LjI1IEwxMzYyLjc1LDQ4MC4wMCBMMTM2Mi4wMCw0NzkuMDAgTDEzNjEuNzUsNDc1LjUwIEwxMzYwLjc1LDQ3My41MCBMMTM2MC41MCw0NzAuMDAgTDEzNTcuNTAsNDYzLjc1IEwxMzU1Ljc1LDQ2MS4wMCBMMTM1NC43NSw0NTguNTAgTDEzNTMuNzUsNDU3LjI1IEwxMzUzLjc1LDQ1Ni41MCBMMTM1Mi43NSw0NTUuMjUgTDEzNTEuNzUsNDUxLjc1IEwxMzUxLjAwLDQ1MC4yNSBMMTM1MC43NSw0NDguNTAgTDEzNDkuNzUsNDQ2Ljc1IEwxMzQ5Ljc1LDQ0NS43NSBMMTM0OC43NSw0NDMuNzUgTDEzNDcuNzUsNDM5Ljc1IEwxMzQ2Ljc1LDQzNy43NSBMMTM0Ni43NSw0MzUuNzUgTDEzNDUuNzUsNDMzLjUwIEwxMzQ1LjUwLDQyOS43NSBMMTM0NC43NSw0MjguMDAgTDEzNDQuNzUsNDI2LjUwIEwxMzQ0LjUwLDQyNi4yNSBMMTM0NC43NSw0MTguNTAgTDEzNDUuMDAsNDE4LjI1IEwxMzQ1LjAwLDQxNi4yNSBMMTM0NS4yNSw0MTYuMDAgTDEzNDUuMDAsNDE1Ljc1IEwxMzQ1LjI1LDQxNS41MCBMMTM0NS41MCw0MTAuMjUgTDEzNDUuNzUsNDEwLjAwIEwxMzQ1Ljc1LDQwMy41MCBMMTM0Ni43NSwzOTcuNzUgTDEzNDcuMDAsMzg4LjAwIEwxMzQ3Ljc1LDM4My4yNSBMMTM0OC4wMCwzNzUuNTAgTDEzNDguMjUsMzc1LjI1IEwxMzQ4LjUwLDM2OS41MCBMMTM0OC43NSwzNjkuMjUgTDEzNDguNzUsMzY0Ljc1IEwxMzQ5LjAwLDM2My41MCBMMTM0OS43NSwzNjIuMjUgTDEzNDkuNzUsMzYxLjI1IEwxMzUwLjc1LDM1OS41MCBMMTM1MS4wMCwzNTguMDAgTDEzNTIuMjUsMzU1LjI1IEwxMzUyLjc1LDM1My4wMCBMMTM1My43NSwzNTEuMjUgTDEzNTQuMDAsMzQ5LjUwIEwxMzYzLjc1LDMzOC4wMCBMMTM2Ny4yNSwzMzUuMDAgTDEzNjguMDAsMzM0LjAwIEwxMzcxLjI1LDMzMS4yNSBMMTM3Mi4yNSwzMzAuNzUgTDEzNzcuNzUsMzI1LjUwIEwxMzc4Ljc1LDMyMi43NSBMMTM3OS43NSwzMjEuMjUgTDEzNzkuNzUsMzIwLjUwIEwxMzgwLjc1LDMxOS4yNSBMMTM4MS4yNSwzMTcuMjUgTDEzNzUuMjUsMzEwLjAwIEwxMzc0Ljc1LDMxMC4wMCBMMTM3NC4yNSwzMDkuNTAgTDEzNzAuNzUsMzA4LjAwIEwxMzcwLjAwLDMwNy4yNSBMMTM2Ni41MCwzMDUuNzUgTDEzNjMuNzUsMzA0LjAwIEwxMzYzLjI1LDMwNC4wMCBMMTM2Mi4wMCwzMDMuMDAgTDEzNjEuNTAsMzAzLjAwIEwxMzYwLjc1LDMwMi4yNSBMMTM1OC4yNSwzMDEuMDAgTDEzNTcuMjUsMzAwLjAwIEwxMzU2LjUwLDMwMC4wMCBMMTM1NS41MCwyOTkuMDAgTDEzNDguNTAsMjk1LjAwIEwxMzM1Ljc1LDI4NS4wMCBMMTMzNC43NSwyODQuMDAgTDEzMzQuNzUsMjgzLjUwIEwxMzMzLjc1LDI4Mi4yNSBMMTMzMi43NSwyNzkuNzUgTDEzMzEuNzUsMjc4LjI1IEwxMzMxLjc1LDI3Ny41MCBMMTMzMC43NSwyNzYuMjUgTDEzMzAuNTAsMjc0LjAwIEwxMzI5Ljc1LDI3Mi41MCBMMTMyOC43NSwyNjcuNzUgTDEzMjcuNzUsMjY1LjUwIEwxMzI3Ljc1LDI2My4wMCBMMTMyOS43NSwyNTkuNzUgTDEzMjkuNzUsMjU4LjAwIEwxMzI3Ljc1LDI1NS4yNSBMMTMyNy4yNSwyNTUuMDAgTDEzMjUuMDAsMjU2LjI1IEwxMzI0LjAwLDI1Ni4wMCBMMTMyMy43NSwyNTUuMjUgTDEzMjMuNzUsMjUxLjI1IEwxMzIyLjc1LDI0OC43NSBMMTMyMi41MCwyNDUuMDAgTDEzMjAuNTAsMjQwLjc1IEwxMzIwLjc1LDIzOS43NSBMMTMyMy43NSwyMzUuNTAgTDEzMjMuNzUsMjI5LjAwIEwxMzI0LjI1LDIyNi4wMCBMMTMyNC4wMCwyMjUuNzUgTDEzMjQuMDAsMjIyLjI1IEwxMzIzLjc1LDIyMi4wMCBMMTMyMy43NSwyMTYuMjUgTDEzMjMuMjUsMjE1LjAwIEwxMzIzLjI1LDIxMy41MCBMMTMyMi43NSwyMTIuNTAgTDEzMjIuNTAsMjEwLjI1IEwxMzIxLjc1LDIwOC43NSBMMTMyMC41MCwyMDMuNzUgTDEzMTkuNzUsMjAyLjUwIEwxMzE5Ljc1LDIwMS4wMCBMMTMxOC43NSwxOTkuMDAgTDEzMTguNzUsMTk4LjAwIEwxMzE3Ljc1LDE5NC43NSBMMTMxNS43NSwxOTIuMDAgTDEzMTUuNzUsMTkxLjUwIEwxMzE0Ljc1LDE5MC41MCBMMTMxMi41MCwxODYuNTAgTDEzMDkuMDAsMTgxLjUwIEwxMzA4LjUwLDE4MC4yNSBMMTMwMi43NSwxNzMuMjUgTDEzMDAuNzUsMTcxLjI1IEwxMzAwLjUwLDE3MC41MCBMMTI5OC41MCwxNjguMDAgTDEyODcuMjUsMTU3LjUwIEwxMjgyLjI1LDE1NS4wMCBMMTI3OS4yNSwxNTQuMDAgTDEyNzguMjUsMTUzLjI1IEwxMjc2Ljc1LDE1My4wMCBMMTI3MC43NSwxNDkuNzUgTDEyNzAuMDAsMTQ5LjAwIEwxMjY5LjUwLDE0OS4wMCBMMTI2Ni4yNSwxNDcuMDAgTDEyNjMuNTAsMTQ1Ljc1IEwxMjU4LjI1LDE0Mi4wMCBMMTI0OC41MCwxMzQuMjUgTDEyNDguMDAsMTM0LjUwIEwxMjQ3Ljc1LDEzNS41MCBMMTI0NC4wMCwxNDEuMDAgTDEyMzYuNTAsMTQ3LjAwIEwxMjM0LjI1LDE0OC4wMCBMMTIzMS41MCwxNDguMDAgTDEyMjcuMDAsMTQ5LjAwIEwxMjIwLjc1LDE0OC43NSBMMTIxOC41MCwxNDcuNTAgTDEyMTMuNTAsMTQzLjAwIEwxMjEwLjAwLDE0Mi4wMCBMMTIwNy4yNSwxNDIuMDAgTDEyMDQuNTAsMTQxLjAwIEwxMTk3LjAwLDEzMi4yNSBMMTE5Ni43NSwxMjkuNTAgTDExOTYuMDAsMTI3LjI1IEwxMTk2LjAwLDEyNS4yNSBMMTE5Ni41MCwxMjMuMDAgTDExOTYuMjUsMTIyLjc1IEwxMTk2LjI1LDEyMC4wMCBMMTE5Ni41MCwxMTkuNzUgTDExOTYuMDAsMTE4LjI1IEwxMTk2LjAwLDExNC41MCBaIiBmaWxsPSJ1cmwoI2ctbWFwYSkiIGZpbGwtb3BhY2l0eT0iMC41IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPHBhdGggZD0iTTY1MC4yNSwzNzAuMDAgTDY1MC4wMCwzNzAuNTAgTDczOC41MCw0NTguNzUgTDc0MC4yNSw0NjEuMjUgTDg5MS4yNSw2MTIuMDAgTDg5MS43NSw2MTIuMDAgTDg5MS43NSwzNzAuMDAgTDgzOS43NSwzNjkuNTAgTDgzOC41MCwzNzAuMDAgWiIgZmlsbD0idXJsKCNnMCkiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8cGF0aCBkPSJNMTMyMS4wMCwzNjkuNzUgTDk1MS41MCwzNjkuNzUgTDk1MS4wMCwzNzAuMjUgTDk1MS4wMCw5NTguMDAgTDk1My4wMCw5NTkuNTAgTDExMTMuMjUsMTEyMC4wMCBMMTExMy43NSwxMTE5LjI1IEwxMTE0LjAwLDExMTIuNTAgTDExMTMuNzUsNjEzLjI1IEwxMTE0LjI1LDYxMi43NSBMMTE2NC43NSw2MTIuNTAgTDEyODEuNzUsNDMyLjI1IEwxMzIxLjAwLDM3MS4wMCBaIiBmaWxsPSJ1cmwoI2cxKSIgZmlsbC1ydWxlPSJldmVub2RkIi8+CjxwYXRoIGQ9Ik0xNDMzLjUwLDM3MS4yNSBMMTM2NC4wMCw0ODAuMjUgTDEzNjIuMjUsNDgyLjAwIEwxMjMwLjAwLDY4OS4yNSBMMTIxOC4wMCw3MDcuMjUgTDExODguNzUsNzUzLjc1IEwxMTcxLjAwLDc4MS4wMCBMMTE3MS4yNSw3ODEuNzUgTDE0MzMuNzUsNzgxLjI1IFoiIGZpbGw9InVybCgjZzIpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==" alt=""></div>
+        <div>
+          <strong>theprocess.ts</strong>
+          <p>Programación y entrenamiento CrossFit<br>Train hard · enjoy the process<br>thefitprocess.com</p>
+        </div>
+      </div>
+      <div class="columnas" aria-hidden="true"><span>VOZ</span><span>MENTALIDAD<br>Y DISCIPLINA</span><span>PROGRAMA</span></div>
+      <div class="cuadricula" id="cuadricula"></div>
+    </aside>
+
+    <article class="detalle" id="detalle" aria-live="polite"></article>
+  </div>
+
+  <section class="seccion" aria-labelledby="titulo-historias">
+    <h2 id="titulo-historias">Historias</h2>
+    <div class="sec-acciones">
+      <p id="nota-historias"></p>
+      <button class="accion principal" id="aprobar-historias" type="button" hidden>Aprobar las que faltan</button>
+    </div>
+    <p class="mensaje" id="msg-historias" aria-live="polite"></p>
+    <div class="historias" id="historias" aria-label="Historias de la semana"></div>
+    <div class="historia-detalle" id="historia-detalle" aria-live="polite"></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Qué necesito de ti</h2>
+    <p>Con esto el agente pasa de borradores a publicar solo. Lo de prioridad alta bloquea la primera semana.</p>
+    <div class="lista-pend" id="pendientes"></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Temas calientes en CrossFit</h2>
+    <p id="nota-temas"></p>
+    <div class="temas" id="temas"></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Estudios en reserva</h2>
+    <p>Estudios recientes para los tips de mentalidad y disciplina (martes y viernes). Cada cifra se verifica en el resumen original antes de publicarse.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Estudio</th><th>Dato clave</th><th>Uso</th></tr></thead>
+      <tbody id="estudios"></tbody>
+    </table></div>
+  </section>
+
+  <section class="seccion">
+    <h2>Cómo trabaja el agente cada semana</h2>
+    <ol class="ciclo">
+      <li><strong>Investiga</strong><span>Domingo: temas más comentados de CrossFit y estudios nuevos.</span></li>
+      <li><strong>Escribe</strong><span>6 posts con captions y guiones, y las historias del WOD gratis desde tu hoja.</span></li>
+      <li><strong>Diseña</strong><span>Plantillas negro y oro para los posts; Higgsfield para fotos y video.</span></li>
+      <li class="tu"><strong>Tú apruebas</strong><span>En esta página: aprobar o pedir cambios. Nada más.</span></li>
+      <li><strong>Publica</strong><span>Programa en Metricool lo aprobado, a la mejor hora de tu audiencia.</span></li>
+    </ol>
+  </section>
+
+  <section class="seccion">
+    <h2>Presupuesto Higgsfield</h2>
+    <p>Saldo actual: 1.000 créditos (plan Plus). Costos cotizados hoy; el agente nunca pasa del tope semanal sin preguntarte.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Pieza</th><th>Modelo</th><th>Por semana</th><th>Créditos</th></tr></thead>
+      <tbody>
+        <tr><td>Fondos y fotos de posts</td><td>GPT Image 2.6 · 2K</td><td>4 imágenes</td><td>7</td></tr>
+        <tr><td>Reel de opinión (2 clips de 10 s)</td><td>MAGI-2 · 1080p</td><td>1 reel</td><td>50</td></tr>
+        <tr><td>Reel de campaña (2 clips de 10 s)</td><td>MAGI-2 · 1080p</td><td>1 reel</td><td>50</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total semanal estimado</td><td></td><td></td><td>≈ 107</td></tr></tfoot>
+    </table></div>
+    <p>Un clip de 10 s en Seedance 2.5 (720p) cuesta 70 créditos: lo reservamos para los reels de campaña que más rindan.</p>
+  </section>
+</div>
+
+<script id="datos" type="application/json">{"semana":"2026-S52","rango":"Lunes 21 – sábado 26 dic 2026","estado":"borradores para revisar; lo aprobado se programa en Metricool (marca The Process)","posts":[{"slot":1,"fecha":"2026-12-21T06:30:00","pilar":"programa","tono":"negro","formato":"post","tema":"WOD del lunes","pendiente":"Ejemplo: la hoja no tiene WOD para el lunes 21 dic (el WOD gratis arranca el 1 ene). Escríbelo en la hoja o apruébalo así.","caption":"Semana de fiestas, pero el proceso no se pausa. 🎄\n\nFUERZA · Deadlift 5×3 @ 75–80 %\nMETCON · 3 rondas por tiempo\n15 Kettlebell Swings (24/16 kg)\n12 Box Jumps (24/20 in)\n9 Push Presses (95/65 lb)\n400 m Run\n\nEstímulo: entre 12 y 15 minutos a ritmo constante. Si pasas de 18, baja la carga.\n\n¿En cuánto lo terminas? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.","hashtags":["#crossfit","#wod","#crossfitcolombia","#programacioncrossfit","#deadlift","#theprocess"],"imagenes":["2026-S52/1-1.jpg"]},{"slot":2,"fecha":"2026-12-22T12:15:00","pilar":"mentalidad","tono":"oro","formato":"carrusel","tema":"Recuperación y nutrición en fiestas: no pares, ajusta","caption":"Diciembre no tiene que borrar tu año. 🎄\n\nLa clave no es entrenar igual que siempre, sino no soltar el hábito:\n\n▪︎ Entrena menos, pero no cero: 2–3 sesiones cortas\n▪︎ Proteína primero y disfruta la cena sin culpa\n▪︎ Cuida tu hora de levantarte y tómate tu agua\n\nEl 2 de enero tu cuerpo te lo va a agradecer.\n\nGuarda este carrusel y compártelo con tu compañero de WOD 👇\n\nContenido educativo: si tienes una condición médica, consulta a tu médico.","hashtags":["#mentalidad","#disciplina","#habitos","#crossfit","#navidad","#theprocess"],"imagenes":["2026-S52/2-1.jpg","2026-S52/2-2.jpg","2026-S52/2-3.jpg","2026-S52/2-4.jpg","2026-S52/2-5.jpg"]},{"slot":3,"fecha":"2026-12-23T19:00:00","pilar":"voz","tono":"negro","formato":"reel","tema":"Tema caliente: campeonatos nacionales y clasificación presencial por equipos en 2027","fuentes":["https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/","https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"],"pendiente":"Elige postura (A, B o C) y cómo apareces. Ojo: quedan 146 créditos en Higgsfield y el avatar Intone 720p cuesta 196, así que este reel tendría que ser voz en off sobre video IA (≈50 créditos) o un video tuyo grabado con el celular, salvo que recargues créditos. Música propuesta: un tema en tendencia de fondo a volumen bajo.","guion":{"duracion":"≈25 s","gancho":"En 2027 CrossFit va a licenciar campeonatos nacionales en cada país. ¿Le sirve a Colombia?","contexto":"Los equipos ya no clasifican online: solo en competencias presenciales. Y cada país podrá tener su propio campeonato nacional independiente.","posturas":{"A":"Oportunidad: por fin un camino real para el atleta colombiano y latino, sin depender de viajar a EE. UU.","B":"Barrera: clasificar presencial cuesta viajes y plata; menos gente va a poder competir en equipo.","C":"Depende de nosotros: si los boxes de Colombia se organizan, el nacional puede ser grande."},"cierre":"En The Process te programamos con un propósito.","produccion":"Avatar Intone con una foto de fotos-dueno.json (fondo negro/oro) y la voz real del dueño, o voz en off. Subtítulos Anton dorados abajo. Música en tendencia vía Metricool (audioVolume 15, videoVolume 100)."},"caption":"En 2027 cambia el camino a los Games: los equipos clasifican solo en competencias presenciales y CrossFit va a licenciar campeonatos nacionales independientes en cada país.\n\n¿Oportunidad para Colombia o una barrera más para competir?\n\nMi opinión, en el video. 👇\n\nEn The Process te programamos con un propósito.","hashtags":["#crossfit","#crossfitcolombia","#crossfitgames","#competencia","#theprocess"],"imagenes":["2026-S52/3-1.jpg"]},{"slot":4,"fecha":"2026-12-24T12:15:00","pilar":"programa","tono":"oro","formato":"carrusel","tema":"Planes 2027: ¿cuál es para ti? (guía para elegir)","caption":"¿No sabes qué plan elegir para 2027? Tres preguntas:\n\n1. ¿Dónde entrenas? Casa, box o en pareja\n2. ¿Quieres competir? Comp Prep Program es personalizado\n3. ¿Solo o acompañado? Follow Alone o One On One presencial\n\nLos precios de todos los planes están en la destacada «Planes 2027». 📌\n\nEscríbenos PLAN por DM y te ayudamos a elegir. Feliz Nochebuena de parte de The Process. 🎄","hashtags":["#planes2027","#crossfit","#programacioncrossfit","#entrenamientopersonalizado","#crossfitcolombia","#theprocess"],"imagenes":["2026-S52/4-1.jpg","2026-S52/4-2.jpg","2026-S52/4-3.jpg","2026-S52/4-4.jpg","2026-S52/4-5.jpg"]},{"slot":5,"fecha":"2026-12-25T12:15:00","pilar":"mentalidad","tono":"negro","formato":"carrusel","tema":"Metas 2027 que sí se cumplen: el hábito tarda más de 21 días","fuentes":["https://doi.org/10.1002/ejsp.674"],"pendiente":"Por verificar antes de programar: Lally y colegas, European Journal of Social Psychology, 2010 (96 personas, 12 semanas; mediana de 66 días, rango 18–254). Desde aquí no pude abrir el resumen original.","caption":"¿Por qué tantas metas de Año Nuevo se caen en febrero? Porque esperamos resultados en 21 días.\n\nUn estudio encontró que un hábito nuevo tarda en promedio 66 días en volverse automático (hubo quien tardó 18 y quien pasó de 250). Y fallar un día no arruinó el proceso.\n\n▪︎ Una meta chica y diaria\n▪︎ Mismo lugar, misma hora\n▪︎ Cuenta tus días hasta 66\n▪︎ Si fallas, mañana vuelves\n\nFeliz Navidad. 🎄 Comenta tu meta 2027 👇\n\nFuente: Lally et al., European Journal of Social Psychology (2010).","hashtags":["#mentalidad","#disciplina","#metas2027","#habitos","#crossfit","#theprocess"],"imagenes":["2026-S52/5-1.jpg","2026-S52/5-2.jpg","2026-S52/5-3.jpg","2026-S52/5-4.jpg","2026-S52/5-5.jpg"]},{"slot":6,"fecha":"2026-12-26T10:00:00","pilar":"voz","tono":"oro","formato":"reel","tema":"Campaña: rumbo al Open 2027 (captación, sin sorteo)","pendiente":"Sin sorteo (pospuesto a 2027). El video (2 clips MAGI-2, ≈50 créditos) lo genero cuando apruebes el guion; con los créditos actuales alcanza para este o para el reel de opinión, no para los dos. Música propuesta: un tema en tendencia de entrenamiento.","guion":{"duracion":"15–20 s","gancho":"El Open 2027 llega en febrero. ¿Vas a llegar listo o vas a improvisar?","desarrollo":"Clips de un atleta entrenando de noche en un box negro y oro; cuenta regresiva dorada «8 semanas».","cierre":"Síguenos y etiqueta a quien hace el Open contigo."},"caption":"El Open 2027 llega en febrero. ⏳\n\nTienes unas 8 semanas para llegar con base, motor y estrategia, o para improvisar.\n\n1. Sigue a @theprocess.ts: cada semana te damos WODs, tips y el plan rumbo al Open\n2. Etiqueta a quien va a hacer el Open contigo\n\nProgramación periodizada para el Open: link en la bio.","hashtags":["#crossfitopen","#open2027","#crossfit","#crossfitcolombia","#theprocess"],"imagenes":["2026-S52/6-1.jpg"]}],"historias":[],"temas":{"investigado":"2026-12-20","nota":"No se pudo abrir games.crossfit.com ni el resumen de estudios desde este entorno; cifras y fechas sin confirmar quedan sin usar o marcadas.","temas":[{"tema":"Campeonatos nacionales independientes y clasificación presencial por equipos (2027)","calor":4,"angulo":"¿Oportunidad para Colombia? (reel de opinión)","fuentes":["https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/","https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"]},{"tema":"World Fitness Project Finals, Copenhague (17–20 dic)","calor":3,"resumen":"Resultados aún no publicados al momento de investigar.","fuentes":["https://www.worldfitnessproject.com/"]},{"tema":"Fechas del Open 2027","calor":4,"resumen":"Una nota automática habla del 18 feb, 25 feb y 4 mar; sin confirmar con CrossFit. En los posts se dice solo «febrero».","fuentes":["https://www.prismnews.com/sports/crossfit/crossfit-sets-2027-open-dates-as-2026-season-continues"]}],"estudios":[{"titulo":"Cuánto tarda un hábito (Lally et al., 2010)","dato":"Mediana 66 días (18–254); fallar un día no arruina el proceso","fuente":"https://doi.org/10.1002/ejsp.674","usado":"Carrusel del viernes (por verificar en el resumen)"},{"titulo":"Micro metas diarias y actividad física (Behavioral Medicine, 2026)","dato":"Metas cortas diarias subieron la actividad más que metas menos frecuentes (sin verificar)","fuente":"https://openaccess.city.ac.uk/id/eprint/38301/","usado":"Reserva"}]},"pendientes":[{"id":"landing","prioridad":"alta","titulo":"Arreglar la página de inicio de thefitprocess.com","detalle":"Hoy muestra una plantilla con texto de relleno (lorem ipsum) y logo genérico. Todo el tráfico de Instagram llegaría ahí. Puedo construir una página de aterrizaje nueva."},{"id":"hojaWod","prioridad":"media","titulo":"Llenar la hoja «WOD gratis · The Process»","detalle":"El WOD gratis en historias arranca el 1 ene 2027. Llena la semana antes del domingo anterior a la 1:30 p. m. (la primera: 1 – 2 ene). Hasta entonces las historias son promociones de los planes 2027."},{"id":"voz","prioridad":"media","titulo":"Cómo quieres aparecer en los reels de opinión","detalle":"A) Gemelo digital: entreno un avatar con 15–20 fotos tuyas y clono tu voz con un audio de 1 minuto. B) Tú grabas el video con el celular y yo agrego títulos, B-roll de IA y edición. C) Solo voz en off con video IA."},{"id":"premio","prioridad":"media","titulo":"Premio del Reto 27.0","detalle":"Ejemplo: 1 mes de programación gratis para 1 ganador. Define premio y fecha del sorteo."}],"hoja":{"nombre":"WOD gratis · The Process","url":"https://docs.google.com/spreadsheets/d/1a-4ZP2ir_2nkQJtmHL2HJd-SmUZUKHtphWDzSCPgJNY/edit"}}</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('datos').textContent);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const DIAS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const PILAR = { programa: 'Programa', mentalidad: 'Mentalidad y disciplina', voz: 'Voz' };
+  const FORMATO = { post: 'Post', carrusel: 'Carrusel', reel: 'Reel' };
+  function cuando(iso) {
+    const [f, h] = iso.split('T'); const [y, m, d] = f.split('-').map(Number); const [hh, mm] = h.split(':').map(Number);
+    const dia = DIAS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    const h12 = ((hh + 11) % 12) + 1; const ap = hh < 12 ? 'a. m.' : 'p. m.';
+    return `${dia} ${d} ${MESES[m - 1]} · ${h12}:${String(mm).padStart(2, '0')} ${ap}`;
+  }
+  const idDe = (p) => `${D.semana}-${p.slot}`;
+  const H = D.historias || [];
+  const idH = (h) => `${D.semana}-${h.id}`;
+  const CLASE = { wod: 'WOD gratis', movimientos: 'Estándares', promo: 'Promoción', evento: 'Evento' };
+  let decisiones = {};          // id -> {estado, nota, postura, huella?}
+  let seleccion = D.posts[0].slot;
+  let selH = H.length ? H[0].id : null;
+  let db = null;
+  let aprobandoTodas = false;
+
+  // Una aprobación de historia vale para el contenido con el que se dio (huella): si la hoja cambió, se revisa otra vez.
+  function vigente(id, huella) {
+    const d = decisiones[id];
+    if (!d) return null;
+    return huella && d.huella !== huella ? { ...d, vieja: true } : d;
+  }
+  const claseEstado = (d) => (!d || d.vieja ? '' : d.estado === 'aprobado' ? 'ok' : 'cambio');
+  const textoEstado = (d) => (!d ? 'Sin revisar' : d.vieja ? 'Cambió · revisar otra vez' : d.estado === 'aprobado' ? 'Aprobado' : 'Pidió cambios');
+  function contar() {
+    const ds = [...D.posts.map((p) => vigente(idDe(p))), ...H.map((h) => vigente(idH(h), h.huella))];
+    const ok = ds.filter((d) => claseEstado(d) === 'ok').length;
+    const ca = ds.filter((d) => claseEstado(d) === 'cambio').length;
+    document.getElementById('n-ok').textContent = ok;
+    document.getElementById('n-cambio').textContent = ca;
+    document.getElementById('n-pend').textContent = ds.length - ok - ca;
+  }
+
+  // Caja Aprobar / Pedir cambios (posts e historias)
+  function cajaDecision({ id, dec, extra, posturas, pregunta, clave }) {
+    const box = el('div', 'decision');
+    const est = el('div', 'estado');
+    est.append(el('strong', null, pregunta), el('span', 'pill ' + claseEstado(dec), textoEstado(dec)));
+    box.append(est);
+
+    let posturaSel = dec && dec.postura || '';
+    if (posturas) {
+      const fs = el('fieldset', 'posturas');
+      fs.append(el('legend', null, 'Tu postura para el video'));
+      Object.entries(posturas).forEach(([k, v]) => {
+        const lab = el('label'); const r = el('input'); r.type = 'radio'; r.name = 'postura-' + clave; r.value = k; r.id = `postura-${clave}-${k}`;
+        r.checked = posturaSel === k; r.addEventListener('change', () => { posturaSel = k; });
+        lab.append(r, el('span', null, `${k}. ${v}`)); fs.append(lab);
+      });
+      box.append(fs);
+    }
+    const ta = el('textarea'); ta.id = 'nota-' + clave; ta.placeholder = 'Comentario o cambio que quieres (opcional para aprobar)'; ta.value = dec && dec.nota || '';
+    ta.setAttribute('aria-label', 'Comentario');
+    const bots = el('div', 'botones');
+    const bAp = el('button', 'accion principal', 'Aprobar'); bAp.type = 'button';
+    const bCa = el('button', 'accion', 'Pedir cambios'); bCa.type = 'button';
+    const msg = el('p', 'mensaje');
+    if (!db) { bAp.disabled = bCa.disabled = true; msg.textContent = 'Para guardar decisiones, abre esta página con tu cuenta de claude.ai.'; }
+    else if (dec && dec.vieja) msg.textContent = 'Cambió después de tu decisión (se editó la hoja o se ajustó). Revísala y decide otra vez.';
+    async function guardar(estado) {
+      if (estado === 'cambios' && !ta.value.trim()) { msg.textContent = 'Escribe qué quieres cambiar.'; ta.focus(); return; }
+      bAp.disabled = bCa.disabled = true; msg.textContent = 'Guardando…';
+      try {
+        await db.collection('aprobaciones').doc(id).set({
+          semana: D.semana, ...extra, estado, nota: ta.value.trim(), postura: posturaSel || '', actualizado: new Date().toISOString(),
+        });
+        msg.textContent = estado === 'aprobado' ? 'Aprobado. El agente lo programará.' : 'Cambio enviado. El agente lo ajustará.';
+      } catch (e) {
+        msg.textContent = (e && e.code === 'permission_denied') ? 'Solo quien edita esta página puede aprobar.' : 'No se pudo guardar. Intenta de nuevo.';
+      } finally { bAp.disabled = bCa.disabled = !db; }
+    }
+    bAp.addEventListener('click', () => guardar('aprobado'));
+    bCa.addEventListener('click', () => guardar('cambios'));
+    bots.append(bAp, bCa);
+    box.append(ta, bots, msg);
+    return box;
+  }
+
+  document.getElementById('titulo-semana').textContent = `Semana ${D.semana.split('-S')[1]}`;
+  document.getElementById('rango').textContent = `${D.rango} · ${D.estado}`;
+
+  // ---- cuadrícula: lo más nuevo arriba a la izquierda, como en Instagram
+  function pintarCuadricula() {
+    const g = document.getElementById('cuadricula'); g.replaceChildren();
+    [...D.posts].sort((a, b) => b.slot - a.slot).forEach((p) => {
+      const b = el('button', 'celda' + (p.slot === seleccion ? ' activa' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-label', `${cuando(p.fecha)}: ${p.tema}`);
+      const img = el('img'); img.src = p.imagenes[0]; img.alt = ''; img.loading = 'lazy';
+      const dec = decisiones[idDe(p)];
+      const sello = el('span', 'sello' + (dec ? ' ' + (dec.estado === 'aprobado' ? 'ok' : 'cambio') : ''),
+        dec ? (dec.estado === 'aprobado' ? '✓ aprobado' : 'cambios') : cuando(p.fecha).split(' · ')[0]);
+      b.append(img, sello);
+      b.addEventListener('click', () => { seleccion = p.slot; pintarCuadricula(); pintarDetalle(); });
+      g.append(b);
+    });
+    const ant = el('div', 'anteriores', 'Publicaciones anteriores'); g.append(ant);
+    contar();
+  }
+
+  // ---- detalle del post elegido
+  function pintarDetalle() {
+    const p = D.posts.find((x) => x.slot === seleccion);
+    const dec = decisiones[idDe(p)] || null;
+    const c = document.getElementById('detalle'); c.replaceChildren();
+
+    const meta = el('div', 'meta');
+    meta.append(el('span', 'chip oro', PILAR[p.pilar]), el('span', 'chip', FORMATO[p.formato]),
+      el('span', 'chip', p.tono === 'oro' ? 'Casilla dorada' : 'Casilla negra'), el('span', 'cuando', cuando(p.fecha)));
+    c.append(meta, el('h2', null, p.tema));
+
+    const tira = el('div', 'tira'); tira.tabIndex = 0; tira.setAttribute('aria-label', 'Imágenes del post');
+    p.imagenes.forEach((src, i) => { const im = el('img'); im.src = src; im.alt = `${p.tema}, imagen ${i + 1} de ${p.imagenes.length}`; tira.append(im); });
+    c.append(tira);
+
+    // decisión
+    c.append(cajaDecision({
+      id: idDe(p), dec, extra: { slot: p.slot }, posturas: p.guion && p.guion.posturas, pregunta: '¿Lo publicamos?', clave: p.slot,
+    }));
+
+    if (p.pendiente) { const pe = el('div', 'pendiente'); pe.append(el('span', 'mono', 'Falta antes de publicar'), document.createTextNode(p.pendiente)); c.append(pe); }
+
+    // caption
+    const bc = el('div', 'bloque'); const h = el('h3'); h.append(document.createTextNode('Caption'));
+    const cp = el('button', 'copiar', 'Copiar'); cp.type = 'button';
+    const texto = p.caption + '\n\n' + p.hashtags.join(' ');
+    cp.addEventListener('click', () => {
+      navigator.clipboard.writeText(texto).then(() => { cp.textContent = 'Copiado'; setTimeout(() => (cp.textContent = 'Copiar'), 1600); })
+        .catch(() => { const r = document.createRange(); r.selectNodeContents(cap); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+    });
+    h.append(cp); bc.append(h);
+    const cap = el('div', 'caption'); cap.append(document.createTextNode(p.caption), el('div', 'hashtags', p.hashtags.join(' ')));
+    bc.append(cap); c.append(bc);
+
+    // guion
+    if (p.guion) {
+      const bg = el('div', 'bloque guion'); bg.append(el('h3', null, 'Guion del reel · ' + p.guion.duracion));
+      const dl = el('dl');
+      [['Gancho', p.guion.gancho], ['Contexto', p.guion.contexto], ['Desarrollo', p.guion.desarrollo], ['Cierre', p.guion.cierre]]
+        .filter(([, v]) => v).forEach(([k, v]) => dl.append(el('dt', null, k), el('dd', null, v)));
+      bg.append(dl); c.append(bg);
+    }
+
+    if (p.fuentes && p.fuentes.length) {
+      const bf = el('div', 'bloque'); bf.append(el('h3', null, 'Fuentes'));
+      const fl = el('div', 'fuentes');
+      p.fuentes.forEach((u) => { if (/^https:\/\//.test(u)) { const a = el('a', null, u); a.href = u; a.target = '_blank'; a.rel = 'noopener'; fl.append(a); } });
+      bf.append(fl); c.append(bf);
+    }
+  }
+
+  // ---- historias: tira + la elegida en grande
+  const enlaceHoja = () => { const a = el('a', null, D.hoja.nombre); a.href = D.hoja.url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const faltan = () => H.filter((h) => { const d = vigente(idH(h), h.huella); return !d || d.vieja; });
+  const notaH = document.getElementById('nota-historias');
+  if (H.length) {
+    notaH.append('Van a Instagram y Facebook; todo el texto va en la imagen. El WOD gratis del día (hoja ', enlaceHoja(),
+      ') sale de lunes a sábado a las 5:00 a. m.; el domingo, movimientos de la semana, una promoción o un evento.');
+  } else {
+    notaH.append('Todavía no hay historias para esta semana. Llena la hoja ', enlaceHoja(),
+      ' antes del domingo a la 1:30 p. m.; si la llenas después, el chequeo de la noche (8:30 p. m.) las arma y te las deja aquí.');
+  }
+
+  function pintarHistorias() {
+    const tira = document.getElementById('historias'); tira.replaceChildren();
+    H.forEach((h) => {
+      const dec = vigente(idH(h), h.huella);
+      const b = el('button', 'tarjeta' + (h.id === selH ? ' activa' : '')); b.type = 'button';
+      b.setAttribute('aria-label', `${cuando(h.fecha)}: ${h.eyebrow}`);
+      b.setAttribute('aria-pressed', String(h.id === selH));
+      const img = el('img'); img.src = h.imagen; img.alt = ''; img.loading = 'lazy';
+      const sello = el('span', 'sello ' + claseEstado(dec),
+        !dec ? 'por revisar' : dec.vieja ? 'revisar' : dec.estado === 'aprobado' ? '✓ aprobada' : 'cambios');
+      b.append(img, el('span', 'dia', cuando(h.fecha).split(' · ')[0]), sello);
+      b.addEventListener('click', () => { selH = h.id; pintarHistorias(); pintarHistoria(); });
+      tira.append(b);
+    });
+    const n = faltan().length; const bt = document.getElementById('aprobar-historias');
+    bt.hidden = !H.length;
+    bt.textContent = !n ? 'Todas revisadas' : n === 1 ? 'Aprobar la que falta' : `Aprobar las ${n} que faltan`;
+    bt.disabled = !db || !n || aprobandoTodas;
+  }
+
+  function pintarHistoria() {
+    const c = document.getElementById('historia-detalle'); c.replaceChildren();
+    const h = H.find((x) => x.id === selH); if (!h) return;
+    const dec = vigente(idH(h), h.huella);
+    const im = el('img'); im.src = h.imagen; im.alt = `Historia: ${h.eyebrow}. ${h.titulo.replace(/\n/g, ' ')}`;
+    const col = el('div', 'detalle');
+    const meta = el('div', 'meta');
+    meta.append(el('span', 'chip oro', CLASE[h.clase] || 'Historia'), el('span', 'chip', 'Instagram + Facebook'), el('span', 'cuando', cuando(h.fecha)));
+    if (h.programada) meta.append(el('span', 'chip', 'En Metricool'));
+    col.append(meta, el('h3', 'tit', h.eyebrow));
+    col.append(cajaDecision({
+      id: idH(h), dec, extra: { slot: h.id, tipo: 'historia', huella: h.huella }, pregunta: '¿La publicamos?', clave: h.id,
+    }));
+    const nota = el('p', 'nota-hoja');
+    if (h.origen && h.origen.hoja) {
+      nota.append(`Sale de la hoja (pestaña ${h.origen.hoja}, fila ${h.origen.fila}). Para cambiar el WOD, edítalo en `, enlaceHoja(),
+        ': el agente rehace la historia y te la deja aquí para aprobarla otra vez.');
+    } else if (h.clase === 'movimientos') {
+      nota.append('La escribe el agente con los movimientos de los WODs de la semana y sus estándares. Si algo no te cuadra, pide cambios.');
+    }
+    if (nota.childNodes.length) col.append(nota);
+    c.append(im, col);
+  }
+
+  document.getElementById('aprobar-historias').addEventListener('click', async () => {
+    const lista = faltan(); if (!db || !lista.length) return;
+    const msg = document.getElementById('msg-historias');
+    aprobandoTodas = true; pintarHistorias(); msg.textContent = 'Guardando…';
+    let hechas = 0;
+    try {
+      for (const h of lista) {
+        await db.collection('aprobaciones').doc(idH(h)).set({
+          semana: D.semana, slot: h.id, tipo: 'historia', huella: h.huella, estado: 'aprobado', nota: '', postura: '', actualizado: new Date().toISOString(),
+        });
+        hechas++;
+      }
+      msg.textContent = hechas === 1 ? 'Listo: 1 historia aprobada.' : `Listo: ${hechas} historias aprobadas. El agente las programará.`;
+    } catch (e) {
+      msg.textContent = (e && e.code === 'permission_denied') ? 'Solo quien edita esta página puede aprobar.' : `Se aprobaron ${hechas} de ${lista.length}. Intenta de nuevo para el resto.`;
+    } finally { aprobandoTodas = false; pintarHistorias(); }
+  });
+
+  // ---- secciones fijas
+  const pend = document.getElementById('pendientes');
+  D.pendientes.forEach((x) => {
+    const d = el('div', 'pend'); d.append(el('span', 'nivel ' + x.prioridad, x.prioridad));
+    const t = el('div'); t.append(el('strong', null, x.titulo), el('p', null, x.detalle)); d.append(t); pend.append(d);
+  });
+  document.getElementById('nota-temas').textContent = `Investigado el ${D.temas.investigado}. ${D.temas.nota}`;
+  const tc = document.getElementById('temas');
+  D.temas.temas.forEach((t) => {
+    const d = el('div', 'tema');
+    const cal = el('div', 'calor'); cal.setAttribute('aria-label', `Interés ${t.calor} de 5`);
+    for (let i = 1; i <= 5; i++) cal.append(el('i', i <= t.calor ? 'on' : ''));
+    const fu = el('div', 'fuentes');
+    t.fuentes.forEach((u) => { if (/^https:\/\//.test(u)) { const a = el('a', null, new URL(u).hostname.replace('www.', '')); a.href = u; a.target = '_blank'; a.rel = 'noopener'; fu.append(a); } });
+    d.append(cal, el('h3', null, t.tema), el('p', null, t.resumen), el('p', 'angulo', 'Ángulo: ' + t.angulo), fu);
+    tc.append(d);
+  });
+  const ci = document.getElementById('estudios');
+  D.temas.estudios.forEach((s) => {
+    const tr = el('tr'); const td = el('td'); const a = el('a', null, s.titulo); a.href = s.fuente; a.target = '_blank'; a.rel = 'noopener';
+    td.append(a); tr.append(td, el('td', null, s.dato), el('td', null, s.usado)); ci.append(tr);
+  });
+
+  pintarCuadricula(); pintarDetalle(); pintarHistorias(); pintarHistoria();
+
+  // ---- base de datos de aprobaciones
+  const aviso = document.getElementById('aviso-db');
+  const espera = setTimeout(() => { aviso.hidden = false; aviso.textContent = 'No pude conectar con el registro de aprobaciones. Puedes revisar todo, pero para aprobar abre la página en claude.ai.'; }, 10000);
+  if (window.claude && window.claude.use) {
+    window.claude.use('db').then((x) => {
+      clearTimeout(espera);
+      if (!x) { aviso.hidden = false; aviso.textContent = 'Vista de solo lectura: inicia sesión en claude.ai para aprobar posts e historias.'; return; }
+      db = x; pintarDetalle(); pintarHistorias(); pintarHistoria();
+      db.collection('aprobaciones').where('semana', '==', D.semana).onSnapshot((snap) => {
+        const clave = idDe(D.posts.find((x) => x.slot === seleccion));
+        const claveH = selH ? `${D.semana}-${selH}` : '';
+        const antes = JSON.stringify(decisiones[clave] || null);
+        const antesH = JSON.stringify(decisiones[claveH] || null);
+        decisiones = {}; snap.docs.forEach((d) => { decisiones[d.id] = d.data(); });
+        pintarCuadricula(); pintarHistorias();
+        // no repintar un detalle si no cambió: evita borrar lo que se está escribiendo
+        if (JSON.stringify(decisiones[clave] || null) !== antes) pintarDetalle();
+        if (JSON.stringify(decisiones[claveH] || null) !== antesH) pintarHistoria();
+      }, () => { aviso.hidden = false; aviso.textContent = 'Se perdió la conexión con el registro de aprobaciones. Recarga la página.'; });
+    }).catch(() => { clearTimeout(espera); });
+  } else { clearTimeout(espera); aviso.hidden = false; aviso.textContent = 'Vista de solo lectura: abre la página en claude.ai para aprobar posts.'; }
+})();
+</script>
