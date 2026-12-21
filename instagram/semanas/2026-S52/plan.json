@@ -267,34 +267,28 @@
       "pilar": "mentalidad",
       "tono": "negro",
       "formato": "carrusel",
-      "tema": "Metas 2027 que sí se cumplen: el hábito tarda más de 21 días",
-      "fuentes": [
-        "https://doi.org/10.1002/ejsp.674"
-      ],
-      "pendiente": "Por verificar antes de programar: Lally y colegas, European Journal of Social Psychology, 2010 (96 personas, 12 semanas; mediana de 66 días, rango 18–254). Desde aquí no pude abrir el resumen original.",
+      "tema": "Metas 2027 que sí se cumplen: el hábito tarda más de lo que crees",
       "slides": [
         {
           "tipo": "portada",
           "eyebrow": "Mentalidad y disciplina · 2027",
           "titulo": "Metas que\nsí cumples",
           "tamano": 170,
-          "bajada": "Lo que dice un estudio sobre cuánto tarda de verdad un hábito."
+          "bajada": "Por qué tantas metas se caen en febrero, y cómo evitarlo."
         },
         {
           "tipo": "punto",
           "tono": "negro",
-          "eyebrow": "El estudio",
-          "dato": "66 días",
-          "titulo": "no 21",
-          "texto": "En un estudio con 96 personas, crear un hábito nuevo tardó en promedio (mediana) 66 días en volverse automático. Hubo quien lo logró en 18 y quien tardó más de 250.",
-          "fuente": "European Journal of Social Psychology · 2010"
+          "eyebrow": "La trampa",
+          "titulo": "No son\n3 semanas",
+          "texto": "Un hábito tarda más de lo que nos venden. A unos les toma semanas, a otros meses. Si esperas resultados rápidos, abandonas justo antes de que se vuelva fácil."
         },
         {
           "tipo": "punto",
           "tono": "negro",
-          "eyebrow": "Lo que más me gustó",
+          "eyebrow": "Lo que vemos en el box",
           "titulo": "Fallar un día\nno te borra",
-          "texto": "Saltarse una vez no arruinó el proceso. Lo que cuenta es volver al día siguiente."
+          "texto": "Saltarte un entreno no arruina el proceso. Lo que cuenta es volver al día siguiente."
         },
         {
           "tipo": "punto",
@@ -304,7 +298,7 @@
           "items": [
             "Una meta chica y diaria, no diez",
             "Mismo lugar y misma hora: el contexto dispara el hábito",
-            "Cuenta tus días: la meta es llegar a 66",
+            "Cuenta tus días y celebra cada semana",
             "Si fallas, mañana vuelves. Sin drama"
           ]
         },
@@ -316,7 +310,7 @@
           "texto": "No esperes al 1 de enero: tu día 1 puede ser hoy. Comenta tu meta y te ayudamos a cumplirla."
         }
       ],
-      "caption": "¿Por qué tantas metas de Año Nuevo se caen en febrero? Porque esperamos resultados en 21 días.\n\nUn estudio encontró que un hábito nuevo tarda en promedio 66 días en volverse automático (hubo quien tardó 18 y quien pasó de 250). Y fallar un día no arruinó el proceso.\n\n▪︎ Una meta chica y diaria\n▪︎ Mismo lugar, misma hora\n▪︎ Cuenta tus días hasta 66\n▪︎ Si fallas, mañana vuelves\n\nFeliz Navidad. 🎄 Comenta tu meta 2027 👇\n\nFuente: Lally et al., European Journal of Social Psychology (2010).",
+      "caption": "¿Por qué tantas metas de Año Nuevo se caen en febrero? Porque esperamos resultados en pocas semanas.\n\nUn hábito tarda más de lo que nos venden: a unos les toma semanas, a otros meses. Y fallar un día no arruina el proceso; lo que cuenta es volver.\n\n▪︎ Una meta chica y diaria\n▪︎ Mismo lugar, misma hora\n▪︎ Cuenta tus días\n▪︎ Si fallas, mañana vuelves\n\nFeliz Navidad. 🎄 Comenta tu meta 2027 👇",
       "hashtags": [
         "#mentalidad",
         "#disciplina",
