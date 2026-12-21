@@ -268,7 +268,7 @@ const PLANTILLAS = {
       ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
       <h1 class="titulo" style="font-size:${s.tamano || 150}px">${lineas(s.titulo)}</h1>
       ${s.bajada ? `<p class="bajada">${lineas(s.bajada)}</p>` : ''}
-      ${s.fondo ? `<div class="ventana" style="background-image:url(${imagen(s.fondo)})"></div>` : ''}
+      ${s.fondo ? `<div class="ventana" style="background-image:url(${imagen(s.fondo)})${s.posicion ? `;background-position:${s.posicion}` : ''}"></div>` : ''}
     </div>`,
 
   // historia (siempre en negro para que se lea bien en el celular). Clases (s.clase):

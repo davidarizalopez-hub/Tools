@@ -11,7 +11,6 @@
       "tono": "negro",
       "formato": "post",
       "tema": "WOD del lunes",
-      "pendiente": "Ejemplo: la hoja no tiene WOD para el lunes 21 dic (el WOD gratis arranca el 1 ene). Escríbelo en la hoja o apruébalo así.",
       "slides": [
         {
           "tipo": "wod",
@@ -40,7 +39,12 @@
         "#programacioncrossfit",
         "#deadlift",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 477870845,
+        "uuid": "-7706173646264777643",
+        "fecha": "2026-12-21T06:30:00"
+      }
     },
     {
       "slot": 2,
@@ -105,7 +109,12 @@
         "#crossfit",
         "#navidad",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 477884530,
+        "uuid": "2477339658741827671",
+        "fecha": "2026-12-22T12:15:00"
+      }
     },
     {
       "slot": 3,
@@ -176,7 +185,8 @@
           "titulo": "¿Cuál es\ntu plan?",
           "tamano": 176,
           "bajada": "Tres preguntas para elegir cómo entrenas en 2027. Desliza.",
-          "fondo": "fondos/promo-planes-2027.jpg"
+          "fondo": "fondos/promo-planes-guia.jpg",
+          "posicion": "center 85%"
         },
         {
           "tipo": "punto",
@@ -298,6 +308,49 @@
       "pilar": "voz",
       "tono": "oro",
       "formato": "reel",
+      "tema": "Felicitación: Carolina García, 1.er lugar en la Lifting Cup (Tribe, 20 dic), representando a The Process",
+      "pendiente": "Revisa el video (te lo mandé al chat). Música propuesta: un tema en tendencia de celebración, al programar en Metricool.",
+      "guion": {
+        "duracion": "16 s",
+        "produccion": "Foto real del podio animada (zoom, texto dorado, confeti) con el logo sin modificar; sin IA. Escenas: Orgullo The Process → 1.er lugar · Lifting Cup · Tribe · 20 dic → Carolina García @ci.gm18 → Trabajo duro + confiar en el proceso = resultados → ¡Felicitaciones, Caro!"
+      },
+      "slides": [
+        {
+          "tipo": "reel",
+          "tono": "oro",
+          "ventana": true,
+          "etiqueta": "Orgullo The Process",
+          "titulo": "1.er lugar",
+          "tamano": 170,
+          "bajada": "Carolina García · Lifting Cup · Tribe",
+          "fondo": "video/podio.jpg",
+          "posicion": "center 30%"
+        }
+      ],
+      "video": {
+        "archivo": "video/reel-carolina.mp4",
+        "duracion": 16,
+        "isAiGenerated": false
+      },
+      "caption": "🥇 ¡1.er LUGAR en la Lifting Cup!\n\nFelicitaciones a @ci.gm18, Carolina García, que este 20 de diciembre se subió a lo más alto del podio en Tribe representando a The Process.\n\nNo fue suerte: fueron meses de trabajo duro, de días buenos y días difíciles, y de confiar en el proceso. Así se ven los resultados. 💪\n\nOrgullosos de ti, Caro. 🖤💛\n\n¿Quién sigue? Etiqueta a tu compañero de entrenamiento 👇",
+      "hashtags": [
+        "#liftingcup",
+        "#weightlifting",
+        "#crossfitcolombia",
+        "#trabajoduro",
+        "#crossfit",
+        "#theprocess"
+      ]
+    }
+  ],
+  "historias": [],
+  "descartados": [
+    {
+      "slot": 6,
+      "fecha": "2026-12-26T10:00:00",
+      "pilar": "voz",
+      "tono": "oro",
+      "formato": "reel",
       "tema": "Campaña: rumbo al Open 2027 (captación, sin sorteo)",
       "pendiente": "Sin sorteo (pospuesto a 2027). El video (2 clips MAGI-2, ≈50 créditos) lo genero cuando apruebes el guion; con los créditos actuales alcanza para este o para el reel de opinión, no para los dos. Música propuesta: un tema en tendencia de entrenamiento.",
       "guion": {
@@ -326,8 +379,8 @@
         "#crossfit",
         "#crossfitcolombia",
         "#theprocess"
-      ]
+      ],
+      "motivo": "El dueño la cambió (20 dic) por la felicitación a Carolina García."
     }
-  ],
-  "historias": []
+  ]
 }
