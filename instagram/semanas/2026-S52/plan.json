@@ -127,7 +127,7 @@
         "https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/",
         "https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"
       ],
-      "pendiente": "Voz en off elegida (20 dic). Clips IA en generación (MAGI-2, 50 créditos). Falta tu grabación del guion en el grabador de Higgsfield.",
+      "pendiente": "Formato cambiado por el dueño (20 dic): texto animado + música AC/DC, sin voz en off. Falta su OK al video.",
       "guion": {
         "duracion": "≈25 s",
         "gancho": "En 2027 CrossFit va a licenciar campeonatos nacionales en cada país. ¿Le sirve a Colombia?",
@@ -138,13 +138,21 @@
           "C": "Depende de nosotros: si los boxes de Colombia se organizan, el nacional puede ser grande."
         },
         "cierre": "En The Process te programamos con un propósito.",
-        "produccion": "Voz en off real del dueño sobre 2 clips MAGI-2 1080p (arena + box en equipo), subtítulos Anton dorados abajo, música en tendencia vía Metricool (audioVolume 15, videoVolume 100).",
+        "produccion": "Sin voz: texto animado palabra por palabra (lenguaje GenZ, Anton blanco con palabras clave en caja dorada) sobre los 2 clips MAGI-2; música AC/DC vía Metricool (propuesta: Thunderstruck).",
         "postura": "C · Depende de nosotros: si los boxes de Colombia se organizan, el nacional puede ser grande.",
         "texto": [
-          "En 2027 CrossFit va a licenciar campeonatos nacionales en cada país. ¿Le sirve a Colombia?",
-          "Los equipos ya no clasifican online: ahora es presencial. Y cada país puede tener su propio nacional.",
-          "Para mí, depende de nosotros. Si los boxes de Colombia se organizan, compiten y llenan ese nacional, puede ser grande.",
-          "¿Tu box se apunta? Comenta SÍ. En The Process te programamos con un propósito."
+          "CrossFit 2027 cambió las reglas",
+          "Equipos: solo presencial",
+          "Y cada país tiene su propio nacional",
+          "¿Y Colombia qué?",
+          "Real talk: no es suerte",
+          "Depende de nosotros",
+          "Si los boxes se organizan",
+          "El nacional se pone serio",
+          "Literal: hay que competir",
+          "¿Tu box se apunta?",
+          "Comenta SÍ",
+          "Te programamos con un propósito"
         ],
         "clips": [
           "a6d0ea71-e6b7-4eed-976f-f4eed641f30b",
@@ -169,7 +177,12 @@
         "#crossfitgames",
         "#competencia",
         "#theprocess"
-      ]
+      ],
+      "video": {
+        "archivo": "video/reel-nacionales.mp4",
+        "duracion": 22,
+        "isAiGenerated": true
+      }
     },
     {
       "slot": 4,
