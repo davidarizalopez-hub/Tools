@@ -255,7 +255,11 @@
         "#entrenamientopersonalizado",
         "#crossfitcolombia",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 479177000,
+        "uuid": "5901756679887732736"
+      }
     },
     {
       "slot": 5,
