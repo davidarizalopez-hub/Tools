@@ -318,7 +318,11 @@
         "#habitos",
         "#crossfit",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 479210964,
+        "uuid": "8579967630045037002"
+      }
     },
     {
       "slot": 6,
