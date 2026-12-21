@@ -118,7 +118,7 @@
         "https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/",
         "https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"
       ],
-      "pendiente": "Elige postura (A, B o C) y cómo apareces. Ojo: quedan 146 créditos en Higgsfield y el avatar Intone 720p cuesta 196, así que este reel tendría que ser voz en off sobre video IA (≈50 créditos) o un video tuyo grabado con el celular, salvo que recargues créditos. Música propuesta: un tema en tendencia de fondo a volumen bajo.",
+      "pendiente": "Postura C elegida (20 dic). Falta: cómo apareces. Quedan 146 créditos y el avatar Intone cuesta 196, así que: voz en off tuya (la grabas en el grabador) sobre clips IA (≈50 créditos), o un video tuyo grabado con el celular. Música propuesta: un tema en tendencia a volumen bajo.",
       "guion": {
         "duracion": "≈25 s",
         "gancho": "En 2027 CrossFit va a licenciar campeonatos nacionales en cada país. ¿Le sirve a Colombia?",
@@ -129,7 +129,14 @@
           "C": "Depende de nosotros: si los boxes de Colombia se organizan, el nacional puede ser grande."
         },
         "cierre": "En The Process te programamos con un propósito.",
-        "produccion": "Avatar Intone con una foto de fotos-dueno.json (fondo negro/oro) y la voz real del dueño, o voz en off. Subtítulos Anton dorados abajo. Música en tendencia vía Metricool (audioVolume 15, videoVolume 100)."
+        "produccion": "Avatar Intone con una foto de fotos-dueno.json (fondo negro/oro) y la voz real del dueño, o voz en off. Subtítulos Anton dorados abajo. Música en tendencia vía Metricool (audioVolume 15, videoVolume 100).",
+        "postura": "C · Depende de nosotros: si los boxes de Colombia se organizan, el nacional puede ser grande.",
+        "texto": [
+          "En 2027 CrossFit va a licenciar campeonatos nacionales en cada país. ¿Le sirve a Colombia?",
+          "Los equipos ya no clasifican online: ahora es presencial. Y cada país puede tener su propio nacional.",
+          "Para mí, depende de nosotros. Si los boxes de Colombia se organizan, compiten y llenan ese nacional, puede ser grande.",
+          "¿Tu box se apunta? Comenta SÍ. En The Process te programamos con un propósito."
+        ]
       },
       "slides": [
         {
@@ -142,7 +149,7 @@
           "fondoArriba": true
         }
       ],
-      "caption": "En 2027 cambia el camino a los Games: los equipos clasifican solo en competencias presenciales y CrossFit va a licenciar campeonatos nacionales independientes en cada país.\n\n¿Oportunidad para Colombia o una barrera más para competir?\n\nMi opinión, en el video. 👇\n\nEn The Process te programamos con un propósito.",
+      "caption": "En 2027 cambia el camino a los Games: los equipos clasifican solo en competencias presenciales y CrossFit va a licenciar campeonatos nacionales independientes en cada país.\n\n¿Le sirve a Colombia? Para mí, depende de nosotros: si los boxes se organizan y compiten, el nacional puede ser grande.\n\n¿Tu box se apunta? Comenta SÍ 👇\n\nEn The Process te programamos con un propósito.",
       "hashtags": [
         "#crossfit",
         "#crossfitcolombia",
