@@ -127,7 +127,6 @@
         "https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/",
         "https://thebarbellspin.com/crossfit-games/inside-crossfits-new-2027-team-qualifiers-in-person-only-worldwide-leaderboard-and-more/"
       ],
-      "pendiente": "Formato cambiado por el dueño (20 dic): texto animado + música AC/DC, sin voz en off. Falta su OK al video.",
       "guion": {
         "duracion": "≈25 s",
         "gancho": "En 2027 CrossFit va a licenciar campeonatos nacionales en cada país. ¿Le sirve a Colombia?",
@@ -181,7 +180,15 @@
       "video": {
         "archivo": "video/reel-nacionales.mp4",
         "duracion": 22,
-        "isAiGenerated": true
+        "isAiGenerated": true,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/697a08d6-60b5-47c6-82da-340b7438ee58.mp4",
+        "portada": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/69683c65-ce60-447c-9d04-45f91f7812fc.jpg",
+        "musica": "Thunder Train · The Sonic Hijackers (Thunderstruck de AC/DC no está en el catálogo de cuentas de empresa)"
+      },
+      "programada": {
+        "id": 477895044,
+        "uuid": "7126822980596614636",
+        "fecha": "2026-12-23T19:00:00"
       }
     },
     {
