@@ -309,7 +309,6 @@
       "tono": "oro",
       "formato": "reel",
       "tema": "Felicitación: Carolina García, 1.er lugar en la Lifting Cup (Tribe, 20 dic), representando a The Process",
-      "pendiente": "Revisa el video (te lo mandé al chat). Música propuesta: un tema en tendencia de celebración, al programar en Metricool.",
       "guion": {
         "duracion": "16 s",
         "produccion": "Foto real del podio animada (zoom, texto dorado, confeti) con el logo sin modificar; sin IA. Escenas: Orgullo The Process → 1.er lugar · Lifting Cup · Tribe · 20 dic → Carolina García @ci.gm18 → Trabajo duro + confiar en el proceso = resultados → ¡Felicitaciones, Caro!"
@@ -330,7 +329,10 @@
       "video": {
         "archivo": "video/reel-carolina.mp4",
         "duracion": 16,
-        "isAiGenerated": false
+        "isAiGenerated": false,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/e64cd675-9cd3-4e89-b0c5-badfd963eea6.mp4",
+        "portada": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b08b2e85-cc8e-4917-829d-b40237c4f540.jpg",
+        "musica": "Win The Game (feat. Barbasauce) · Neko Fuzz (Instagram)"
       },
       "caption": "🥇 ¡1.er LUGAR en la Lifting Cup!\n\nFelicitaciones a @ci.gm18, Carolina García, que este 20 de diciembre se subió a lo más alto del podio en Tribe representando a The Process.\n\nNo fue suerte: fueron meses de trabajo duro, de días buenos y días difíciles, y de confiar en el proceso. Así se ven los resultados. 💪\n\nOrgullosos de ti, Caro. 🖤💛\n\n¿Quién sigue? Etiqueta a tu compañero de entrenamiento 👇",
       "hashtags": [
@@ -340,7 +342,12 @@
         "#trabajoduro",
         "#crossfit",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 477887716,
+        "uuid": "-5181665315362223688",
+        "fecha": "2026-12-26T10:00:00"
+      }
     }
   ],
   "historias": [],
