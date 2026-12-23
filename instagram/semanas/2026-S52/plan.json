@@ -192,73 +192,50 @@
       }
     },
     {
-      "slot": 4,
+      "slot": 6,
       "fecha": "2026-12-24T12:15:00",
-      "pilar": "programa",
+      "pilar": "voz",
       "tono": "oro",
-      "formato": "carrusel",
-      "tema": "Planes 2027: ¿cuál es para ti? (guía para elegir)",
+      "formato": "reel",
+      "tema": "Felicitación: Carolina García, 1.er lugar en la Lifting Cup (Tribe, 20 dic), representando a The Process",
+      "guion": {
+        "duracion": "16 s",
+        "produccion": "Foto real del podio animada (zoom, texto dorado, confeti) con el logo sin modificar; sin IA. Escenas: Orgullo The Process → 1.er lugar · Lifting Cup · Tribe · 20 dic → Carolina García @ci.gm18 → Trabajo duro + confiar en el proceso = resultados → ¡Felicitaciones, Caro!"
+      },
       "slides": [
         {
-          "tipo": "promo",
-          "eyebrow": "The Process Training Series",
-          "titulo": "¿Cuál es\ntu plan?",
-          "tamano": 176,
-          "bajada": "Tres preguntas para elegir cómo entrenas en 2027. Desliza.",
-          "fondo": "fondos/promo-planes-guia.jpg",
-          "posicion": "center 85%"
-        },
-        {
-          "tipo": "punto",
-          "tono": "negro",
-          "eyebrow": "Pregunta 1",
-          "titulo": "¿Dónde\nentrenas?",
-          "items": [
-            "En casa, con poco material → Home Edition",
-            "En tu box → Open Box",
-            "Con tu pareja → Partners Prog (un precio para los dos)"
-          ]
-        },
-        {
-          "tipo": "punto",
-          "tono": "negro",
-          "eyebrow": "Pregunta 2",
-          "titulo": "¿Quieres\ncompetir?",
-          "items": [
-            "Sí, y quiero un plan hecho para mí → Comp Prep Program (personalizado)",
-            "Quiero entrenar fuerte y constante → cualquier plan abierto"
-          ]
-        },
-        {
-          "tipo": "punto",
-          "tono": "negro",
-          "eyebrow": "Pregunta 3",
-          "titulo": "¿Solo o\nacompañado?",
-          "items": [
-            "Sigo el plan por mi cuenta → Follow Alone",
-            "Quiero un coach a mi lado → One On One presencial (3 o 5 días)"
-          ]
-        },
-        {
-          "tipo": "punto",
+          "tipo": "reel",
           "tono": "oro",
-          "eyebrow": "Planes 2027",
-          "titulo": "¿Ya sabes\ncuál?",
-          "texto": "Escríbenos PLAN por DM y te enviamos precios y detalles del que va con tu nivel y tu agenda. Los precios están en nuestras historias destacadas."
+          "ventana": true,
+          "etiqueta": "Orgullo The Process",
+          "titulo": "1.er lugar",
+          "tamano": 170,
+          "bajada": "Carolina García · Lifting Cup · Tribe",
+          "fondo": "video/podio.jpg",
+          "posicion": "center 30%"
         }
       ],
-      "caption": "¿No sabes qué plan elegir para 2027? Tres preguntas:\n\n1. ¿Dónde entrenas? Casa, box o en pareja\n2. ¿Quieres competir? Comp Prep Program es personalizado\n3. ¿Solo o acompañado? Follow Alone o One On One presencial\n\nLos precios de todos los planes están en la destacada «Planes 2027». 📌\n\nEscríbenos PLAN por DM y te ayudamos a elegir. Feliz Nochebuena de parte de The Process. 🎄",
+      "video": {
+        "archivo": "video/reel-carolina.mp4",
+        "duracion": 16,
+        "isAiGenerated": false,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/e64cd675-9cd3-4e89-b0c5-badfd963eea6.mp4",
+        "portada": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b08b2e85-cc8e-4917-829d-b40237c4f540.jpg",
+        "musica": "Win The Game (feat. Barbasauce) · Neko Fuzz (Instagram)"
+      },
+      "caption": "🥇 ¡1.er LUGAR en la Lifting Cup!\n\nFelicitaciones a @ci.gm18, Carolina García, que este 20 de diciembre se subió a lo más alto del podio en Tribe representando a The Process.\n\nNo fue suerte: fueron meses de trabajo duro, de días buenos y días difíciles, y de confiar en el proceso. Así se ven los resultados. 💪\n\nOrgullosos de ti, Caro. 🖤💛\n\n¿Quién sigue? Etiqueta a tu compañero de entrenamiento 👇",
       "hashtags": [
-        "#planes2027",
-        "#crossfit",
-        "#programacioncrossfit",
-        "#entrenamientopersonalizado",
+        "#liftingcup",
+        "#weightlifting",
         "#crossfitcolombia",
+        "#trabajoduro",
+        "#crossfit",
         "#theprocess"
       ],
       "programada": {
-        "id": 479177000,
-        "uuid": "5901756679887732736"
+        "id": 482200414,
+        "uuid": "-5181665315362223688",
+        "fecha": "2026-12-24T12:15:00"
       }
     },
     {
@@ -325,50 +302,73 @@
       }
     },
     {
-      "slot": 6,
-      "fecha": "2026-12-26T10:00:00",
-      "pilar": "voz",
+      "slot": 4,
+      "fecha": "2026-12-26T12:15:00",
+      "pilar": "programa",
       "tono": "oro",
-      "formato": "reel",
-      "tema": "Felicitación: Carolina García, 1.er lugar en la Lifting Cup (Tribe, 20 dic), representando a The Process",
-      "guion": {
-        "duracion": "16 s",
-        "produccion": "Foto real del podio animada (zoom, texto dorado, confeti) con el logo sin modificar; sin IA. Escenas: Orgullo The Process → 1.er lugar · Lifting Cup · Tribe · 20 dic → Carolina García @ci.gm18 → Trabajo duro + confiar en el proceso = resultados → ¡Felicitaciones, Caro!"
-      },
+      "formato": "carrusel",
+      "tema": "Planes 2027: ¿cuál es para ti? (guía para elegir)",
       "slides": [
         {
-          "tipo": "reel",
+          "tipo": "promo",
+          "eyebrow": "The Process Training Series",
+          "titulo": "¿Cuál es\ntu plan?",
+          "tamano": 176,
+          "bajada": "Tres preguntas para elegir cómo entrenas en 2027. Desliza.",
+          "fondo": "fondos/promo-planes-guia.jpg",
+          "posicion": "center 85%"
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Pregunta 1",
+          "titulo": "¿Dónde\nentrenas?",
+          "items": [
+            "En casa, con poco material → Home Edition",
+            "En tu box → Open Box",
+            "Con tu pareja → Partners Prog (un precio para los dos)"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Pregunta 2",
+          "titulo": "¿Quieres\ncompetir?",
+          "items": [
+            "Sí, y quiero un plan hecho para mí → Comp Prep Program (personalizado)",
+            "Quiero entrenar fuerte y constante → cualquier plan abierto"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Pregunta 3",
+          "titulo": "¿Solo o\nacompañado?",
+          "items": [
+            "Sigo el plan por mi cuenta → Follow Alone",
+            "Quiero un coach a mi lado → One On One presencial (3 o 5 días)"
+          ]
+        },
+        {
+          "tipo": "punto",
           "tono": "oro",
-          "ventana": true,
-          "etiqueta": "Orgullo The Process",
-          "titulo": "1.er lugar",
-          "tamano": 170,
-          "bajada": "Carolina García · Lifting Cup · Tribe",
-          "fondo": "video/podio.jpg",
-          "posicion": "center 30%"
+          "eyebrow": "Planes 2027",
+          "titulo": "¿Ya sabes\ncuál?",
+          "texto": "Escríbenos PLAN por DM y te enviamos precios y detalles del que va con tu nivel y tu agenda. Los precios están en nuestras historias destacadas."
         }
       ],
-      "video": {
-        "archivo": "video/reel-carolina.mp4",
-        "duracion": 16,
-        "isAiGenerated": false,
-        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/e64cd675-9cd3-4e89-b0c5-badfd963eea6.mp4",
-        "portada": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/b08b2e85-cc8e-4917-829d-b40237c4f540.jpg",
-        "musica": "Win The Game (feat. Barbasauce) · Neko Fuzz (Instagram)"
-      },
-      "caption": "🥇 ¡1.er LUGAR en la Lifting Cup!\n\nFelicitaciones a @ci.gm18, Carolina García, que este 20 de diciembre se subió a lo más alto del podio en Tribe representando a The Process.\n\nNo fue suerte: fueron meses de trabajo duro, de días buenos y días difíciles, y de confiar en el proceso. Así se ven los resultados. 💪\n\nOrgullosos de ti, Caro. 🖤💛\n\n¿Quién sigue? Etiqueta a tu compañero de entrenamiento 👇",
+      "caption": "¿No sabes qué plan elegir para 2027? Tres preguntas:\n\n1. ¿Dónde entrenas? Casa, box o en pareja\n2. ¿Quieres competir? Comp Prep Program es personalizado\n3. ¿Solo o acompañado? Follow Alone o One On One presencial\n\nLos precios de todos los planes están en la destacada «Planes 2027». 📌\n\nEscríbenos PLAN por DM y te ayudamos a elegir.",
       "hashtags": [
-        "#liftingcup",
-        "#weightlifting",
-        "#crossfitcolombia",
-        "#trabajoduro",
+        "#planes2027",
         "#crossfit",
+        "#programacioncrossfit",
+        "#entrenamientopersonalizado",
+        "#crossfitcolombia",
         "#theprocess"
       ],
       "programada": {
-        "id": 477887716,
-        "uuid": "-5181665315362223688",
-        "fecha": "2026-12-26T10:00:00"
+        "id": 482198437,
+        "uuid": "5901756679887732736"
       }
     }
   ],
