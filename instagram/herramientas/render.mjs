@@ -198,7 +198,9 @@ function cabecera(post) {
 }
 
 function pie(post, i, total) {
-  const barra = DIAS.map((d, k) => `<span class="${k + 1 === post.slot ? 'on' : ''}"><i></i>${d}</span>`).join('');
+  // el día marcado sale de la fecha de publicación (lunes = 1); si no hay fecha, del número de slot
+  const dia = post.fecha ? new Date(post.fecha.slice(0, 10) + 'T12:00:00Z').getUTCDay() : post.slot;
+  const barra = DIAS.map((d, k) => `<span class="${k + 1 === dia ? 'on' : ''}"><i></i>${d}</span>`).join('');
   const pag = total > 1 ? `${String(i + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}` : '';
   return `<div class="pie">
     <div class="barra">${barra}</div>
