@@ -1,0 +1,310 @@
+{
+  "semana": "2026-S53",
+  "rango": "Lunes 28 dic 2026 – sábado 2 ene 2027",
+  "zonaHoraria": "America/Bogota",
+  "estado": "borradores para revisar; lo aprobado se programa en Metricool (marca The Process)",
+  "historias": [],
+  "posts": [
+    {
+      "slot": 1,
+      "fecha": "2026-12-28T06:30:00",
+      "pilar": "programa",
+      "tono": "negro",
+      "formato": "post",
+      "tema": "WOD del lunes",
+      "pendiente": "La hoja «WOD gratis» no tiene WOD para el lunes 28: este es un ejemplo. Cámbialo por el tuyo o apruébalo así.",
+      "slides": [
+        {
+          "tipo": "wod",
+          "eyebrow": "WOD · Lunes 28 dic",
+          "titulo": "Cierre fuerte",
+          "bloques": [
+            {
+              "nombre": "Fuerza",
+              "formato": "Back Squat",
+              "detalle": "5 × 5 @ 70–75 %\nDescanso 2:00 entre series"
+            },
+            {
+              "nombre": "Metcon",
+              "formato": "AMRAP 14'",
+              "detalle": "12 Wall Balls · 20/14 lb\n10 Toes-to-Bar\n8 Power Cleans · 115/75 lb"
+            }
+          ],
+          "nota": "Estímulo: 5–6 rondas a ritmo sostenido.\nEscala: knee raises · power clean 75/55 lb"
+        }
+      ],
+      "caption": "Última semana del año: ciérrala fuerte. 💪\n\nFUERZA · Back Squat 5×5 @ 70–75 %\nMETCON · AMRAP 14'\n12 Wall Balls (20/14 lb)\n10 Toes-to-Bar\n8 Power Cleans (115/75 lb)\n\nEstímulo: 5–6 rondas sin parar mucho. Si no llegas a 4, baja la carga.\n\n¿Cuántas rondas sacaste? Déjalo en comentarios 👇\nProgramación completa y escalada a tu nivel: link en la bio.",
+      "hashtags": [
+        "#crossfit",
+        "#wod",
+        "#crossfitcolombia",
+        "#programacioncrossfit",
+        "#backsquat",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 2,
+      "fecha": "2026-12-29T12:15:00",
+      "pilar": "mentalidad",
+      "tono": "oro",
+      "formato": "carrusel",
+      "tema": "Recuperación: volver en enero sin lesionarte",
+      "slides": [
+        {
+          "tipo": "portada",
+          "eyebrow": "Tip de la semana · Recuperación",
+          "titulo": "Vuelve\nsin romperte",
+          "tamano": 180,
+          "bajada": "Cómo regresar al box después de las fiestas sin perder enero por una lesión."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Semana 1",
+          "titulo": "Menos carga,\nmás técnica",
+          "items": [
+            "Arranca con 60–70 % de lo que movías",
+            "Deja 2–3 repeticiones en reserva",
+            "El PR puede esperar a febrero"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Semana 2",
+          "titulo": "Sube de a\npoco",
+          "items": [
+            "Aumenta volumen o carga, no las dos a la vez",
+            "Escucha las articulaciones, no solo el ego",
+            "Dolor punzante = paras y avisas al coach"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Fuera del box",
+          "titulo": "Sueño, agua\ny proteína",
+          "items": [
+            "Vuelve a tu hora de dormir antes que a tu hora de entrenar",
+            "Proteína en cada comida",
+            "Hidrátate: el calor de enero pasa factura"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "eyebrow": "Guárdalo",
+          "titulo": "Constancia\n> intensidad",
+          "texto": "Enero no se gana el primer día. Se gana llegando entero a la semana 4. Compártelo con quien vuelve contigo al box."
+        }
+      ],
+      "caption": "El error más común de enero: volver como si diciembre no hubiera existido. 🚑\n\n▪︎ Semana 1: 60–70 % de tus cargas y técnica limpia\n▪︎ Semana 2: sube volumen o carga, no las dos\n▪︎ Dolor punzante = paras\n▪︎ Primero recupera tu hora de dormir\n\nEnero se gana llegando entero a la semana 4.\n\nGuarda este carrusel y compártelo con quien vuelve contigo 👇\n\nContenido educativo: si tienes una lesión o condición médica, consulta a tu médico.",
+      "hashtags": [
+        "#recuperacion",
+        "#disciplina",
+        "#habitos",
+        "#crossfit",
+        "#enero2027",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 3,
+      "fecha": "2026-12-30T19:00:00",
+      "pilar": "voz",
+      "tono": "negro",
+      "formato": "reel",
+      "tema": "Tema caliente: el reglamento 2027 trae una división de parejas solo para el Open",
+      "fuentes": [
+        "https://games.crossfit.com/article/2027-crossfit-competition-rulebook-released-whats-new-this-season",
+        "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-rulebook-released-fixed-prize-purse-pairs-division-and-key-dates/"
+      ],
+      "pendiente": "Elige postura (A, B o C). Con esa postura armo el video: texto animado como el reel de los nacionales, 2 clips MAGI-2 (≈50 créditos) y música en tendencia vía Metricool.",
+      "guion": {
+        "duracion": "≈25 s",
+        "gancho": "El Open 2027 se puede hacer en parejas. ¿Mejor o peor para el CrossFit?",
+        "contexto": "El reglamento 2027 trae una división de parejas solo para el Open: tiene su propia tabla y no pasa a la siguiente etapa.",
+        "posturas": {
+          "A": "Puerta de entrada: el que le tenía miedo al Open ahora lo hace con su partner. Más gente compitiendo es mejor para todos.",
+          "B": "Le quita seriedad: el Open es tú contra el reloj. Si no clasifica a nada, es solo un evento social.",
+          "C": "Haz las dos: individual para medirte y en pareja para disfrutar y arrastrar a tu partner al box."
+        },
+        "cierre": "En The Process te programamos con un propósito.",
+        "produccion": "Sin voz: texto animado palabra por palabra (Anton blanco, palabras clave en caja dorada) sobre 2 clips MAGI-2 de dos atletas entrenando sincronizados; música en tendencia vía Metricool."
+      },
+      "slides": [
+        {
+          "tipo": "reel",
+          "etiqueta": "Mi opinión",
+          "titulo": "¿El Open\nen parejas?",
+          "tamano": 170,
+          "bajada": "El reglamento 2027 trae una división nueva. Te digo lo que pienso.",
+          "fondo": "fondos/reel-opinion-parejas.jpg",
+          "fondoArriba": true
+        }
+      ],
+      "caption": "El reglamento 2027 trae algo nuevo: una división de parejas, solo para el Open. Tiene su propia tabla y no clasifica a la siguiente etapa.\n\n¿Le suma o le quita al CrossFit? Te digo lo que pienso en el video.\n\n¿Lo harías en pareja? Etiqueta a tu partner 👇\n\nEn The Process te programamos con un propósito.",
+      "hashtags": [
+        "#crossfit",
+        "#crossfitopen",
+        "#crossfitgames",
+        "#parejas",
+        "#crossfitcolombia",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 4,
+      "fecha": "2026-12-31T12:15:00",
+      "pilar": "programa",
+      "tono": "oro",
+      "formato": "carrusel",
+      "tema": "Planes 2027: el año empieza mañana, empieza con plan",
+      "slides": [
+        {
+          "tipo": "promo",
+          "eyebrow": "The Process Training Series",
+          "titulo": "2027 empieza\ncon un plan",
+          "tamano": 160,
+          "bajada": "Mañana es día 1. Elige cómo vas a entrenar este año. Desliza.",
+          "fondo": "fondos/promo-planes-2027.jpg",
+          "posicion": "center 70%"
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "En casa o en tu box",
+          "titulo": "Entrena\na tu manera",
+          "items": [
+            "Poco material en casa → Home Edition",
+            "Clases en tu box → Open Box",
+            "Con tu pareja → Partners Prog"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Más acompañamiento",
+          "titulo": "Un coach\na tu lado",
+          "items": [
+            "Quieres competir → Comp Prep Program (personalizado)",
+            "Quieres seguimiento presencial → One On One (3 o 5 días)",
+            "Prefieres ir a tu ritmo → Follow Alone"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "oro",
+          "eyebrow": "Planes 2027",
+          "titulo": "Escríbenos\nPLAN",
+          "texto": "Te enviamos precios y detalles del plan que va con tu nivel y tu agenda. Los precios también están en la destacada «Planes 2027»."
+        }
+      ],
+      "caption": "Mañana empieza 2027. ¿Vas a improvisar o vas a entrenar con un plan? 🗓️\n\n▪︎ En casa → Home Edition\n▪︎ En tu box → Open Box\n▪︎ En pareja → Partners Prog\n▪︎ Para competir → Comp Prep Program\n▪︎ Con coach presencial → One On One\n\nLos precios están en la destacada «Planes 2027». 📌\n\nEscríbenos PLAN por DM y empezamos el día 1.\n\nFeliz fin de año de parte de The Process. 🥂",
+      "hashtags": [
+        "#planes2027",
+        "#crossfit",
+        "#programacioncrossfit",
+        "#entrenamientopersonalizado",
+        "#crossfitcolombia",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 5,
+      "fecha": "2027-01-01T12:15:00",
+      "pilar": "mentalidad",
+      "tono": "negro",
+      "formato": "carrusel",
+      "tema": "Día 1: no es una meta, es quién decides ser",
+      "slides": [
+        {
+          "tipo": "portada",
+          "eyebrow": "Mentalidad y disciplina · Día 1",
+          "titulo": "No es meta,\nes identidad",
+          "tamano": 170,
+          "bajada": "La diferencia entre «quiero entrenar» y «soy alguien que entrena»."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "El cambio",
+          "titulo": "Deja de\nprometer",
+          "texto": "«Este año sí voy a entrenar» depende de las ganas. «Soy alguien que no falta al box» depende de quién decides ser. Las ganas se acaban; la identidad se defiende."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Lo que vemos en el box",
+          "titulo": "Cada WOD\nes un voto",
+          "texto": "No necesitas un año perfecto. Cada vez que llegas, aunque sea cansado, le das un voto a la persona que quieres ser."
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "Cómo lo aplico",
+          "titulo": "Tu día 1",
+          "items": [
+            "Escribe una frase: «Soy alguien que…»",
+            "Elige 3 días fijos de entreno y agéndalos",
+            "Si fallas uno, no fallas dos seguidos",
+            "Cuéntaselo a tu compañero de WOD"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "oro",
+          "eyebrow": "Feliz 2027",
+          "titulo": "Hoy es\ndía 1",
+          "texto": "Comenta tu frase «Soy alguien que…» y la guardamos para revisarla contigo en diciembre."
+        }
+      ],
+      "caption": "Feliz 2027. 🥂\n\nEste año cambia la pregunta: no «¿qué quiero lograr?», sino «¿quién decido ser?».\n\n«Voy a entrenar» depende de las ganas. «Soy alguien que no falta al box» depende de ti. Cada WOD es un voto por esa persona.\n\n▪︎ Escribe tu frase: «Soy alguien que…»\n▪︎ 3 días fijos en la agenda\n▪︎ Si fallas uno, no fallas dos\n\nDéjala en comentarios 👇",
+      "hashtags": [
+        "#mentalidad",
+        "#disciplina",
+        "#habitos",
+        "#año2027",
+        "#crossfit",
+        "#theprocess"
+      ]
+    },
+    {
+      "slot": 6,
+      "fecha": "2027-01-02T10:00:00",
+      "pilar": "voz",
+      "tono": "oro",
+      "formato": "reel",
+      "tema": "Campaña: rumbo al Open 2027 (captación, sin sorteo)",
+      "pendiente": "Aprueba el guion y genero el video: 2 clips MAGI-2 (≈50 créditos) con texto animado y música en tendencia vía Metricool.",
+      "guion": {
+        "duracion": "15–20 s",
+        "gancho": "El Open llega en febrero. ¿Vas a llegar listo o vas a improvisar?",
+        "desarrollo": "Clips de un atleta preparándose antes del amanecer en un box negro y oro; texto: «Enero: base» → «Febrero: Open» → «Tu plan empieza hoy».",
+        "cierre": "Síguenos y etiqueta a quien hace el Open contigo."
+      },
+      "slides": [
+        {
+          "tipo": "reel",
+          "tono": "oro",
+          "ventana": true,
+          "etiqueta": "Rumbo al Open",
+          "titulo": "El Open\nya viene",
+          "tamano": 160,
+          "bajada": "Enero es para hacer base. ¿Vas a llegar listo?",
+          "fondo": "fondos/reel-campana-open.jpg",
+          "posicion": "center 78%"
+        }
+      ],
+      "caption": "El Open 2027 llega en febrero. ⏳\n\nEnero es para hacer base: motor, técnica y constancia. El que llega listo no improvisa.\n\n1. Sigue a @theprocess.ts: cada semana te damos WODs, tips y el plan rumbo al Open\n2. Etiqueta a quien va a hacer el Open contigo\n\nProgramación periodizada para el Open: escríbenos PLAN por DM.",
+      "hashtags": [
+        "#crossfitopen",
+        "#crossfit",
+        "#open2027",
+        "#crossfitcolombia",
+        "#programacioncrossfit",
+        "#theprocess"
+      ]
+    }
+  ]
+}

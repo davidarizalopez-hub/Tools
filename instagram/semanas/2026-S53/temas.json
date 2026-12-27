@@ -1,0 +1,42 @@
+{
+  "investigado": "2026-12-27",
+  "nota": "Las páginas de noticias (thebarbellspin.com, cfnetworknews.com) y PubMed no abren desde este entorno: los datos salen de resúmenes de búsqueda. En los posts solo se usa lo que coincide en varias fuentes, sin cifras sin confirmar.",
+  "temas": [
+    {
+      "tema": "Reglamento 2027: nueva división de parejas, solo en el Open",
+      "calor": 4,
+      "angulo": "¿El Open en parejas trae más gente o le quita seriedad? (reel de opinión)",
+      "resumen": "El reglamento 2027 (publicado hacia el 21 dic) trae una división de parejas solo para el Open, con su propia tabla y sin pasar a la siguiente etapa. También permite más de un equipo por box y fija la bolsa de premios.",
+      "fuentes": [
+        "https://games.crossfit.com/article/2027-crossfit-competition-rulebook-released-whats-new-this-season",
+        "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-rulebook-released-fixed-prize-purse-pairs-division-and-key-dates/",
+        "https://thebarbellspin.com/crossfit-games/big-changes-for-2027-pairs-open-division-and-independent-national-championships/"
+      ]
+    },
+    {
+      "tema": "Oficinas de CrossFit cerradas del 19 dic al 3 ene",
+      "calor": 2,
+      "fuentes": ["https://thebarbellspin.com/crossfit-games/its-not-about-the-time-off-what-crossfit-left-unfinished-before-closing-for-two-weeks/"]
+    },
+    {
+      "tema": "Fechas del Open 2027",
+      "calor": 4,
+      "resumen": "Solo una fuente (con ilustración de IA) da 18 feb, 25 feb y 4 mar. Sin confirmar: en los posts se dice «febrero».",
+      "fuentes": ["https://www.prismnews.com/sports/crossfit/crossfit-sets-2027-open-dates-as-2026-season-continues"]
+    }
+  ],
+  "estudios": [
+    {
+      "titulo": "Proteína + entrenamiento de fuerza en adultos mayores frágiles (J Nutr Health Aging, 2026)",
+      "dato": "Sumar proteína al entrenamiento de fuerza no mejoró más la fuerza ni la masa muscular que el entrenamiento solo (según el resumen en el buscador; sin verificar)",
+      "fuente": "https://doi.org/10.1016/j.jnha.2026.100838",
+      "usado": "Reserva: no se usa hasta leer el resumen original"
+    },
+    {
+      "titulo": "Extensión del sueño en deportistas (revisiones 2026)",
+      "dato": "Dormir más mejora de forma variable el rendimiento; los estudios son pequeños (sin verificar)",
+      "fuente": "https://pubmed.ncbi.nlm.nih.gov/41680430/",
+      "usado": "Reserva: el tip del martes va sin cifras de estudios"
+    }
+  ]
+}
