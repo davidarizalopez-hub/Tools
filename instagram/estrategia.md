@@ -1,28 +1,36 @@
 # Estrategia de contenido
 
+## Enfoque (desde el 4 ene 2027)
+
+El contenido vende **el programa**: los beneficios de entrenar con un plan personalizado de The Process (Comp Prep Program, One On One y los planes con seguimiento) frente a entrenar sin plan o con un plan genérico. Cada pieza termina en un llamado a la acción: «Escríbenos PLAN por DM».
+
+Formato principal: **reels sin voz**, con texto animado palabra por palabra (Anton blanco, palabras clave en caja dorada) sobre clips de IA, y **música de fondo rock** puesta en Metricool. 4 reels y 2 carruseles por semana. (Pedido del dueño, 28 dic 2026.)
+
 ## La cuadrícula "tablero"
 
 Seis posts por semana, de lunes a sábado, siempre en el mismo orden. Como la cuadrícula de Instagram tiene 3 columnas y cada semana suma 6 posts (un múltiplo de 3), dos cosas se mantienen solas:
 
-- **Cada columna es un pilar.** Izquierda = VOZ (reels), centro = MENTALIDAD Y DISCIPLINA (carruseles), derecha = PROGRAMA (WODs y planes).
+- **Cada columna es un pilar.** Columna de los slots 1 y 4 = BENEFICIOS Y PLANES; slots 2 y 5 = MENTALIDAD Y DISCIPLINA aterrizada al plan; slots 3 y 6 = CAMPAÑA.
 - **Damero negro/oro.** Los posts alternan casilla negra y dorada. Con 3 columnas (número impar), alternar produce un tablero de ajedrez perfecto en el perfil.
 
-| Día | Slot | Pilar | Formato | Casilla | Columna |
-|---|---|---|---|---|---|
-| Lunes | 1 | Programa | WOD de thefitprocess.com | Negra | Derecha |
-| Martes | 2 | Mentalidad y disciplina | Tip de la semana: nutrición, suplementación o recuperación contado como hábito (carrusel) | Dorada | Centro |
-| Miércoles | 3 | Voz | Reel IA: mi opinión sobre el tema caliente | Negra | Izquierda |
-| Jueves | 4 | Programa | Planes y promociones 2027, o segundo WOD | Dorada | Derecha |
-| Viernes | 5 | Mentalidad y disciplina | Periodización, constancia, cabeza para competir o un estudio reciente (carrusel) | Negra | Centro |
-| Sábado | 6 | Voz | Reel de campaña para captar seguidores | Dorada | Izquierda |
+| Día | Slot | Pilar | Formato | Casilla |
+|---|---|---|---|---|
+| Lunes | 1 | Beneficios | Reel: un beneficio del plan personalizado (p. ej. progresas sin estancarte, menos lesiones, tu agenda manda) | Negra |
+| Martes | 2 | Mentalidad y disciplina | Carrusel: un hábito o tip (nutrición, recuperación, constancia) y cómo lo resuelve tu plan | Dorada |
+| Miércoles | 3 | Campaña | Reel: cómo funciona el programa (evaluación → plan → seguimiento → ajustes) o el tema caliente aterrizado al plan | Negra |
+| Jueves | 4 | Planes | Carrusel: planes 2027, comparativa personalizado vs genérico y llamado a PLAN por DM | Dorada |
+| Viernes | 5 | Mentalidad y disciplina | Reel: constancia, cabeza para competir o rumbo al Open, con el plan como solución | Negra |
+| Sábado | 6 | Campaña | Reel de captación (oferta del mes, Open, logros de atletas del programa) | Dorada |
+
+Nunca inventar precios, cupos, testimonios ni resultados de atletas: usar solo lo que el dueño confirme (`pendientes.json`) o marcar `[CONFIRMAR]`.
 
 **Regla de oro:** nada más entra a la cuadrícula. Lo extra (repost, avisos, encuestas, historias del box) va a Historias o como reel con "mostrar en el feed" apagado (`showReelOnFeed: false` en Metricool). Si un post falla o se borra, el damero se rompe: se repone en el mismo slot.
 
 ## Pilares
 
-1. **Programa** (punto 1 y 3 del pedido): WODs reales de la programación y posts de planes y promociones 2027.
-2. **Mentalidad y disciplina** (punto 2): rotación de temas — nutrición, estudios recientes, recuperación, suplementación, periodización — siempre aterrizados a hábitos, constancia y mentalidad de atleta. La voz es de coach, no de científico: "lo que dice un estudio" y "cómo lo aplico", nunca "la ciencia dice". Cada dato con fuente revisada.
-3. **Voz** (puntos 4 y 5): el reel de opinión sobre el tema más comentado de CrossFit esa semana, y el reel de campaña (retos, tendencias en alta demanda).
+1. **Beneficios y planes**: por qué un plan personalizado te hace progresar más, con menos lesiones y a tu ritmo; qué incluye cada plan 2027.
+2. **Mentalidad y disciplina**: hábitos, constancia, nutrición y recuperación, siempre aterrizados a «esto es lo que tu plan hace por ti». Voz de coach, no de científico: "lo que dice un estudio" y "cómo lo aplico", nunca "la ciencia dice". Cada dato con fuente revisada.
+3. **Campaña**: cómo funciona el programa, temas calientes de CrossFit llevados al plan, y reels de captación.
 
 ## Campañas de captación
 
@@ -52,14 +60,13 @@ Cada post aprobado también sale en la página de Facebook (ver `facebook.md`), 
 
 ## Horarios iniciales (Bogotá)
 
-WOD 6:30 a. m. · tips 12:15 p. m. · reel de opinión 7:00 p. m. · reel de campaña sábado 10:00 a. m. Se reemplazan por la "mejor hora" de Metricool cuando la cuenta lleve unas semanas conectada.
+Reel de beneficios lunes 6:30 a. m. · carruseles 12:15 p. m. · reels miércoles y viernes 7:00 p. m. · reel de campaña sábado 10:00 a. m. Se reemplazan por la "mejor hora" de Metricool cuando la cuenta lleve unas semanas conectada.
 
-## Presupuesto Higgsfield (≈107 créditos/semana)
+## Presupuesto Higgsfield (≈220 créditos/semana)
 
 | Pieza | Modelo | Créditos |
 |---|---|---|
-| 4 fondos/fotos | GPT Image 2.6, 2K, calidad media | ~7 |
-| Reel de opinión (2 clips de 10 s) | MAGI-2, 1080p | 50 |
-| Reel de campaña (2 clips de 10 s) | MAGI-2, 1080p | 50 |
+| Fondos de carruseles y portadas | GPT Image 2.6, 2K, calidad media | ~7 |
+| 4 reels (2 clips de 10 s c/u) | MAGI-2, 1080p, sin audio | 4 × 50 = 200 |
 
-Seedance 2.5 (70 créditos por 10 s a 720p) solo para campañas que vayan a pauta. Cotizado el 27 nov 2026 con saldo de 1.000 créditos (plan Plus).
+Sin voz: el texto va animado en pantalla y la música rock se agrega en Metricool (`audioConfiguration`, `audioVolume` 100, `videoVolume` 0). Si un reel necesita más de 2 clips o el saldo no alcanza, preguntar antes.

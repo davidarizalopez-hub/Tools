@@ -26,7 +26,7 @@ Semana nueva = carpeta `semanas/AAAA-Snn` (semana ISO que empieza el lunes sigui
 
 ## 2. Investigar (temas calientes + estudios para mentalidad y disciplina)
 
-- Temas de CrossFit más comentados de la semana: buscar en Morning Chalk Up, The Barbell Spin, BoxRox, games.crossfit.com, Reddit r/crossfit. Elegir 1 para el reel de opinión y proponer 3 posturas.
+- Temas de CrossFit más comentados de la semana: buscar en Morning Chalk Up, The Barbell Spin, BoxRox, games.crossfit.com, Reddit r/crossfit. Elegir 1 para el reel del miércoles y aterrizarlo al plan personalizado (si es de opinión, proponer 3 posturas).
 - Estudios: 2 recientes (PubMed, JISSN, Nutrients, Sports Medicine) para los tips de mentalidad y disciplina. Leer el resumen original; nunca publicar una cifra sacada solo de un buscador. Se cuentan como coach ("lo que dice un estudio", "cómo lo aplico"), no como científico: no usar la palabra "ciencia" en posts, captions ni hashtags.
 - Guardar en `semanas/AAAA-Snn/temas.json` con fuentes.
 
@@ -34,7 +34,7 @@ Semana nueva = carpeta `semanas/AAAA-Snn` (semana ISO que empieza el lunes sigui
 
 `semanas/AAAA-Snn/plan.json`, 6 posts en el orden de `estrategia.md` (slots, pilares y casillas fijos). Para cada post: slides, caption, 5–7 hashtags, fuentes y `pendiente` si falta algo del dueño. Nunca inventar precios, premios ni WODs: si no están en `pendientes.json` resueltos, dejar marcador `[CONFIRMAR]` y anotarlo en `pendiente`.
 
-WODs de los posts: el del lunes (slot 1) es el WOD gratis del lunes de la hoja (paso 3b), en la plantilla `wod`. Si esa fila está vacía, dejar un ejemplo marcado en `pendiente`.
+Desde el 4 ene 2027 el lunes es un reel de beneficios: los WODs van solo en las historias del WOD gratis (paso 3b).
 
 ## 3b. Historias del WOD gratis
 
@@ -63,10 +63,11 @@ Instagram no permite crear Destacadas por API: el dueño las arma en la app. Las
 ## 4. Imágenes y video (Higgsfield)
 
 - Fondos: `generate_image_batch` con `gpt_image_2_6`, calidad media, 2K; prompts en negro y oro, sin texto ni logos, con espacio vacío donde irá el título. Bajarlos a `fondos/` en JPEG (máx. 1440 px de ancho).
-- Reels: clips con MAGI-2 (1080p, 10 s); 2 clips por reel. Tope: **110 créditos por semana**. Cotizar con `estimate_video_cost` antes de generar; si se pasa, preguntar.
+- Reels (desde el 4 ene 2027, 4 por semana): clips con MAGI-2 (1080p, 10 s, `generate_audio: false`); 2 clips por reel. Tope: **220 créditos por semana**. Cotizar con `estimate_video_cost` antes de generar; si se pasa, preguntar. Se generan cuando el dueño aprueba el guion en el tablero.
+- Montaje sin voz: tarjetas de texto palabra por palabra (Anton blanco, palabra clave en caja dorada, logo sin modificar arriba) renderizadas con Playwright como PNG transparentes y montadas con ffmpeg sobre los clips (~1,6 s por frase, 20 s en total). Subir el MP4 y la portada a Higgsfield (`media_upload`) para la URL pública.
 - Declarar `isAiGenerated: true` en Metricool para todo contenido con IA.
 - Avatar del dueño (reels de opinión): modelo `intone` 9:16 720p (196 créditos). Foto: elegir de `fotos-dueno.json` (media_id en Higgsfield) según el tema; se puede cambiar el fondo (p. ej. `remove_background` + fondo negro/oro) si encaja mejor. Voz: SIEMPRE la grabación real del dueño (grabador `create_voice`, se usa la grabación, no el clon): las voces clonadas (seed_audio) salieron con acento italiano. Antes de subir cualquier foto, borrar nombres de atletas del tablero.
-- Música: el dueño quiere música en tendencia en los reels. Se agrega al programar en Metricool con `instagramData.audioConfiguration` (`audioId` = búsqueda de la canción; elegir algo en tendencia y apto para fitness). En reels con voz: `audioVolume` ~15 y `videoVolume` 100 para que la voz se entienda. Proponer la canción en el tablero para aprobación.
+- Música: el dueño quiere **rock** de fondo (pedido del 28 dic 2026), en tendencia cuando se pueda. Se agrega al programar en Metricool con `instagramData.audioConfiguration` (`audioId` = búsqueda de la canción; elegir algo en tendencia y apto para fitness). En reels con voz: `audioVolume` ~15 y `videoVolume` 100 para que la voz se entienda. Proponer la canción en el tablero para aprobación.
 
 ## 5. Renderizar
 
