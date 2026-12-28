@@ -119,7 +119,7 @@
         "https://games.crossfit.com/article/2027-crossfit-competition-rulebook-released-whats-new-this-season",
         "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-rulebook-released-fixed-prize-purse-pairs-division-and-key-dates/"
       ],
-      "pendiente": "Elige postura (A, B o C). Con esa postura armo el video: texto animado como el reel de los nacionales, 2 clips MAGI-2 (≈50 créditos) y música en tendencia vía Metricool.",
+      "pendiente": "Video con postura C en el tablero: apruébalo. Música propuesta al programar (tendencia de entrenamiento, vía Metricool).",
       "guion": {
         "duracion": "≈25 s",
         "gancho": "El Open 2027 se puede hacer en parejas. ¿Mejor o peor para el CrossFit?",
@@ -130,7 +130,26 @@
           "C": "Haz las dos: individual para medirte y en pareja para disfrutar y arrastrar a tu partner al box."
         },
         "cierre": "En The Process te programamos con un propósito.",
-        "produccion": "Sin voz: texto animado palabra por palabra (Anton blanco, palabras clave en caja dorada) sobre 2 clips MAGI-2 de dos atletas entrenando sincronizados; música en tendencia vía Metricool."
+        "produccion": "Sin voz: texto animado palabra por palabra (Anton blanco, palabras clave en caja dorada) sobre 2 clips MAGI-2 de dos atletas entrenando sincronizados; música en tendencia vía Metricool.",
+        "postura": "C · Haz las dos: individual para medirte y en pareja para disfrutar y arrastrar a tu partner al box.",
+        "texto": [
+          "CrossFit 2027 trae algo nuevo",
+          "El Open… en parejas",
+          "Su propia tabla. No clasifica",
+          "¿Le suma o le quita?",
+          "Mi opinión:",
+          "Haz las dos",
+          "Individual para medirte",
+          "En pareja para disfrutar",
+          "Y arrastra a tu partner al box",
+          "¿Lo harías en pareja?",
+          "Etiqueta a tu partner",
+          "Te programamos con un propósito"
+        ],
+        "clips": [
+          "168794a8-90fa-429a-a7aa-2f270db91069",
+          "60c2b418-c30c-4bc2-a512-cf952790b4a5"
+        ]
       },
       "slides": [
         {
@@ -143,7 +162,7 @@
           "fondoArriba": true
         }
       ],
-      "caption": "El reglamento 2027 trae algo nuevo: una división de parejas, solo para el Open. Tiene su propia tabla y no clasifica a la siguiente etapa.\n\n¿Le suma o le quita al CrossFit? Te digo lo que pienso en el video.\n\n¿Lo harías en pareja? Etiqueta a tu partner 👇\n\nEn The Process te programamos con un propósito.",
+      "caption": "El reglamento 2027 trae algo nuevo: una división de parejas, solo para el Open. Tiene su propia tabla y no clasifica a la siguiente etapa.\n\n¿Le suma o le quita al CrossFit? Para mí, haz las dos: el individual para medirte y el de parejas para disfrutar y llevar a tu partner al box.\n\n¿Lo harías en pareja? Etiqueta a tu partner 👇\n\nEn The Process te programamos con un propósito.",
       "hashtags": [
         "#crossfit",
         "#crossfitopen",
@@ -151,7 +170,15 @@
         "#parejas",
         "#crossfitcolombia",
         "#theprocess"
-      ]
+      ],
+      "video": {
+        "archivo": "video/reel-opinion-parejas.mp4",
+        "duracion": 20,
+        "isAiGenerated": true,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/a2c190de-d889-45f4-9d13-281540e07da9.mp4",
+        "portada": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/2dd09539-3ff5-4edf-853d-05fe00f32e37.jpg",
+        "musica": "Propuesta: tema de entrenamiento en tendencia en Instagram (se elige al programar en Metricool)"
+      }
     },
     {
       "slot": 4,
