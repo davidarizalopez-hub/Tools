@@ -124,7 +124,6 @@
         "https://games.crossfit.com/article/2027-crossfit-competition-rulebook-released-whats-new-this-season",
         "https://thebarbellspin.com/crossfit-games/2027-crossfit-games-rulebook-released-fixed-prize-purse-pairs-division-and-key-dates/"
       ],
-      "pendiente": "Video con postura C en el tablero: apruébalo. Música propuesta al programar (tendencia de entrenamiento, vía Metricool).",
       "guion": {
         "duracion": "≈25 s",
         "gancho": "El Open 2027 se puede hacer en parejas. ¿Mejor o peor para el CrossFit?",
@@ -182,7 +181,12 @@
         "isAiGenerated": true,
         "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/a2c190de-d889-45f4-9d13-281540e07da9.mp4",
         "portada": "https://d2ol7oe51mr4n9.cloudfront.net/user_3HVjI6wQ5lFAjLXX9cLuwEnYzRC/2dd09539-3ff5-4edf-853d-05fe00f32e37.jpg",
-        "musica": "Propuesta: tema de entrenamiento en tendencia en Instagram (se elige al programar en Metricool)"
+        "musica": "Thunder Train · The Sonic Hijackers (dueño pidió Thunderstruck; no está en el catálogo de cuentas de empresa)"
+      },
+      "programada": {
+        "id": 492801430,
+        "uuid": "2778570799859912629",
+        "fecha": "2026-12-30T19:00:00-05:00"
       }
     },
     {
