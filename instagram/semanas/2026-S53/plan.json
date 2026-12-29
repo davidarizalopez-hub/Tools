@@ -106,7 +106,12 @@
         "#crossfit",
         "#enero2027",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 491419954,
+        "uuid": "1171935501350686615",
+        "fecha": "2026-12-29T12:15:00-05:00"
+      }
     },
     {
       "slot": 3,
@@ -186,53 +191,54 @@
       "pilar": "programa",
       "tono": "oro",
       "formato": "carrusel",
-      "tema": "Planes 2027: el año empieza mañana, empieza con plan",
+      "tema": "Celebración de fin de año: bendiciones y éxitos para los atletas del programa",
+      "cambiosAplicados": "Dueño (28 dic): «Hacer un post mas de celebración de año nuevo, que se vengan muchas bendiciones y exitos para todos los atletas del programa»",
       "slides": [
         {
           "tipo": "promo",
-          "eyebrow": "The Process Training Series",
-          "titulo": "2027 empieza\ncon un plan",
+          "eyebrow": "The Process · Feliz 2027",
+          "titulo": "Gracias\npor este año",
           "tamano": 160,
-          "bajada": "Mañana es día 1. Elige cómo vas a entrenar este año. Desliza.",
+          "bajada": "A cada atleta del programa: este brindis es por ustedes. Desliza.",
           "fondo": "fondos/promo-planes-2027.jpg",
           "posicion": "center 70%"
         },
         {
           "tipo": "punto",
           "tono": "negro",
-          "eyebrow": "En casa o en tu box",
-          "titulo": "Entrena\na tu manera",
+          "eyebrow": "2026 fue de ustedes",
+          "titulo": "Cada WOD\ncontó",
           "items": [
-            "Poco material en casa → Home Edition",
-            "Clases en tu box → Open Box",
-            "Con tu pareja → Partners Prog"
+            "Los días de madrugar sin ganas",
+            "Los PR y también los días difíciles",
+            "Volver al box una y otra vez"
           ]
         },
         {
           "tipo": "punto",
           "tono": "negro",
-          "eyebrow": "Más acompañamiento",
-          "titulo": "Un coach\na tu lado",
+          "eyebrow": "Para 2027 les deseamos",
+          "titulo": "Bendiciones\ny éxitos",
           "items": [
-            "Quieres competir → Comp Prep Program (personalizado)",
-            "Quieres seguimiento presencial → One On One (3 o 5 días)",
-            "Prefieres ir a tu ritmo → Follow Alone"
+            "Salud para entrenar todo el año",
+            "Disciplina para cumplir lo que se propongan",
+            "Éxitos dentro y fuera del box"
           ]
         },
         {
           "tipo": "punto",
           "tono": "oro",
-          "eyebrow": "Planes 2027",
-          "titulo": "Escríbenos\nPLAN",
-          "texto": "Te enviamos precios y detalles del plan que va con tu nivel y tu agenda. Los precios también están en la destacada «Planes 2027»."
+          "eyebrow": "Feliz año nuevo",
+          "titulo": "Seguimos\njuntos",
+          "texto": "Gracias por confiar en The Process. Que 2027 les traiga muchas bendiciones. Nos vemos en el día 1."
         }
       ],
-      "caption": "Mañana empieza 2027. ¿Vas a improvisar o vas a entrenar con un plan? 🗓️\n\n▪︎ En casa → Home Edition\n▪︎ En tu box → Open Box\n▪︎ En pareja → Partners Prog\n▪︎ Para competir → Comp Prep Program\n▪︎ Con coach presencial → One On One\n\nLos precios están en la destacada «Planes 2027». 📌\n\nEscríbenos PLAN por DM y empezamos el día 1.\n\nFeliz fin de año de parte de The Process. 🥂",
+      "caption": "Último día del año y solo queremos decir una cosa: GRACIAS. 🥂\n\nA cada atleta del programa: gracias por madrugar, por volver al box en los días difíciles y por confiar en nosotros en cada WOD.\n\nPara 2027 les deseamos muchas bendiciones, salud para entrenar todo el año y muchos éxitos dentro y fuera del box. 🙏✨\n\nEtiqueta a tu compañero de entrenamiento y deséale un gran 2027 👇\n\nFeliz año nuevo de parte de toda la familia The Process.",
       "hashtags": [
-        "#planes2027",
+        "#felizaño",
+        "#feliz2027",
         "#crossfit",
-        "#programacioncrossfit",
-        "#entrenamientopersonalizado",
+        "#comunidad",
         "#crossfitcolombia",
         "#theprocess"
       ]
@@ -294,42 +300,86 @@
         "#año2027",
         "#crossfit",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 491420424,
+        "uuid": "-6990224707327931299",
+        "fecha": "2027-01-01T12:15:00-05:00"
+      }
     },
     {
       "slot": 6,
       "fecha": "2027-01-02T10:00:00",
       "pilar": "voz",
       "tono": "oro",
-      "formato": "reel",
-      "tema": "Campaña: rumbo al Open 2027 (captación, sin sorteo)",
-      "pendiente": "Aprueba el guion y genero el video: 2 clips MAGI-2 (≈50 créditos) con texto animado y música en tendencia vía Metricool.",
-      "guion": {
-        "duracion": "15–20 s",
-        "gancho": "El Open llega en febrero. ¿Vas a llegar listo o vas a improvisar?",
-        "desarrollo": "Clips de un atleta preparándose antes del amanecer en un box negro y oro; texto: «Enero: base» → «Febrero: Open» → «Tu plan empieza hoy».",
-        "cierre": "Síguenos y etiqueta a quien hace el Open contigo."
-      },
+      "formato": "carrusel",
+      "tema": "XENOM, ATHX y las nuevas competencias híbridas (y cómo se preparan)",
+      "cambiosAplicados": "Dueño (28 dic): «Quiero hacer un post que hable de XENOM, ATX y las nuevas competencias hibridas.» Se interpreta ATX como ATHX. Pasa de reel a carrusel (sin costo de video).",
+      "fuentes": [
+        "https://insider.fitt.co/xenom-launches-decathlon-of-fitness/",
+        "https://www.wodify.com/blog/hyrox-versus-xenom-guide",
+        "https://www.mensfitness.com/news/meet-athx-the-fitness-competition-built-for-people-who-lift-and-run",
+        "https://www.theprogrm.com/blog/what-is-athx"
+      ],
+      "nota": "Solo datos de formato coincidentes entre fuentes; sin premios, cifras de participantes ni fechas (fuentes inconsistentes).",
       "slides": [
         {
-          "tipo": "reel",
-          "tono": "oro",
-          "ventana": true,
-          "etiqueta": "Rumbo al Open",
-          "titulo": "El Open\nya viene",
-          "tamano": 160,
-          "bajada": "Enero es para hacer base. ¿Vas a llegar listo?",
+          "tipo": "promo",
+          "eyebrow": "Competencias híbridas",
+          "titulo": "XENOM,\nATHX y más",
+          "tamano": 150,
+          "bajada": "El fitness competitivo ya no es solo el Open. Esto es lo que viene. Desliza.",
           "fondo": "fondos/reel-campana-open.jpg",
           "posicion": "center 78%"
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "XENOM",
+          "titulo": "El decatlón\ndel fitness",
+          "items": [
+            "10 pruebas fijas en dos días",
+            "Individual y en parejas",
+            "Halterofilia, gimnásticos y motor en un solo puntaje"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "ATHX",
+          "titulo": "Puntuado,\nno cronometrado",
+          "items": [
+            "Bloques separados: fuerza, resistencia y MetCon",
+            "Cada bloque suma puntos por carga, reps o distancia",
+            "Niveles para todos: Lite, ATHX y Pro"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "negro",
+          "eyebrow": "¿Qué tienen en común?",
+          "titulo": "Premian al\natleta completo",
+          "items": [
+            "Fuerza + motor + técnica",
+            "No basta con correr o con levantar",
+            "Se preparan con programación periodizada"
+          ]
+        },
+        {
+          "tipo": "punto",
+          "tono": "oro",
+          "eyebrow": "Tu plan 2027",
+          "titulo": "Escríbenos\nPLAN",
+          "texto": "¿Quieres competir en una prueba híbrida este año? Te armamos la preparación con el Comp Prep Program."
         }
       ],
-      "caption": "El Open 2027 llega en febrero. ⏳\n\nEnero es para hacer base: motor, técnica y constancia. El que llega listo no improvisa.\n\n1. Sigue a @theprocess.ts: cada semana te damos WODs, tips y el plan rumbo al Open\n2. Etiqueta a quien va a hacer el Open contigo\n\nProgramación periodizada para el Open: escríbenos PLAN por DM.",
+      "caption": "El mundo de las competencias híbridas está creciendo. ¿Ya escuchaste de XENOM y ATHX? 🔥\n\n▪︎ XENOM: el «decatlón del fitness», con pruebas fijas en dos días, individual o en parejas\n▪︎ ATHX: no se corre contra el reloj; se puntúan bloques de fuerza, resistencia y MetCon\n▪︎ HYROX: la carrera de correr + estaciones que abrió el camino\n\nLo que tienen en común: premian al atleta completo. Fuerza, motor y técnica.\n\n¿Cuál te gustaría hacer en 2027? Cuéntanos en comentarios 👇\n\n¿Quieres prepararte para una? Escríbenos PLAN por DM.",
       "hashtags": [
-        "#crossfitopen",
+        "#xenom",
+        "#athx",
+        "#hybridfitness",
         "#crossfit",
-        "#open2027",
-        "#crossfitcolombia",
-        "#programacioncrossfit",
+        "#competenciashibridas",
         "#theprocess"
       ]
     }
