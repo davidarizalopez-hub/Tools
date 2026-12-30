@@ -1,0 +1,14 @@
+{
+  "actualizado": "2026-12-29",
+  "funciona": [
+    {"que": "Reel de opinión sobre un tema caliente con pregunta polarizante (comenta A o B)", "evidencia": "HYROX vs CrossFit, 17 dic 2026: 2.348 vistas, 1.262 cuentas alcanzadas, 15 compartidos; semana con +49 seguidores"},
+    {"que": "Logros reales de atletas del programa", "evidencia": "Podio de Carolina, 24 dic 2026: 770 vistas, 433 cuentas alcanzadas"},
+    {"que": "Post del feed sobre el Open o los Games con dato nuevo", "evidencia": "Games en Pamplona, 18 dic 2026: 544 vistas (el mejor post del feed del mes)"}
+  ],
+  "no_funciona": [
+    {"que": "Historias como herramienta de crecimiento", "evidencia": "Alcance promedio por historia ≈ 40 en dic 2026; usarlas para convertir, no para atraer"},
+    {"que": "Reel de noticia sin polémica clara", "evidencia": "Camino a los Games y nacionales, 24 dic 2026: 291 vistas y 0 compartidos"}
+  ],
+  "promedios": {"alcanceReel": 619, "alcancePostFeed": 129, "alcanceHistoria": 40, "periodo": "dic 2026"},
+  "meta": {"seguidores": 1500, "fecha": "2027-03-31", "base": 1108, "ritmoSemanal": 30}
+}

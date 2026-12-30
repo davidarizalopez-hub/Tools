@@ -34,10 +34,7 @@ Nunca inventar precios, cupos, testimonios ni resultados de atletas: usar solo l
 
 ## Campañas de captación
 
-- **Reto mensual** con mecánica comenta + etiqueta + sigue (ej. Reto 27.0 rumbo al Open). Premio: programación gratis.
-- **Trial Reels** (Metricool los soporta): el reel de campaña se publica primero solo para no seguidores; si funciona, se pasa al feed.
-- **Anuncios**: Higgsfield tiene conexión con Meta Ads; cuando haya un reel ganador (más guardados/compartidos), se promociona con presupuesto pequeño.
-- **Ventana del Open 2027**: inscripciones 7 ene, Open 17 feb – 8 mar. De diciembre a marzo todo el contenido de campaña apunta ahí.
+Las campañas del 1.er trimestre 2027 («Rumbo al Open» para crecer y «Elige tu plan» para afiliar), las metas (1.500 seguidores al 31 mar) y la pauta están en `campanas.md`. El agente analista (`ANALISTA.md`) las mide cada semana.
 
 ## Historias: WOD gratis diario
 

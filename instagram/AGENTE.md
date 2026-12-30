@@ -26,6 +26,8 @@ Semana nueva = carpeta `semanas/AAAA-Snn` (semana ISO que empieza el lunes sigui
 
 ## 2. Investigar (temas calientes + estudios para mentalidad y disciplina)
 
+- Primero lee el último `reportes/AAAA-Snn.md` y `reportes/aprendizajes.json` (del agente analista, `ANALISTA.md`) y `campanas.md`: repite lo que funcionó, deja lo que no y aplica las recomendaciones en el plan.
+
 - Temas de CrossFit más comentados de la semana: buscar en Morning Chalk Up, The Barbell Spin, BoxRox, games.crossfit.com, Reddit r/crossfit. Elegir 1 para el reel del miércoles y aterrizarlo al plan personalizado (si es de opinión, proponer 3 posturas).
 - Estudios: 2 recientes (PubMed, JISSN, Nutrients, Sports Medicine) para los tips de mentalidad y disciplina. Leer el resumen original; nunca publicar una cifra sacada solo de un buscador. Se cuentan como coach ("lo que dice un estudio", "cómo lo aplico"), no como científico: no usar la palabra "ciencia" en posts, captions ni hashtags.
 - Guardar en `semanas/AAAA-Snn/temas.json` con fuentes.
