@@ -18,12 +18,6 @@
     "detalle": "Quedan 948 (27 dic). Un reel con avatar Intone cuesta 196 y un reel con clips IA unos 50."
   },
   {
-    "id": "pautaMonto",
-    "prioridad": "alta",
-    "titulo": "Definir el monto mensual de la pauta en Meta",
-    "detalle": "La campaña «Rumbo al Open» promociona el mejor reel de cada 1–2 semanas. Falta el monto mensual; cada anuncio se aprueba antes de pagar (campanas.md)."
-  },
-  {
     "id": "medirPlan",
     "prioridad": "media",
     "titulo": "Medir el interés y las inscripciones",

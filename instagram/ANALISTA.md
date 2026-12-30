@@ -52,7 +52,7 @@ Reglas de lectura:
    - las señales de interés en los planes.
 4. Escribe `reportes/AAAA-Snn.md`: 1 tabla de resultados, 3 hallazgos y 3 recomendaciones concretas para la semana siguiente.
 5. Actualiza `reportes/aprendizajes.json`: lo que funciona y lo que no, con evidencia (fecha, pieza, cifra). El agente semanal lo lee en su paso 2.
-6. Propón la pauta de la semana: el mejor reel orgánico de los últimos 14 días, si cumple el criterio de `campanas.md`. Queda como propuesta: nada se paga sin la aprobación del dueño y sin el monto definido por él.
+6. Pauta: $150.000 COP al mes, para 1 reel promocionado. En el reporte de la semana en que convenga lanzarla, propón el mejor reel orgánico de los últimos 14 días, según el criterio de `campanas.md`, sin pasarte del monto del mes. Queda como propuesta: nada se paga sin la aprobación del dueño y sin el monto definido por él.
 7. Haz commit y push. Mándale al dueño un resumen de 3–5 líneas en español: seguidores de la semana, avance hacia la meta, lo mejor, lo peor y qué cambia.
 
 ## Balance mensual

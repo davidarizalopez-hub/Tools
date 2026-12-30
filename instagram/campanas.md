@@ -29,10 +29,10 @@ Objetivo: +30 seguidores por semana.
 2. **Logros reales:** cuando un atleta del programa compita o logre un PR, reel de felicitación como **colaboración** (`collaborators` en Metricool), para que salga también en su perfil. Siempre con su permiso y sin inventar resultados.
 3. **WOD de la semana en comunidad:** las historias del WOD gratis invitan a subir el tiempo etiquetando a @theprocess.ts. Los mejores se republican en historias y alimentan a los reels de constancia del viernes.
 4. **Pauta pequeña en Meta (Instagram y Facebook):**
-   - Cada semana o cada dos semanas se promociona el mejor reel orgánico de los últimos 14 días, el que tenga más compartidos y guardados y una retención por encima del promedio.
+   - Una vez al mes se promociona el mejor reel orgánico de los últimos 14 días, el que tenga más compartidos y guardados y una retención por encima del promedio.
    - Objetivo: visitas al perfil y seguidores.
    - Audiencia: Colombia, 18–45 años, intereses CrossFit, HYROX, levantamiento de pesas y fitness funcional.
-   - Monto mensual: **[CONFIRMAR con el dueño]**. Cada anuncio se aprueba antes de pagar.
+   - Monto mensual: **$150.000 COP** (definido por el dueño el 30 dic 2026): 1 reel promocionado al mes, 5–7 días. El analista propone cuál y el dueño lo aprueba antes de pagar.
 5. **Ventana del Open:** las fechas oficiales de inscripción y del Open se confirman antes de usarlas en un post. Entre el anuncio y el final del Open, el reel del sábado habla del Open.
 
 ## Campaña 2 · «Elige tu plan» (afiliación) · todo el trimestre
