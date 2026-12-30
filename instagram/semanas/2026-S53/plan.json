@@ -245,7 +245,12 @@
         "#comunidad",
         "#crossfitcolombia",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 493405006,
+        "uuid": "-472699144433744027",
+        "fecha": "2026-12-31T12:15:00-05:00"
+      }
     },
     {
       "slot": 5,
@@ -385,7 +390,12 @@
         "#crossfit",
         "#competenciashibridas",
         "#theprocess"
-      ]
+      ],
+      "programada": {
+        "id": 493405374,
+        "uuid": "8156881446732578975",
+        "fecha": "2027-01-02T10:00:00-05:00"
+      }
     }
   ]
 }
